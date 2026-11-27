@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session 3 · Visual Encoding and Basic Tableau Views</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../index.html">
+        <img class="brand-mark" src="../../assets/images/master-programme.webp" alt="Master's programme visual identity">
+        <span>ESBS Data Visualisation</span>
+      </a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../session-02/index.html">Previous</a>
+        <a aria-current="page" href="index.html">Session 3</a>
+        <span class="publication-unavailable" aria-disabled="true" title="Coming soon">Next</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero session-hero">
+      <div class="hero-inner hero-grid">
+        <div>
+          <p class="eyebrow">Session 3 · Visual Encoding and Basic Tableau Views</p>
+          <h1>Build the View That Answers the Question</h1>
+          <p>Session 2 gave us a working Tableau environment, an organised Data Pane and a first published workbook. Today we focus on what those fields become visually.</p>
+          <p class="hero-statement">By the end, you should be able to build and defend the three essential view families: bars, lines and maps.</p>
+          <div class="hero-actions">
+            <a class="button" href="#S03-00">Start the bridge</a>
+            <a class="button secondary" href="#journey">Today's Journey</a>
+          </div>
+        </div>
+        <div class="hero-visual s03-value-chain" aria-label="Session 3 learning path">
+          <article><span>01</span><strong>Encode</strong><p>Turn fields into marks and visual properties.</p></article>
+          <article><span>02</span><strong>Prioritise</strong><p>Keep dashboards clear and performant.</p></article>
+          <article><span>03</span><strong>Compare</strong><p>Use bar charts for categories, ranking and composition.</p></article>
+          <article><span>04</span><strong>Trend</strong><p>Use line charts for time and date behaviour.</p></article>
+          <article><span>05</span><strong>Locate</strong><p>Use maps only when geography changes the answer.</p></article>
+          <article><span>06</span><strong>Choose</strong><p>Match the business question to the view family.</p></article>
+          <article><span>07</span><strong>Practice</strong><p>Publish a chart-practice workbook.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <nav class="session-progress-nav" aria-label="Session sections">
+      <a href="#S03-00">Bridge</a>
+      <a href="#S03-01">Encoding</a>
+      <a href="#S03-02">Dashboard</a>
+      <a href="#S03-03">Bars</a>
+      <a href="#S03-04">Lines</a>
+      <a href="#S03-05">Maps</a>
+      <a href="#S03-06">Choose</a>
+      <a href="#S03-07">Practice</a>
+      <a href="#S03-08">Kahoot</a>
+    </nav>
+
+    <section class="container">
+      <div class="progress-wrap" aria-label="Local progress">
+        <strong data-progress-label>0% complete</strong>
+        <progress data-progress max="100" value="0">0%</progress>
+      </div>
+
+      <section id="journey" class="s03-journey">
+        <p class="eyebrow">Today's Journey · 2h live core + extension practice</p>
+        <h2>From field choice to visual judgement.</h2>
+        <p class="lead">We will keep using the Sport Business dataset. Every demo now ends with an immediate student build: reproduce the technique, change the question and explain the visual decision.</p>
+        <ol class="s03-timeline">
+          <li><a href="#S03-00"><span>00:00</span><strong>BRIDGE</strong><em>Data is ready</em><small>Prediction</small></a></li>
+          <li><a href="#S03-01"><span>00:08</span><strong>ENCODE</strong><em>Fields become marks</em><small>Mini visuals</small></a></li>
+          <li><a href="#S03-02"><span>00:20</span><strong>PRIORITISE</strong><em>Dashboard clarity</em><small>Performance check</small></a></li>
+          <li><a href="#S03-03"><span>00:35</span><strong>COMPARE</strong><em>Bar family</em><small>Demo + build sprint</small></a></li>
+          <li><a href="#S03-04"><span>01:00</span><strong>TREND</strong><em>Line family</em><small>Demo + date challenge</small></a></li>
+          <li><a href="#S03-05"><span>01:25</span><strong>LOCATE</strong><em>Map family</em><small>Build-along + individual decision</small></a></li>
+          <li><a href="#S03-06"><span>01:48</span><strong>CHOOSE</strong><em>Which view?</em><small>Applied quiz</small></a></li>
+          <li><a href="#S03-08"><span>01:55</span><strong>CHECK</strong><em>Exit challenge</em><small>Applied review</small></a></li>
+          <li><a href="#S03-07"><span>EXT.</span><strong>PRACTICE</strong><em>Extension brief</em><small>Chart lab</small></a></li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="section-band" id="S03-00">
+      <div class="container">
+        <p class="eyebrow">S03-00 · Bridge from Session 2</p>
+        <h2>We know the data. Now we need to represent it.</h2>
+        <p class="lead">Last session we learned how Tableau interprets fields, how to organise the Data Pane, and how to build a first view. Today we do not restart that journey; we use it.</p>
+        <div class="bridge-statement">
+          <span>Today</span>
+          <p>We move from "Can I make a view?" to "Which view gives the audience the clearest answer?"</p>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Predict: one dataset, three decisions</h3>
+          <p>You have <code>Competition</code>, <code>Match_Date</code>, <code>City</code>, <code>Match_Attendance</code> and <code>Total_Matchday_Revenue</code>. The sporting director asks which competition attracts the largest crowds; the operations team asks when attendance changed; the commercial director asks where revenue is concentrated. What is the most defensible workflow?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="Reusing one chart creates visual consistency, but it ignores that ranking, time and location are different analytical jobs.">Build one chart with all five fields, then duplicate it for each stakeholder so the workbook stays consistent.</button>
+            <button data-correct="true" data-feedback="Correct. Define each decision first, check the required grain and aggregation, then use bars for comparison, a line for time and a map only for the spatial question.">Translate each request into an analytical question, confirm grain and aggregation, then choose the encoding that best supports comparison, time or location.</button>
+            <button data-correct="false" data-feedback="Starting from field types is useful, but it can still produce technically valid charts that answer the wrong stakeholder question.">Select every relevant field and let Show Me produce three technically valid alternatives; choose the most attractive one.</button>
+            <button data-correct="false" data-feedback="A dashboard may eventually combine views, but building it before validating each question and aggregation hides errors rather than solving them.">Start with a dashboard containing a map, line and bars, then decide afterwards what question each view answers.</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="container" id="S03-01">
+      <p class="eyebrow">S03-01 · Visual encoding</p>
+      <h2>Fields do not become "a chart". They become visual properties.</h2>
+      <p class="lead">Fields have meaning before they become visuals. A Tableau field first contributes a role to the view; then Tableau maps that role to a visual encoding.</p>
+      <p class="visual-principle">Fields do not automatically become charts. They become visual properties that help us answer a question.</p>
+      <div class="field-encoding-map" aria-label="Field to purpose to visual encoding map">
+        <article><span>Field</span><strong>Competition</strong><b>What it represents</b><p>Category</p><b>What we may want to see</b><p>Compare competitions.</p><b>Possible encoding</b><p>Position / colour</p></article>
+        <article><span>Field</span><strong>Match_Attendance</strong><b>What it represents</b><p>Quantity</p><b>What we may want to see</b><p>Compare magnitude.</p><b>Possible encoding</b><p>Length / position / size</p></article>
+        <article><span>Field</span><strong>Match_Date</strong><b>What it represents</b><p>Time</p><b>What we may want to see</b><p>Change over time.</p><b>Possible encoding</b><p>Position on a temporal axis</p></article>
+        <article><span>Field</span><strong>City</strong><b>What it represents</b><p>Geography</p><b>What we may want to see</b><p>Where something happens.</p><b>Possible encoding</b><p>Geographic position</p></article>
+      </div>
+      <div class="bridge-statement">
+        <span>Then</span>
+        <p>Those field roles become encoding channels: position, length, colour, size and shape.</p>
+      </div>
+      <div class="encoding-demo-grid">
+        <article><div class="encoding-mini position" aria-hidden="true"><i></i><i></i><i></i></div><div class="encoding-mini baseline" aria-hidden="true"><i></i><i></i><i></i></div><span>Position</span><strong>Where the mark sits</strong><p>Use when ranking, relative comparison, shared axes, time order or geography matters.</p><em>Examples: attendance by competition, revenue by segment, dates on a timeline, cities on a map.</em></article>
+        <article><div class="encoding-mini length" aria-hidden="true"><i></i><i></i><i></i></div><span>Length</span><strong>How long the mark is</strong><p>The core encoding behind bar charts. Works best when bars share the same baseline.</p><em>Examples: attendance by competition, revenue by ticket category, tickets sold by channel.</em></article>
+        <article><div class="encoding-mini colour-purpose" aria-hidden="true"><i></i><i></i><i></i><b></b></div><span>Colour</span><strong>Category, focus, intensity or alert</strong><p>Use colour to distinguish competition, highlight Northside FC, show low-to-high revenue or flag below-target performance.</p><em>Warning: colour is weak for precise numeric comparison and too many colours create noise.</em></article>
+        <article><div class="encoding-mini size" aria-hidden="true"><i></i><i></i><i></i></div><span>Size</span><strong>How large the mark is</strong><p>Useful for approximate magnitude in symbol maps, scatterplots and bubble charts.</p><em>Area is harder to compare precisely than position or length.</em></article>
+        <article><div class="encoding-mini shape-labelled" aria-hidden="true"><i></i><i></i><i></i></div><span>Shape</span><strong>Different mark symbols</strong><p>Useful for category distinction, accessibility support and redundant encoding.</p><em>Examples: actual vs forecast, target vs result, home vs away. Too many shapes become hard to decode.</em></article>
+      </div>
+      <section class="s03-encoding-lab" aria-labelledby="encoding-lab-title">
+        <div><p class="eyebrow">Your turn · Encoding decisions</p><h3 id="encoding-lab-title">How would you show it before choosing a chart?</h3><p>For each brief, choose the visual property that carries the meaning. More than one answer may work, but you must explain the trade-off.</p></div>
+        <div class="encoding-cheat-sheet" aria-label="Visual encoding cheat sheet">
+          <h3>Visual encoding cheat sheet</h3>
+          <div><span>Position</span><p>Best for precise comparison, axes, time and geography.</p></div>
+          <div><span>Length</span><p>Best for magnitude across categories.</p></div>
+          <div><span>Colour</span><p>Best for category, focus, intensity or warning.</p></div>
+          <div><span>Size</span><p>Best for approximate magnitude.</p></div>
+          <div><span>Shape</span><p>Best for category distinction or redundant encoding.</p></div>
+        </div>
+        <div class="s03-encoding-cases">
+          <article data-quiz><span>Case 01</span><h4>Actual versus forecast attendance</h4><p>Management needs to distinguish observed matches from future estimates on the same timeline. Which encoding plan is strongest?</p><div class="quiz-options"><button data-correct="true" data-feedback="Correct. Time and attendance use position; solid versus dashed line style distinguishes status without changing the scale.">One time axis and one attendance axis; use a solid line for actuals and a dashed continuation for forecasts.</button><button data-correct="false" data-feedback="Separate axes can manufacture differences and make actual and forecast values harder to compare directly.">Use a dual axis: actual attendance on the left and forecast attendance on the right.</button><button data-correct="false" data-feedback="Different shapes interrupt the temporal sequence and are harder to decode than line style.">Use a different shape for every actual and forecast match.</button></div><p class="feedback" aria-live="polite"></p><details><summary>Review the justification</summary><div class="s03-answer-chart" role="img" aria-label="Line chart with solid actual attendance followed by dashed forecast attendance"><svg viewBox="0 0 320 150" aria-hidden="true"><path class="axis" d="M30 15V125H305"/><path class="actual" d="M35 105L80 82L125 94L170 48L205 62"/><path class="forecast" d="M205 62L250 44L298 70"/><line class="cut" x1="205" y1="18" x2="205" y2="125"/><text x="72" y="143">ACTUAL</text><text x="238" y="143">FORECAST</text></svg></div><p><b>Position</b> carries time and attendance accurately. Solid versus dashed line style communicates actual versus forecast as a secondary distinction. Colour may reinforce it, but the two series must remain on the same scale.</p></details></article>
+          <article data-quiz><span>Case 02</span><h4>Revenue by competition</h4><p>The audience must compare five totals precisely and identify the largest gap. Which design best supports that task?</p><div class="quiz-options"><button data-correct="false" data-feedback="Treemap area supports approximate magnitude, but five totals and their gaps are more precise on a common baseline.">A treemap sized by revenue and coloured by competition.</button><button data-correct="true" data-feedback="Correct. Aligned bar length is precise, horizontal labels stay readable and descending order reveals the largest gap.">Descending horizontal bars using one common zero baseline.</button><button data-correct="false" data-feedback="A line suggests an ordered sequence between competitions that does not exist.">A line connecting competitions in alphabetical order.</button></div><p class="feedback" aria-live="polite"></p><details><summary>Review the justification</summary><div class="s03-answer-chart" role="img" aria-label="Sorted horizontal bars comparing competition revenue"><svg viewBox="0 0 320 150" aria-hidden="true"><path class="axis" d="M72 12V132H305"/><rect x="72" y="18" width="210" height="18"/><rect x="72" y="45" width="170" height="18"/><rect x="72" y="72" width="128" height="18"/><rect x="72" y="99" width="82" height="18"/><text x="4" y="31">League A</text><text x="4" y="58">League B</text><text x="4" y="85">League C</text><text x="4" y="112">League D</text></svg></div><p>Competition defines categories; revenue controls <b>length from a shared baseline</b>. Sorting reduces search time and makes the gap between adjacent competitors visible without relying on colour or area.</p></details></article>
+          <article data-quiz><span>Case 03</span><h4>Venue revenue across Spain</h4><p>The question is where commercial value is concentrated, not the exact ranking. Which view is defensible?</p><div class="quiz-options"><button data-correct="false" data-feedback="A sorted bar is better for exact ranking, but it removes the spatial clusters that this question asks about.">A Top 10 horizontal bar ranked by venue revenue.</button><button data-correct="true" data-feedback="Correct. Geographic position reveals clusters; symbol size adds approximate commercial magnitude.">A symbol map using venue location for position and revenue for bubble size.</button><button data-correct="false" data-feedback="A filled map aggregates areas and is inappropriate for individual venue points.">A filled map giving every province a categorical colour.</button></div><p class="feedback" aria-live="polite"></p><details><summary>Review the justification</summary><div class="s03-answer-chart map" role="img" aria-label="Symbol map with differently sized revenue bubbles"><svg viewBox="0 0 320 150" aria-hidden="true"><path class="land" d="M48 35L110 18L174 31L250 22L284 58L259 112L191 127L124 114L77 128L38 91Z"/><circle cx="90" cy="76" r="11"/><circle cx="145" cy="55" r="19"/><circle cx="210" cy="82" r="27"/><circle cx="248" cy="48" r="8"/><circle cx="132" cy="101" r="14"/></svg></div><p><b>Geographic position</b> carries the main meaning; <b>size</b> adds approximate revenue. If the stakeholder changes the question to “which venue is first?”, replace or complement the map with sorted bars.</p></details></article>
+          <article data-quiz><span>Case 04</span><h4>Below-target competitions</h4><p>Executives need to find exceptions quickly without turning every category into a different colour. What should carry the message?</p><div class="quiz-options"><button data-correct="true" data-feedback="Correct. Length shows performance, the reference line defines the target and one alert colour directs attention only to exceptions.">Neutral bars plus a target reference line; use one accent colour only for below-target bars.</button><button data-correct="false" data-feedback="A categorical rainbow makes every competition compete for attention and does not explain the target.">Give every competition a different bright colour and add a legend.</button><button data-correct="false" data-feedback="Bubble size is less precise than aligned length and makes target comparison difficult.">Use bubble size for performance and shape for target status.</button></div><p class="feedback" aria-live="polite"></p><details><summary>Review the justification</summary><div class="s03-answer-chart target" role="img" aria-label="Bar chart where only competitions below target are highlighted"><svg viewBox="0 0 320 150" aria-hidden="true"><path class="axis" d="M28 12V126H305"/><line class="target-line" x1="28" y1="55" x2="305" y2="55"/><text x="250" y="48">TARGET</text><rect x="50" y="34" width="38" height="92"/><rect class="alert" x="108" y="74" width="38" height="52"/><rect x="166" y="43" width="38" height="83"/><rect class="alert" x="224" y="88" width="38" height="38"/></svg></div><p><b>Position and length</b> carry performance. The reference line gives the benchmark. Colour is reserved for the exception, creating a clear preattentive alert without turning the chart into a rainbow.</p></details></article>
+        </div>
+      </section>
+      <div class="chart-family-bridge" aria-label="How visual properties produce familiar chart families">
+        <article><strong>Categories + values shown as length</strong><span>Bar chart</span><p>Example: each competition is a category; its revenue controls how long the bar is.</p></article>
+        <article><strong>Dates ordered left to right + values shown vertically</strong><span>Line chart</span><p>Example: each match date has a position on time; revenue has a vertical position; the line connects the sequence.</p></article>
+        <article><strong>Locations placed at their real coordinates</strong><span>Map</span><p>Example: each city appears where it exists geographically; size or colour can add a measure.</p></article>
+      </div>
+      <section class="activity" data-quiz>
+        <h3>Encoding quick check</h3>
+        <p>You need executives to compare revenue across five competitions precisely. Which encoding is the best starting point?</p>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="Bubble size can show approximate magnitude, but it is weaker for exact comparison.">Bubble size</button>
+          <button data-correct="true" data-feedback="Correct. Bar length on a common baseline supports precise category comparison.">Bar length on a common axis</button>
+          <button data-correct="false" data-feedback="Colour categories alone do not show exact revenue differences.">Five unrelated colours</button>
+          <button data-correct="false" data-feedback="Shape is a weak channel for comparing quantitative values.">Different shapes</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="section-band blue-violet-band" id="S03-02">
+      <div class="container">
+        <p class="eyebrow">S03-02 · Dashboard clarity and performance</p>
+        <h2>More visuals do not automatically create a better dashboard.</h2>
+        <p class="lead">More views, filters and marks can create two different kinds of friction: Tableau may struggle to produce the dashboard, or the audience may struggle to understand it.</p>
+        <div class="dashboard-slow-model" aria-label="Two ways a dashboard can feel slow">
+          <h3>A dashboard can feel slow</h3>
+          <div class="dashboard-slow-split">
+            <article>
+              <span>Computationally slow</span>
+              <strong>Tableau struggles</strong>
+              <p>The workbook or data source has too much work to query, calculate or render.</p>
+            </article>
+            <article>
+              <span>Cognitively slow</span>
+              <strong>The user struggles</strong>
+              <p>The dashboard may load quickly, but the viewer needs too much effort to find the message.</p>
+            </article>
+          </div>
+        </div>
+        <div class="cause-effect-grid" aria-label="Dashboard cause and effect stories">
+          <article><span>Cause</span><strong>Too many worksheets</strong><p>Tableau has more views to query, calculate and render.</p><b>What you notice</b><p>The dashboard takes longer to open or feels like a collection of competing charts.</p></article>
+          <article><span>Cause</span><strong>Too many visible filters</strong><p>Every interaction may trigger additional queries or recalculation.</p><b>What you notice</b><p>Changing a filter feels slow, and users face too many choices.</p></article>
+          <article><span>Cause</span><strong>Too many marks</strong><p>Tableau has to render thousands of visual elements.</p><b>What you notice</b><p>The view becomes slower and harder to read because marks overplot.</p></article>
+          <article><span>Cause</span><strong>Map with thousands of marks</strong><p>Many geographic marks must be positioned and drawn.</p><b>What you notice</b><p>The map feels sluggish, cluttered and difficult to interpret.</p></article>
+          <article><span>Cause</span><strong>Slow live connection</strong><p>Interactions depend on the underlying source responding.</p><b>What you notice</b><p>The dashboard waits after filters or navigation. Consider an extract only if freshness requirements allow it.</p></article>
+          <article><span>Cause</span><strong>Heavy calculations</strong><p>More computation is required before the view can be displayed.</p><b>What you notice</b><p>Loading or interaction becomes slower, especially across large data scopes.</p></article>
+        </div>
+        <div class="impact-matrix" aria-label="Dashboard issues affecting Tableau and users">
+          <h3>Some problems affect both the machine and the human.</h3>
+          <div>
+            <article><strong>Too many marks</strong><span>Tableau</span><span>User</span><p>More rendering work and more visual elements to decode.</p></article>
+            <article><strong>Too many worksheets</strong><span>Tableau</span><span>User</span><p>More views to process and more competing information.</p></article>
+            <article><strong>Too many filters</strong><span>Tableau</span><span>User</span><p>More query triggers and more decisions for the viewer.</p></article>
+            <article><strong>Slow live connection</strong><span>Tableau</span><p>The source response time controls the dashboard response.</p></article>
+            <article><strong>Weak visual hierarchy</strong><span>User</span><p>The dashboard may load, but the audience does not know where to look.</p></article>
+          </div>
+        </div>
+        <div class="symptom-diagnostic-grid" aria-label="Dashboard diagnosis examples">
+          <article><span>I notice</span><strong>Changing a filter is slow.</strong><b>It might be</b><p>Too many worksheets responding, expensive calculations, or a slow live connection.</p><b>First check</b><p>Which worksheets are affected by this filter?</p></article>
+          <article><span>I notice</span><strong>The map feels overloaded.</strong><b>It might be</b><p>Too many geographic marks, too much detail, or a map being used when location is not the real question.</p><b>First check</b><p>Can geography be filtered, aggregated, or replaced by a clearer view?</p></article>
+          <article><span>I notice</span><strong>It loads quickly, but I do not know where to look.</strong><b>It might be</b><p>Too many worksheets, repeated information, weak hierarchy, or unnecessary decoration.</p><b>First check</b><p>Does every view answer a necessary business question?</p></article>
+          <article><span>I notice</span><strong>The same information appears several times.</strong><b>It might be</b><p>The dashboard is trying to prove the same point with redundant views.</p><b>First check</b><p>Which view communicates the message most clearly?</p></article>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Performance quick check</h3>
+          <p>A six-sheet commercial dashboard opens in four seconds, but changing the Region filter takes twelve. The filter updates every sheet; one map contains venue-level marks and two sheets use the same calculated margin field. What is the strongest <em>first diagnostic move</em>?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="An extract may help a slow source, but this changes the architecture before identifying which sheet or query causes the twelve-second interaction.">Convert the entire workbook to an extract immediately.</button>
+            <button data-correct="true" data-feedback="Correct. Limit the filter to selected sheets or test the sheets individually, then compare response times. This isolates whether the venue map, calculation or query fan-out is responsible.">Temporarily limit the filter to selected sheets and test response time sheet by sheet.</button>
+            <button data-correct="false" data-feedback="Aggregating the map is a credible optimisation, but doing it first assumes the map is the bottleneck without evidence.">Aggregate the venue map to city level before testing anything else.</button>
+            <button data-correct="false" data-feedback="Hiding filters may reduce cognitive load, but it does not tell us why this particular interaction takes twelve seconds.">Move the filter into a show/hide container.</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+        <div class="diagnostic-flow" aria-label="Beginner dashboard diagnostic workflow">
+          <article><span>01</span><strong>Observe the symptom</strong><p>Describe what happens and when: slow initial load, slow filter, crowded map or unclear message.</p><b>Evidence:</b><p>“Region filter takes 12 seconds” is useful. “The dashboard is bad” is not.</p></article>
+          <article><span>02</span><strong>Classify the friction</strong><p>Decide whether the machine is slow, the audience is confused, or both problems occur together.</p><b>Example:</b><p>A fast-loading dashboard with 14 competing charts is cognitively slow, not computationally slow.</p></article>
+          <article><span>03</span><strong>Isolate a likely cause</strong><p>Change one component at a time: a sheet, filter, calculation, connection or level of detail.</p><b>Rule:</b><p>Do not optimise five things together—you will not know what caused the improvement.</p></article>
+          <article><span>04</span><strong>Simplify deliberately</strong><p>Reduce only what does not serve the question: marks, responsive sheets, filters, calculations or visual objects.</p><b>Question:</b><p>What analytical capability would the user lose if this element disappeared?</p></article>
+          <article><span>05</span><strong>Test the same action</strong><p>Repeat the original task under the same conditions and compare time, clarity or error rate.</p><b>Decision:</b><p>Keep the change only if the measured experience improves without damaging the answer.</p></article>
+        </div>
+        <div class="bridge-statement">
+          <span>Principle</span>
+          <p>One of the easiest ways to avoid bloated dashboards is to master a small number of basic views and choose them deliberately. Bars compare categories. Lines show change over time. Maps answer where.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-divider light" aria-label="Learning phase: bar charts">
+      <div class="container"><span class="feature-icon" aria-hidden="true">BAR</span><strong>Bars = Compare</strong><p>Bar charts answer: how do categories compare?</p></div>
+    </section>
+
+    <section class="container" id="S03-03">
+      <p class="eyebrow">S03-03 · Bar charts</p>
+      <h2>Use bars when the business question is about categories.</h2>
+      <p class="lead">Bars are powerful because aligned length is easy to compare. The variant should match the comparison: magnitude, ranking, composition, proportion or benchmark.</p>
+      <div class="chart-variant-grid s03-chart-question-grid">
+        <article><div class="mini-chart simple-bars" aria-hidden="true"><i></i><i></i><i></i></div><span>Simple bar</span><details><summary>What would you use this for?</summary><p>Compare one measure across a manageable set of categories—for example average attendance by competition.</p><em>Watch out: too many categories slow the comparison.</em></details></article>
+        <article><div class="mini-chart horizontal-bars" aria-hidden="true"><i></i><i></i><i></i></div><span>Horizontal bar</span><details><summary>What would you use this for?</summary><p>Rank categories when labels are long or numerous—for example revenue by fan segment.</p><em>Orientation improves readability; it does not change the analytical purpose.</em></details></article>
+        <article><div class="mini-chart stacked-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><span>Stacked bar</span><details><summary>What would you use this for?</summary><p>Show total magnitude and composition together—for example competition revenue split by ticket category.</p><em>Middle segments are difficult to compare precisely.</em></details></article>
+        <article><div class="mini-chart percent-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><span>100% stacked</span><details><summary>What would you use this for?</summary><p>Compare proportional mix across categories—for example fan-segment share by competition.</p><em>Absolute totals disappear when every bar becomes 100%.</em></details></article>
+        <article><div class="mini-chart sorted-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Sorted bar</span><details><summary>What would you use this for?</summary><p>Make rank the main message—for example which sales channels sell the most tickets.</p><em>Sorting changes reading speed, not the underlying values.</em></details></article>
+        <article><div class="mini-chart ref-bars" aria-hidden="true"><i></i><i></i><i></i><b></b></div><span>Bar + reference line</span><details><summary>What would you use this for?</summary><p>Compare categories against a meaningful benchmark—for example competitions above or below average attendance.</p><em>The line must represent a benchmark the audience understands.</em></details></article>
+      </div>
+      <div class="bar-decision-map" aria-label="Bar chart decision map">
+        <h3>What do you need to understand?</h3>
+        <div>
+          <article><div class="mini-chart simple-bars" aria-hidden="true"><i></i><i></i><i></i></div><span>Magnitude</span><strong>Simple bar</strong><p><b>Question:</b> How much attendance does each competition generate?</p><p><b>Why:</b> Easy comparison of category values.</p><p><b>Watch out:</b> Too many categories.</p></article>
+          <article><div class="mini-chart sorted-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Ranking</span><strong>Sorted bar</strong><p><b>Question:</b> Which sales channels generate the highest revenue?</p><p><b>Why:</b> Ordering makes strongest and weakest categories obvious.</p><p><b>Watch out:</b> Sorting does not change the data.</p></article>
+          <article><div class="mini-chart horizontal-bars" aria-hidden="true"><i></i><i></i><i></i></div><span>Long category labels</span><strong>Horizontal bar</strong><p><b>Question:</b> Which fan segment has the highest ticket revenue?</p><p><b>Why:</b> Labels remain readable while bars keep a common baseline.</p><p><b>Watch out:</b> Avoid unnecessary colour.</p></article>
+          <article><div class="mini-chart stacked-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><span>Total + composition</span><strong>Stacked bar</strong><p><b>Question:</b> How much revenue does each competition generate, and how is it split by ticket category?</p><p><b>Why:</b> Total bar length shows magnitude; segments show composition.</p><p><b>Watch out:</b> Middle segments are harder to compare precisely.</p></article>
+          <article><div class="mini-chart percent-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><span>Proportion / mix</span><strong>100% stacked bar</strong><p><b>Question:</b> How does fan-segment mix differ across competitions?</p><p><b>Why:</b> Every bar is normalised to 100%.</p><p><b>Watch out:</b> Absolute totals disappear.</p></article>
+          <article><div class="mini-chart ref-bars" aria-hidden="true"><i></i><i></i><i></i><b></b></div><span>Benchmark</span><strong>Bar + reference line</strong><p><b>Question:</b> Which competitions are above or below average attendance?</p><p><b>Why:</b> Ranking plus benchmark context.</p><p><b>Watch out:</b> The benchmark choice must be meaningful.</p></article>
+        </div>
+      </div>
+      <section class="live-demo-card">
+        <p class="eyebrow">Guided Tableau build · Everyone works</p>
+        <h3>Build the bar family with me</h3>
+        <div class="download-card"><div><span>Prepared Session 3 workbook</span><strong>Bars · Lines · Superstore Maps · Model answers</strong><p>Download the packaged workbook containing the 14 guided demos, the embedded Superstore Orders source and six solved individual-answer worksheets. Attempt each task before opening its answer tab.</p></div><a class="button" href="../../data/Session3-ready.twbx" download>Download Session3-ready.twbx</a></div>
+        <div class="s03-build-along"><strong>How this works</strong><p>I demonstrate one step, then pause. You reproduce the same step in your workbook and raise your hand when your checkpoint matches. Nobody moves to the next step until the class is ready.</p><span>Watch one step → build it → check it → continue</span></div>
+        <div class="demo-card-grid">
+          <article class="demo-card"><header><span>Demo 01</span><strong>Simple bar</strong></header><div class="mini-chart simple-bars" aria-hidden="true"><i></i><i></i><i></i></div><h4>Which competitions attract the highest average attendance?</h4><div class="field-chip-row"><span>Dimension · Competition</span><span>Measure · Match_Attendance</span><span>Aggregation · AVG</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create the sheet</strong><p>Open the Session 2 workbook. Click the <b>New Worksheet</b> icon at the bottom and double-click the new tab name.</p></li><li><strong>Name it immediately</strong><p>Type `S03_BAR_01_SIMPLE` and press Enter.</p></li><li><strong>Add the categories</strong><p>Find `Competition` in the Data pane and drag it to <b>Columns</b>. Check that one header appears per competition.</p></li><li><strong>Add the value</strong><p>Find `Match_Attendance` and drag it to <b>Rows</b>. Tableau creates one vertical mark per competition.</p></li><li><strong>Change SUM to AVG</strong><p>Open the menu on `SUM(Match_Attendance)` and choose <b>Measure → Average</b>. The pill must now read `AVG(Match_Attendance)`.</p></li><li><strong>Confirm the mark</strong><p>Open the mark-type menu on the Marks card and select <b>Bar</b> if Tableau selected another mark.</p></li><li><strong>Sort and format</strong><p>Click Sort Descending. Use one neutral colour and format attendance as whole values.</p></li><li><strong>Write the title</strong><p>Double-click the title and type “Which competitions attract the highest average attendance?”.</p></li><li><strong>Quality check</strong><p>Confirm one bar per competition, AVG rather than SUM, a zero baseline and no decorative legend.</p></li></ol>
+</details><p><b>While building, ask:</b> Why AVG rather than SUM?</p><p><b>Check:</b> One bar per competition, readable axis and question-led title.</p></article>
+          <article class="demo-card"><header><span>Demo 02</span><strong>Horizontal bar</strong></header><div class="mini-chart horizontal-bars" aria-hidden="true"><i></i><i></i><i></i></div><h4>Which fan segments generate the most ticket revenue?</h4><div class="field-chip-row"><span>Dimension · Fan_Segment</span><span>Measure · Ticket_Revenue</span><span>Aggregation · SUM</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create and rename</strong><p>Click <b>New Worksheet</b>, double-click its tab and type `S03_BAR_02_HORIZONTAL`.</p></li><li><strong>Add category labels</strong><p>Drag `Fan_Segment` to <b>Rows</b>. The segment names should appear vertically on the left.</p></li><li><strong>Add revenue</strong><p>Drag `Ticket_Revenue` to <b>Columns</b>. Check that the pill reads `SUM(Ticket_Revenue)`.</p></li><li><strong>Confirm horizontal bars</strong><p>Select <b>Bar</b> on the Marks card. The bars must extend left to right.</p></li><li><strong>Sort the ranking</strong><p>Select the `Fan_Segment` header or pill and click <b>Sort Descending</b>.</p></li><li><strong>Format the measure</strong><p>Right-click the axis, choose <b>Format</b>, select Currency and use K or M display units if needed.</p></li><li><strong>Decide on labels</strong><p>Open Marks → Label and enable labels only if they improve reading without duplicating the axis.</p></li><li><strong>Finish the title</strong><p>Write “Which fan segments generate the most ticket revenue?” and remove purposeless colour legends.</p></li><li><strong>Quality check</strong><p>Confirm descending order, readable labels and an answer visible in under five seconds.</p></li></ol>
+</details><p><b>While building, ask:</b> What did the horizontal orientation improve?</p><p><b>Common mistake:</b> Adding a different bright colour to every segment without a purpose.</p></article>
+          <article class="demo-card"><header><span>Demo 03</span><strong>Stacked bar</strong></header><div class="mini-chart stacked-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><h4>How is ticket revenue composed within each competition?</h4><div class="field-chip-row"><span>Dimension · Competition</span><span>Measure · Ticket_Revenue</span><span>Colour · Fan_Segment</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create and rename</strong><p>Click <b>New Worksheet</b> and name the tab `S03_BAR_03_STACKED`.</p></li><li><strong>Build total revenue first</strong><p>Drag `Competition` to <b>Columns</b> and `Ticket_Revenue` to <b>Rows</b>. Verify that revenue uses SUM.</p></li><li><strong>Confirm the base bars</strong><p>Select <b>Bar</b> on the Marks card. Each bar should show total revenue for one competition.</p></li><li><strong>Add composition</strong><p>Drag `Fan_Segment` to <b>Colour</b>. Each competition bar should split into segments.</p></li><li><strong>Turn stacking on</strong><p>If segments appear side by side, choose <b>Analysis → Stack Marks → On</b>.</p></li><li><strong>Edit the palette</strong><p>Open Colour → Edit Colors and choose a limited categorical palette with distinguishable adjacent segments.</p></li><li><strong>Clean the tooltip</strong><p>Open Tooltip and retain Competition, Fan Segment and Ticket Revenue. Remove technical or repeated text.</p></li><li><strong>Add the title</strong><p>Write “How is ticket revenue composed within each competition?” and retain the meaningful colour legend.</p></li><li><strong>Quality check</strong><p>Confirm totals remain comparable and explain why middle segments are harder to compare.</p></li></ol>
+</details><p><b>Why SUM—not AVG?</b> The question is how each competition's <em>total</em> ticket revenue is divided among fan segments, so revenue must remain additive. AVG would answer a different question—the average revenue per underlying row—and could distort the comparison when groups contain different numbers of records.</p><p><b>While building, ask:</b> What became easier, and what became harder?</p><p><b>Check:</b> The colour legend has a clear analytical purpose.</p></article>
+          <article class="demo-card"><header><span>Demo 04</span><strong>100% stacked</strong></header><div class="mini-chart percent-bars" aria-hidden="true"><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div><h4>How does fan-segment mix differ across competitions?</h4><div class="field-chip-row"><span>Dimension · Competition</span><span>Colour · Fan_Segment</span><span>Table calc · Percent of Total</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the stacked view</strong><p>Right-click `S03_BAR_03_STACKED`, choose <b>Duplicate</b> and rename the copy `S03_BAR_04_100PCT`.</p></li><li><strong>Keep SUM as the source aggregation</strong><p>We first calculate each segment's <b>SUM(Ticket_Revenue)</b>. Revenue is additive; AVG would describe an average row, not share of total revenue.</p></li><li><strong>Add the calculation</strong><p>Choose <b>Quick Table Calculation → Percent of Total</b> on `SUM(Ticket_Revenue)`.</p></li><li><strong>Set the direction correctly</strong><p>Choose <b>Edit Table Calculation → Specific Dimensions</b>. Tick only `Fan_Segment`; leave `Competition` as the partition. Tableau must restart the percentage inside every competition.</p></li><li><strong>Test every bar</strong><p>Hover across the segments of each competition. Every competition—not the whole table—must total approximately 100%.</p></li><li><strong>Format the result</strong><p>Format the axis as Percentage with zero or one decimal place and fix it from 0% to 100% if necessary.</p></li><li><strong>Retitle the view</strong><p>Write “How does fan-segment mix differ across competitions?”.</p></li><li><strong>Quality check</strong><p>Confirm equal bar lengths and state clearly that absolute revenue is no longer visible.</p></li></ol>
+</details><p><b>Why SUM—not AVG?</b> The numerator is each segment's total revenue and the denominator is its competition's total revenue: <code>SUM(segment revenue) / SUM(competition revenue)</code>. AVG would only be valid for a different business question about average revenue per record.</p><p><b>While building, ask:</b> What did we lose when every bar became 100%?</p><p><b>Common mistake:</b> Computing Percent of Total across both fields, which makes the entire table 100% instead of each competition.</p></article>
+          <article class="demo-card"><header><span>Demo 05</span><strong>Sorted bar</strong></header><div class="mini-chart sorted-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h4>Which opponents generate the highest total matchday revenue?</h4><div class="field-chip-row"><span>Dimension · Opponent</span><span>Measure · Total_Matchday_Revenue</span><span>Aggregation · SUM</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create and rename</strong><p>Click <b>New Worksheet</b> and name it `S03_BAR_05_SORTED`.</p></li><li><strong>Add opponents</strong><p>Drag `Opponent` to <b>Rows</b>.</p></li><li><strong>Add revenue</strong><p>Drag `Total_Matchday_Revenue` to <b>Columns</b> and confirm the aggregation is SUM.</p></li><li><strong>Read it unsorted</strong><p>Pause and note how long it takes to identify the strongest opponent fixture portfolio.</p></li><li><strong>Sort descending</strong><p>Select the header or dimension pill and click the descending-sort icon.</p></li><li><strong>Format values</strong><p>Use currency with sensible display units. Add labels only if the axis is insufficient.</p></li><li><strong>Control colour</strong><p>Keep bars neutral or highlight only the leader. Do not assign unrelated colours.</p></li><li><strong>Add the title</strong><p>Write “Which opponents generate the highest total matchday revenue?”.</p></li><li><strong>Quality check</strong><p>Confirm the ranking reads top to bottom and explain that sorting did not change the data.</p></li></ol>
+</details><p><b>While building, ask:</b> Did the data change, or did the story become easier to read?</p><p><b>Why it works:</b> Ordering supports immediate ranking.</p></article>
+          <article class="demo-card"><header><span>Demo 06</span><strong>Reference line</strong></header><div class="mini-chart ref-bars" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h4>Which competitions sit above average attendance?</h4><div class="field-chip-row"><span>Dimension · Competition</span><span>Measure · Match_Attendance</span><span>Reference · Average</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the attendance bar</strong><p>Right-click `S03_BAR_01_SIMPLE`, choose <b>Duplicate</b> and rename the copy `S03_BAR_06_REFERENCE`.</p></li><li><strong>Verify the view</strong><p>Confirm `Competition` and `AVG(Match_Attendance)` remain in the view.</p></li><li><strong>Open Analytics</strong><p>Click the <b>Analytics</b> tab beside Data in the left pane.</p></li><li><strong>Add the line</strong><p>Drag <b>Reference Line</b> onto the view and drop it on <b>Table</b>.</p></li><li><strong>Define the value</strong><p>In the dialog, set Value to <b>Average</b> of `AVG(Match_Attendance)`.</p></li><li><strong>Label honestly</strong><p>Set the label to “Overall average attendance”. Do not call it a target.</p></li><li><strong>Format and apply</strong><p>Choose a secondary line style, click OK and identify bars above and below it.</p></li><li><strong>Retitle the view</strong><p>Write “Which competitions sit above average attendance?”.</p></li><li><strong>Quality check</strong><p>Confirm the line uses the intended scope and remove it if it does not change interpretation.</p></li></ol>
+</details><p><b>While building, ask:</b> How did the line change the interpretation?</p><p><b>Common mistake:</b> Adding a benchmark that no decision-maker cares about.</p></article>
+        </div>
+      </section>
+      <section class="s03-student-sprint" aria-labelledby="bar-sprint-title">
+        <div class="s03-sprint-head"><div><p class="eyebrow">Your turn · Individual bar build</p><h3 id="bar-sprint-title">Compare the weight of Club Website across competitions.</h3><p>Build one 100% stacked bar chart and answer the business question.</p></div><strong><span>10</span> minutes</strong></div>
+        <div class="s03-problem-brief"><span>Business question</span><p><b>What percentage of each competition's ticket revenue comes through the <code>Club Website</code> sales channel, compared with the rest of the sales channels?</b></p><p>Compare all competitions and identify where Club Website has the greatest and the smallest weight.</p></div>
+        <div class="s03-individual-deliverable"><div><span>Deliverable</span><strong>One 100% stacked bar chart</strong><p>Name the worksheet <code>S03_YOU_CLUB_WEBSITE_SHARE</code> and write one sentence answering the business question with the relevant percentages.</p></div><div><span>Required fields</span><ul><li><code>Competition</code></li><li><code>Sales_Channel</code></li><li><code>Ticket_Revenue</code></li></ul></div></div>
+      </section>
+    </section>
+
+    <section class="phase-divider" aria-label="Learning phase: line charts">
+      <div class="container"><span class="feature-icon" aria-hidden="true">LIN</span><strong>Lines = Change Over Time</strong><p>Bars compare categories. Lines show movement across ordered time.</p></div>
+    </section>
+
+    <section class="section-band" id="S03-04">
+      <div class="container">
+        <p class="eyebrow">S03-04 · Line charts</p>
+        <h2>Use lines when order matters.</h2>
+        <p class="lead">A line chart answers how a measure changes across an ordered continuum, usually time. Date behaviour changes how Tableau structures the question.</p>
+        <div class="line-date-comparison">
+          <article><span>Discrete Month</span><div class="mini-chart discrete-line" aria-hidden="true"><i>Jan</i><i>Feb</i><i>Mar</i><i>Apr</i></div><strong>Separate period headers</strong><p>Useful when comparing months as categories.</p></article>
+          <article><span>Continuous Date</span><div class="mini-chart continuous-line" aria-hidden="true"><b></b></div><strong>Continuous timeline</strong><p>Useful when reading progression, peaks and trend.</p></article>
+          <article><span>Multiple Lines</span><div class="mini-chart multi-line" aria-hidden="true"><b></b><b></b><b></b></div><strong>Comparison over time</strong><p>Useful for a few competitions or segments; noisy with too many lines.</p></article>
+          <article><span>Line + Reference</span><div class="mini-chart line-ref" aria-hidden="true"><b></b><i></i></div><strong>Above or below a benchmark</strong><p>Useful for average or target context.</p></article>
+        </div>
+        <div class="dual-axis-note">
+          <div class="mini-chart dual-axis-mini" aria-hidden="true"><b></b><b></b><i></i><i></i></div>
+          <div>
+            <p class="eyebrow">Dual Axis · beginner caution</p>
+            <h3>Two measures can share one time view, but scales can mislead.</h3>
+            <p>Because no later developed session currently teaches Dual Axis, we will cover the minimum useful workflow here: when two measures such as attendance and average ticket price need to be compared over time, Tableau can place them in one view using two axes. Always check units and axis ranges.</p>
+            <p class="visual-principle">Two lines moving together does not prove causation.</p>
+          </div>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Discrete or continuous?</h3>
+          <p>Management wants to know when attendance first started falling during the season. Which date treatment is the better starting point?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="Discrete months can compare period totals, but the question asks when movement began.">Discrete month headers</button>
+            <button data-correct="true" data-feedback="Correct. A continuous date axis makes movement through time easier to follow.">Continuous date axis</button>
+            <button data-correct="false" data-feedback="A sorted bar removes the time sequence.">Sorted bar</button>
+            <button data-correct="false" data-feedback="A map cannot show when a trend began.">Symbol map</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+        <section class="live-demo-card">
+          <p class="eyebrow">Guided Tableau build · Everyone works</p>
+          <h3>Build the line family with me</h3>
+          <div class="s03-build-along"><strong>How this works</strong><p>Keep Tableau open. I complete one action and pause; you reproduce it before we continue. At each checkpoint, compare your pill colour, aggregation, axis and mark type with mine.</p><span>Watch one step → build it → check it → continue</span></div>
+          <div class="demo-card-grid">
+            <article class="demo-card"><header><span>Demo 01</span><strong>Discrete date</strong></header><div class="mini-chart discrete-line" aria-hidden="true"><i>Jan</i><i>Feb</i><i>Mar</i><i>Apr</i></div><h4>How does average attendance differ by month?</h4><div class="field-chip-row"><span>Date · Match_Date</span><span>Measure · Match_Attendance</span><span>Date behaviour · Discrete Month</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create and rename</strong><p>Click <b>New Worksheet</b> and name it `S03_LINE_01_DISCRETE`.</p></li><li><strong>Add the date</strong><p>Drag `Match_Date` to <b>Columns</b>.</p></li><li><strong>Select discrete Month</strong><p>Open the date pill menu. In the upper discrete date-part section, choose <b>Month</b>. The pill should be blue and read `MONTH(Match_Date)`.</p></li><li><strong>Add attendance</strong><p>Drag `Match_Attendance` to <b>Rows</b>.</p></li><li><strong>Change the aggregation</strong><p>Open `SUM(Match_Attendance)` and choose <b>Measure → Average</b>.</p></li><li><strong>Set the mark type</strong><p>Choose <b>Line</b> on the Marks card if Tableau has not selected it automatically.</p></li><li><strong>Inspect the headers</strong><p>Confirm Jan, Feb, Mar and other months appear as separate headers rather than one continuous axis.</p></li><li><strong>Add the title</strong><p>Write “How does average attendance differ by month?”.</p></li><li><strong>Quality check</strong><p>Confirm the date pill is blue/discrete, attendance uses AVG and months are being compared as recurring categories.</p></li></ol>
+</details><p><b>While building, ask:</b> Are we comparing months or following a timeline?</p><p><b>Check:</b> Month labels appear as distinct period headers.</p></article>
+            <article class="demo-card"><header><span>Demo 02</span><strong>Continuous date</strong></header><div class="mini-chart continuous-line" aria-hidden="true"><b></b></div><h4>How has attendance evolved throughout the season?</h4><div class="field-chip-row"><span>Date · Match_Date</span><span>Measure · Match_Attendance</span><span>Date behaviour · Continuous</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the discrete view</strong><p>Right-click `S03_LINE_01_DISCRETE`, choose <b>Duplicate</b> and rename it `S03_LINE_02_CONTINUOUS`.</p></li><li><strong>Open the date menu</strong><p>Click the arrow on the blue `MONTH(Match_Date)` pill.</p></li><li><strong>Select continuous Month</strong><p>Choose <b>Month</b> from the lower continuous date-value section. The pill should turn green.</p></li><li><strong>Confirm the axis</strong><p>Check that the separate month headers become one continuous temporal axis.</p></li><li><strong>Confirm Line marks</strong><p>On the Marks card choose <b>Line</b>. Do not add category colour yet.</p></li><li><strong>Inspect the timeline</strong><p>Look for peaks, falls and turning points. Check that dates are in chronological order.</p></li><li><strong>Choose the right granularity</strong><p>If monthly aggregation hides too much, open the date menu and test Exact Date or Week; keep Month for this demo.</p></li><li><strong>Retitle the view</strong><p>Write “How has attendance evolved throughout the season?”.</p></li><li><strong>Quality check</strong><p>Confirm the pill is green/continuous and explain what changed even though the underlying records did not.</p></li></ol>
+</details><p><b>While building, ask:</b> What changed: the data or the time structure?</p><p><b>Why it works:</b> The continuous axis supports progression and turning points.</p></article>
+            <article class="demo-card"><header><span>Demo 03</span><strong>Multiple lines</strong></header><div class="mini-chart multi-line" aria-hidden="true"><b></b><b></b><b></b></div><h4>How has attendance evolved by competition?</h4><div class="field-chip-row"><span>Date · Match_Date</span><span>Measure · Match_Attendance</span><span>Colour · Competition</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the continuous line</strong><p>Right-click `S03_LINE_02_CONTINUOUS`, choose <b>Duplicate</b> and rename it `S03_LINE_03_MULTI`.</p></li><li><strong>Add the series</strong><p>Drag `Competition` from the Data pane to <b>Colour</b> on the Marks card.</p></li><li><strong>Check the result</strong><p>Confirm Tableau draws one line per competition and creates a colour legend.</p></li><li><strong>Inspect mark density</strong><p>Look for overlapping lines and crossings. Count whether the number of series is still readable.</p></li><li><strong>Edit the colours</strong><p>Open Colour → Edit Colors and use a restrained categorical palette.</p></li><li><strong>Create focus if needed</strong><p>Drag `Competition` to Filters to show only relevant series, or use a highlighter rather than labelling every point.</p></li><li><strong>Clean the tooltip</strong><p>Keep Date, Competition and AVG Attendance. Remove redundant generated text.</p></li><li><strong>Add the title</strong><p>Write “How has attendance evolved by competition?”.</p></li><li><strong>Quality check</strong><p>Confirm viewers can follow each series; if not, reduce or highlight rather than adding more colours.</p></li></ol>
+</details><p><b>While building, ask:</b> At what point do extra lines stop helping?</p><p><b>Common mistake:</b> Treating every category as needing its own colour.</p></article>
+            <article class="demo-card"><header><span>Demo 04</span><strong>Reference line</strong></header><div class="mini-chart line-ref" aria-hidden="true"><b></b><i></i></div><h4>When did attendance sit below the season average?</h4><div class="field-chip-row"><span>Date · Match_Date</span><span>Measure · Match_Attendance</span><span>Reference · Average</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the continuous trend</strong><p>Right-click `S03_LINE_02_CONTINUOUS`, choose <b>Duplicate</b> and rename it `S03_LINE_04_REFERENCE`.</p></li><li><strong>Verify the timeline</strong><p>Confirm the green continuous date pill and `AVG(Match_Attendance)` are still present.</p></li><li><strong>Open Analytics</strong><p>Click the <b>Analytics</b> tab in the left pane.</p></li><li><strong>Add a table reference line</strong><p>Drag <b>Reference Line</b> to the view and drop it on <b>Table</b>.</p></li><li><strong>Set the benchmark</strong><p>Choose Average of `AVG(Match_Attendance)` as the value.</p></li><li><strong>Name the benchmark</strong><p>Set a custom label such as “Season average”. Avoid implying that it is a formal target.</p></li><li><strong>Format the line</strong><p>Use a thin contrasting line and optional light fill only if it improves above/below reading.</p></li><li><strong>Identify the periods</strong><p>Click OK and note the first period that falls below the benchmark.</p></li><li><strong>Quality check</strong><p>Retitle the view “When did attendance sit below the season average?” and verify the line scope is the entire table.</p></li></ol>
+</details><p><b>While building, ask:</b> Which periods now look weaker than expected?</p><p><b>Common mistake:</b> Letting the reference line imply a target when it is only an average.</p></article>
+            <article class="demo-card"><header><span>Demo 05</span><strong>Dual Axis</strong></header><div class="mini-chart dual-axis-mini" aria-hidden="true"><b></b><b></b><i></i><i></i></div><h4>Do attendance and average ticket price move together?</h4><div class="field-chip-row"><span>Date · Match_Date</span><span>Measure · Match_Attendance</span><span>Measure · Average_Ticket_Price</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create the base sheet</strong><p>Duplicate `S03_LINE_02_CONTINUOUS` and rename it `S03_LINE_05_DUAL_AXIS`.</p></li><li><strong>Verify measure one</strong><p>Confirm the view contains continuous `Match_Date` and `AVG(Match_Attendance)`.</p></li><li><strong>Add measure two</strong><p>Drag `Average_Ticket_Price` to <b>Rows</b> beside the attendance pill. Change its aggregation to AVG if necessary.</p></li><li><strong>Create Dual Axis</strong><p>Open the menu on the second measure pill or right-click its axis and choose <b>Dual Axis</b>.</p></li><li><strong>Inspect both axes</strong><p>Read the left and right units. Attendance and price are different measures, so do not synchronise automatically.</p></li><li><strong>Edit each Marks card</strong><p>Use the separate Marks cards for attendance and price. Set both to Line and choose two clearly distinguishable colours.</p></li><li><strong>Label the axes</strong><p>Edit the left title to “Average attendance” and the right title to “Average ticket price”. Format price as currency.</p></li><li><strong>Check visual distortion</strong><p>Change an axis range temporarily and observe how easily apparent co-movement can change. Restore a defensible automatic range.</p></li><li><strong>Quality check</strong><p>Write “Do attendance and average ticket price move together?” and state that similar movement does not demonstrate causation.</p></li></ol>
+</details><p><b>While building, ask:</b> Are the lines genuinely related, or are the axes creating that impression?</p><p><b>Warning:</b> Two lines moving together does not prove causation.</p></article>
+          </div>
+        </section>
+        <section class="s03-student-sprint" aria-labelledby="line-sprint-title">
+          <div class="s03-sprint-head"><div><p class="eyebrow">Your turn · Individual date challenge</p><h3 id="line-sprint-title">Build two versions. Decide which one survives.</h3><p>Work individually. The objective is to recognise how Tableau's date choice changes the analytical question.</p></div><strong><span>15</span> minutes</strong></div>
+          <div class="s03-problem-brief"><span>Business problem</span><p><b>You support the matchday team.</b> They suspect that revenue lost momentum during the season, but the monthly report treats months as isolated totals and hides when the movement changed.</p><p><b>Decision to support:</b> Which time structure makes the change visible, and which period should management investigate?</p></div>
+          <details class="s03-guided-reveal"><summary>Reveal the individual build · Detailed steps</summary><ol><li>Create a worksheet named `S03_YOU_LINE_DISCRETE`.</li><li>Drag `Match_Date` to Columns and choose the blue discrete Month date part.</li><li>Drag `Total_Matchday_Revenue` to Rows and keep SUM.</li><li>Select Line marks and title the view as a month comparison.</li><li>Duplicate the sheet and name it `S03_YOU_LINE_CONTINUOUS`.</li><li>Open the date pill and select the green continuous Month value.</li><li>Confirm the headers become a continuous time axis.</li><li>Add an average reference line from the Analytics pane.</li><li>Annotate the clearest turning point or weakest period.</li><li>Keep the stronger version and write a one-sentence insight naming period, direction and measure.</li></ol></details>
+          <div class="s03-individual-deliverable"><div><span>Individual deliverable</span><strong>Two date treatments + one final view</strong><p><code>S03_YOU_LINE_DISCRETE</code>, <code>S03_YOU_LINE_CONTINUOUS</code> and a final annotated worksheet answering when momentum changed.</p><p><b>After you commit:</b> compare with <code>S03_ANSWER_LINE_DISCRETE</code> and <code>S03_ANSWER_LINE_CONTINUOUS</code> in the prepared workbook.</p></div><div><span>Before you finish</span><ul><li>The pill colours match the intended date behaviour.</li><li>The reference line is labelled as an average.</li><li>The annotation points to visible evidence.</li><li>The insight names period, direction and measure.</li></ul></div></div>
+          <section class="activity" data-quiz><h4>Interpret before decorating</h4><p>Two measures appear to rise together on a dual-axis chart. What can you safely say?</p><div class="quiz-options"><button data-correct="false" data-feedback="Co-movement in a visual does not establish causality.">Higher ticket prices caused attendance to rise.</button><button data-correct="true" data-feedback="Correct. You may describe the visible co-movement, check the scales and investigate further without claiming causation.">They move similarly in this view; the relationship needs further investigation.</button><button data-correct="false" data-feedback="Synchronising unrelated units can create a misleading visual comparison.">The axes should always be synchronised.</button></div><p class="feedback" aria-live="polite"></p></section>
+        </section>
+      </div>
+    </section>
+
+    <section class="phase-divider light" aria-label="Learning phase: maps">
+      <div class="container"><span class="feature-icon" aria-hidden="true">MAP</span><strong>Maps = Where</strong><p>Geography must matter. If the question is pure ranking, a bar may be clearer.</p></div>
+    </section>
+
+    <section class="container" id="S03-05">
+      <p class="eyebrow">S03-05 · Maps in Tableau</p>
+      <h2>Use a map when location changes the answer.</h2>
+      <p class="lead">The sport dataset is intentionally limited geographically, so this block switches to Tableau's public <b>Sample – Superstore</b> data. Use the embedded Orders source in the prepared workbook or download the course copy below; every student then works with the same US states, sales and profit fields.</p>
+      <div class="download-card"><div><span>Map data source</span><strong>Sample – Superstore · Orders</strong><p>Download the original public Tableau training workbook and connect to the <code>Orders</code> sheet. The prepared Session 3 workbook already contains the same source.</p></div><a class="button" href="../../assets/datasets/Sample - Superstore.xls" download>Download Sample – Superstore.xls</a></div>
+      <div class="map-role-note"><strong>Required before publishing to Tableau Public: create an extract.</strong><p>Open the <b>Data Source</b> tab, select <b>Sample – Superstore (Orders)</b>, change the connection from <b>Live</b> to <b>Extract</b> and click <b>Create Extract</b>. Tableau Public will reject a workbook whose Superstore file is still a live local connection.</p></div>
+      <div class="map-family-grid">
+        <article><div class="mini-map filled-map" aria-hidden="true"><i></i><i></i><i></i></div><span>Filled map</span><strong>Sales by State</strong><p>Use colour to reveal broad spatial concentration across recognised US state areas.</p></article>
+        <article><div class="mini-map filled-map" aria-hidden="true"><i></i><i></i><i></i></div><span>Diverging map</span><strong>Profit and loss</strong><p>Use a diverging palette centred on zero so loss-making states cannot be mistaken for low positive profit.</p></article>
+        <article><div class="mini-map map-vs-bar" aria-hidden="true"><i></i><i></i><i></i></div><span>Map or bar?</span><strong>Question-first choice</strong><p>Use a sorted bar for exact state ranking; use a map for spatial pattern.</p></article>
+      </div>
+      <div class="map-role-note">
+        <strong>Geographic role is not a data type.</strong>
+        <p>`State` is text with a State/Province geographic role. `Country/Region` supplies the United States context. Tableau then generates Latitude and Longitude; it does not change the original data type.</p>
+      </div>
+      <section class="activity" data-quiz>
+        <h3>Map judgement</h3>
+        <p>Executives ask: "Which five states generate the most sales?" What is the strongest starting point?</p>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="A map may help later, but it is weaker for exact top-five ranking.">Symbol map with bubbles</button>
+          <button data-correct="true" data-feedback="Correct. Use a sorted bar for precise ranking; use a map only if spatial pattern matters.">Sorted bar by state sales</button>
+          <button data-correct="false" data-feedback="The map shows spatial pattern but is weaker for an exact top-five ranking.">Filled map by state</button>
+          <button data-correct="false" data-feedback="A line chart answers time movement, not city ranking.">Line chart by month</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+      <section class="live-demo-card">
+        <p class="eyebrow">Guided Tableau build · Everyone works</p>
+        <h3>Build the map family with me</h3>
+        <div class="s03-build-along"><strong>How this works</strong><p>I demonstrate one geographic action at a time. You reproduce it immediately and confirm the geographic roles, generated coordinates, unknown-location count and Marks card before we continue.</p><span>Watch one step → build it → check it → continue</span></div>
+        <div class="demo-card-grid">
+          <article class="demo-card"><header><span>Demo 01</span><strong>Filled sales map</strong></header><div class="mini-map filled-map" aria-hidden="true"><i></i><i></i><i></i></div><h4>Where are Superstore sales concentrated?</h4><div class="field-chip-row"><span>Source · Superstore Orders</span><span>Geography · State</span><span>Measure · SUM(Sales)</span><span>Encoding · Colour</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Select the source</strong><p>Choose <b>Sample – Superstore (Orders)</b> in the Data pane and create `S03_MAP_01_SALES`.</p></li><li><strong>Verify geography</strong><p>Right-click `State` and confirm <b>Geographic Role → State/Province</b>. Confirm `Country/Region` is Country/Region.</p></li><li><strong>Create the map</strong><p>Double-click `State`, then choose <b>Filled Map</b> in Show Me if Tableau creates symbols.</p></li><li><strong>Add context</strong><p>Drag `Country/Region` to Detail so Tableau resolves every state in the United States.</p></li><li><strong>Encode sales</strong><p>Drag `Sales` to Colour and verify <code>SUM(Sales)</code>.</p></li><li><strong>Edit colour</strong><p>Use a single-hue sequential palette: pale means lower sales, dark means higher sales.</p></li><li><strong>Clean the tooltip</strong><p>Keep State and Sales; format Sales as currency and remove generated coordinates.</p></li><li><strong>Quality check</strong><p>Write “Where are Superstore sales concentrated across the United States?” and confirm there are no unexplained unknown locations.</p></li></ol>
+</details><p><b>While building, ask:</b> Which regional pattern is visible that a ranking alone would hide?</p><p><b>Common mistake:</b> Interpreting area size as sales. On a filled map, only colour encodes Sales.</p></article>
+          <article class="demo-card"><header><span>Demo 02</span><strong>Profit-and-loss map</strong></header><div class="mini-map filled-map" aria-hidden="true"><i></i><i></i><i></i></div><h4>Which states generate profit and which generate losses?</h4><div class="field-chip-row"><span>Source · Superstore Orders</span><span>Geography · State</span><span>Measure · SUM(Profit)</span><span>Encoding · Diverging Colour</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Duplicate the sales map</strong><p>Duplicate `S03_MAP_01_SALES` and rename it `S03_MAP_02_PROFIT`.</p></li><li><strong>Replace the measure</strong><p>Remove `SUM(Sales)` from Colour and drag `Profit` to Colour. Confirm it reads <code>SUM(Profit)</code>.</p></li><li><strong>Use a diverging palette</strong><p>Edit Colors, choose a diverging palette and centre it on zero. One side must represent losses and the other profits.</p></li><li><strong>Check interpretation</strong><p>Find at least one loss-making state. Explain why a sequential palette would conceal the sign change.</p></li><li><strong>Format the tooltip</strong><p>Show State, Profit and Sales, all formatted as currency.</p></li><li><strong>Quality check</strong><p>Write “Which states generate profit and which generate losses?” and verify zero is the visual midpoint.</p></li></ol>
+</details><p><b>While building, ask:</b> Does high sales automatically imply high profit?</p><p><b>Check:</b> Colour distinguishes sign as well as magnitude.</p></article>
+          <article class="demo-card"><header><span>Demo 03</span><strong>Map alternative</strong></header><div class="mini-map map-vs-bar" aria-hidden="true"><i></i><i></i><i></i></div><h4>Which states generate the most sales?</h4><div class="field-chip-row"><span>Dimension · State</span><span>Measure · SUM(Sales)</span><span>View · Sorted bar</span></div><details class="demo-reveal"><summary>Reveal the build · Step by step</summary>
+<ol class="demo-stepper"><li><strong>Create and rename</strong><p>Create `S03_MAP_03_BAR_ALTERNATIVE` using the Superstore source.</p></li><li><strong>Add states</strong><p>Drag `State` to Rows and `Sales` to Columns. Confirm <code>SUM(Sales)</code>.</p></li><li><strong>Confirm Bar marks</strong><p>Select Bar and sort State descending by SUM(Sales).</p></li><li><strong>Limit the ranking</strong><p>If useful, filter State to Top 10 by SUM(Sales).</p></li><li><strong>Format values</strong><p>Format Sales as currency and use labels only if they improve precise comparison.</p></li><li><strong>Compare views</strong><p>Place the bar beside Demo 01. The map answers <em>where</em>; the bar answers the exact rank.</p></li><li><strong>Quality check</strong><p>Write “Which states generate the most sales?” and identify which view answers each question faster.</p></li></ol>
+</details><p><b>Why this matters:</b> A geographic field permits a map; it does not automatically justify one.</p><p><b>Common mistake:</b> Using a map for an exact ranking task.</p></article>
+        </div>
+      </section>
+    </section>
+
+    <section class="section-band blue-violet-band" id="S03-06">
+      <div class="container">
+        <p class="eyebrow">S03-06 · Final chart selection challenge</p>
+        <h2>Which view would you start with?</h2>
+        <p class="lead">The goal is not memorising chart names. The goal is recognising the analytical job.</p>
+        <div class="selection-challenge-grid">
+          <section class="activity" data-quiz>
+            <h3>Scenario 1</h3>
+            <p>Which competition attracts the highest attendance?</p>
+            <div class="quiz-options"><button data-correct="true" data-feedback="Correct. Category comparison and ranking point to a sorted bar.">Sorted bar</button><button data-correct="false" data-feedback="A line needs a time question.">Line</button><button data-correct="false" data-feedback="A map is not needed unless geography matters.">Map</button><button data-correct="false" data-feedback="100% stacked answers proportion, not highest total.">100% stacked</button></div>
+            <p class="feedback" aria-live="polite"></p>
+          </section>
+          <section class="activity" data-quiz>
+            <h3>Scenario 2</h3>
+            <p>How has ticket revenue evolved during the season?</p>
+            <div class="quiz-options"><button data-correct="false" data-feedback="Bars can compare periods, but the word evolved points to movement.">Sorted bar</button><button data-correct="true" data-feedback="Correct. Time movement points to a line chart.">Continuous line</button><button data-correct="false" data-feedback="A map answers where, not when.">Symbol map</button><button data-correct="false" data-feedback="Shape is an encoding channel, not the view family.">Shape chart</button></div>
+            <p class="feedback" aria-live="polite"></p>
+          </section>
+          <section class="activity" data-quiz>
+            <h3>Scenario 3</h3>
+            <p>Do student-customer proportions differ across competitions?</p>
+            <div class="quiz-options"><button data-correct="false" data-feedback="A simple bar keeps totals, but the question is proportion.">Simple bar</button><button data-correct="true" data-feedback="Correct. 100% stacked bars compare mix while normalising totals.">100% stacked bar</button><button data-correct="false" data-feedback="A map is not about segment mix here.">Filled map</button><button data-correct="false" data-feedback="A line would need a time question.">Continuous line</button></div>
+            <p class="feedback" aria-live="polite"></p>
+          </section>
+          <section class="activity" data-quiz>
+            <h3>Scenario 4</h3>
+            <p>Where are high-revenue venues geographically concentrated?</p>
+            <div class="quiz-options"><button data-correct="false" data-feedback="A bar ranks cities, but does not show spatial concentration.">Sorted bar only</button><button data-correct="true" data-feedback="Correct. Location pattern is the point, so a symbol map is justified.">Symbol map</button><button data-correct="false" data-feedback="A line answers time movement.">Line chart</button><button data-correct="false" data-feedback="A 100% stacked bar answers mix, not where.">100% stacked bar</button></div>
+            <p class="feedback" aria-live="polite"></p>
+          </section>
+          <section class="activity" data-quiz>
+            <h3>Scenario 5</h3>
+            <p>Management wants to know which competitions are above overall average attendance.</p>
+            <div class="quiz-options"><button data-correct="true" data-feedback="Correct. A sorted bar plus an average reference line adds context.">Bar + reference line</button><button data-correct="false" data-feedback="A plain map does not show the benchmark.">Map only</button><button data-correct="false" data-feedback="100% stacked normalises to shares, not average comparison.">100% stacked bar</button><button data-correct="false" data-feedback="A line is better for time, not competition benchmark comparison.">Continuous line</button></div>
+            <p class="feedback" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="S03-07">
+      <p class="eyebrow">S03-07 · Take-home practice</p>
+      <h2>Superstore Chart Practice Lab.</h2>
+      <p class="lead">Apply the complete bar and line workflow to a different dataset. The exercises progress from direct comparisons to composition, benchmark and multi-measure views.</p>
+      <section class="activity take-home-practice">
+        <h3><span class="concept-icon" aria-hidden="true">HW</span> Publish a Session 3 chart-practice workbook</h3>
+        <div class="homework-deadline" role="note">
+          <span>Deadline</span>
+          <p>Complete this work by the day immediately before our next session.</p>
+        </div>
+        <div class="s03-problem-brief"><span>Before the lab · What is Sample – Superstore?</span><p><b>Sample – Superstore</b> is Tableau's fictional retail dataset. The <code>Orders</code> table contains one row per product line in an order placed in the United States. It covers customers, products, geography and order dates, together with measures such as <code>Sales</code>, <code>Profit</code>, <code>Quantity</code> and <code>Discount</code>.</p><p><b>How to read it:</b> dimensions such as <code>Category</code>, <code>Sub-Category</code>, <code>Segment</code>, <code>Region</code> and <code>State</code> define the level of comparison. Measures such as <code>Sales</code> and <code>Profit</code> are aggregated across the underlying order lines. <code>Order Date</code> lets you analyse change over time.</p><p><b>Business context:</b> sales describe commercial volume; profit describes the result after cost. A category can sell a lot and still perform poorly, so do not treat both measures as interchangeable.</p></div>
+        <div class="s03-problem-brief"><span>Progression rule</span><p>Complete the exercises in order. Levels 1–2 establish clean comparison, levels 3–4 introduce composition, level 5 adds a benchmark, and levels 6–10 move from basic time structure to multiple measures. Do not open the solved worksheets until your own version is complete.</p></div>
+        <div class="practice-lab-section">
+          <h4>Bar Lab · Levels 1–5</h4>
+          <div class="practice-lab-grid">
+            <article><span>Level 01 · Simple Bar</span><strong>Which product category generates the most sales?</strong><p><b>Build:</b> Vertical bar using <code>Category</code> and <code>SUM(Sales)</code>.</p><p><b>Worksheet:</b> <code>S03_HW_BAR_01_CATEGORY</code>.</p><p><b>Self-check:</b> Three categories, zero baseline and currency formatting.</p></article>
+            <article><span>Level 02 · Sorted Horizontal Bar</span><strong>Which sub-categories generate profit and which generate losses?</strong><p><b>Build:</b> Horizontal bar using <code>Sub-Category</code> and <code>SUM(Profit)</code>; sort descending and use colour to distinguish positive from negative.</p><p><b>Worksheet:</b> <code>S03_HW_BAR_02_SUBCATEGORY</code>.</p><p><b>Self-check:</b> The strongest and weakest result are immediate.</p></article>
+            <article><span>Level 03 · Stacked Bar</span><strong>How are regional sales composed by customer segment?</strong><p><b>Build:</b> <code>Region</code> with <code>SUM(Sales)</code>; place <code>Segment</code> on Colour.</p><p><b>Worksheet:</b> <code>S03_HW_BAR_03_STACKED</code>.</p><p><b>Self-check:</b> Total regional sales and segment composition are both visible.</p></article>
+            <article><span>Level 04 · 100% Stacked Bar</span><strong>How does customer-segment mix differ across regions?</strong><p><b>Build:</b> Convert Level 03 to Percent of Total and compute across <code>Segment</code> within each <code>Region</code>.</p><p><b>Worksheet:</b> <code>S03_HW_BAR_04_100PCT</code>.</p><p><b>Self-check:</b> Every region totals 100%; absolute sales are no longer visible.</p></article>
+            <article><span>Level 05 · Bar + Reference Line</span><strong>Which states perform above or below average state profit?</strong><p><b>Build:</b> Sorted bar using <code>State</code> and <code>SUM(Profit)</code>; add an Average reference line from Analytics.</p><p><b>Worksheet:</b> <code>S03_HW_BAR_05_REFERENCE</code>.</p><p><b>Self-check:</b> The benchmark is labelled as an average, not a target.</p></article>
+          </div>
+        </div>
+        <div class="practice-lab-section">
+          <h4>Line Lab · Levels 6–10</h4>
+          <div class="practice-lab-grid">
+            <article><span>Level 06 · Discrete Date Line</span><strong>How do annual sales compare?</strong><p><b>Build:</b> Discrete <code>YEAR(Order Date)</code> with <code>SUM(Sales)</code>.</p><p><b>Worksheet:</b> <code>S03_HW_LINE_01_DISCRETE</code>.</p><p><b>Self-check:</b> Years behave as separate headers.</p></article>
+            <article><span>Level 07 · Continuous Line</span><strong>How have monthly sales evolved over the full period?</strong><p><b>Build:</b> Continuous <code>MONTH(Order Date)</code> with <code>SUM(Sales)</code>.</p><p><b>Worksheet:</b> <code>S03_HW_LINE_02_CONTINUOUS</code>.</p><p><b>Self-check:</b> The axis preserves chronological distance and shows the whole timeline.</p></article>
+            <article><span>Level 08 · Multiple Lines</span><strong>How have monthly sales evolved for each product category?</strong><p><b>Build:</b> Duplicate Level 07 and place <code>Category</code> on Colour.</p><p><b>Worksheet:</b> <code>S03_HW_LINE_03_MULTI</code>.</p><p><b>Self-check:</b> Three lines remain traceable and use a meaningful legend.</p></article>
+            <article><span>Level 09 · Line + Reference Line</span><strong>Which months sit above or below average monthly profit?</strong><p><b>Build:</b> Continuous monthly <code>SUM(Profit)</code> with an Average reference line.</p><p><b>Worksheet:</b> <code>S03_HW_LINE_04_REFERENCE</code>.</p><p><b>Self-check:</b> The comparison is against average monthly profit and negative months remain visible.</p></article>
+            <article><span>Level 10 · Dual Axis</span><strong>Do monthly sales and profit move together?</strong><p><b>Build:</b> Continuous month with <code>SUM(Sales)</code> and <code>SUM(Profit)</code> on a dual axis. Label both units and do not claim causation.</p><p><b>Worksheet:</b> <code>S03_HW_LINE_05_DUAL_AXIS</code>.</p><p><b>Self-check:</b> Both axes are readable and the conclusion acknowledges different scales.</p></article>
+          </div>
+        </div>
+        <div class="lab-deliverables">
+          <h4>Deliverables</h4>
+          <div class="workbook-tabs" aria-label="Expected workbook tabs">
+            <span>S03_HW_BAR_01_CATEGORY</span><span>S03_HW_BAR_02_SUBCATEGORY</span><span>S03_HW_BAR_03_STACKED</span><span>S03_HW_BAR_04_100PCT</span><span>S03_HW_BAR_05_REFERENCE</span><span>S03_HW_LINE_01_DISCRETE</span><span>S03_HW_LINE_02_CONTINUOUS</span><span>S03_HW_LINE_03_MULTI</span><span>S03_HW_LINE_04_REFERENCE</span><span>S03_HW_LINE_05_DUAL_AXIS</span>
+          </div>
+          <div class="take-home-structure">
+            <article><span>One packaged workbook</span><p>Include all ten Superstore practice worksheets. Save as <code>.twbx</code>, not <code>.twb</code>, so the Superstore extract travels with the workbook.</p></article>
+            <article><span>Naming</span><p>Use exactly <code>ESBS-DV_S03_YourName</code>. Replace <code>YourName</code> with your own name and do not add “final”, version numbers or dates.</p></article>
+            <article><span>Create the extract first</span><p>On the Data Source tab, confirm that <b>Sample – Superstore (Orders)</b> uses Extract rather than Live before publishing.</p></article>
+            <article><span>Publish</span><p>In Tableau Desktop/Public choose <b>Server → Tableau Public → Save to Tableau Public</b>, sign in, and use exactly the required workbook name.</p></article>
+            <article><span>Download · Required</span><p>Enable workbook download. The assessor must be able to download the packaged Tableau workbook as a <code>.twbx</code> file.</p></article>
+          </div>
+          <div class="s03-publish-gate">
+            <div><span>Required public name</span><strong>ESBS-DV_S03_YourName</strong><p>Example: <code>ESBS-DV_S03_AnaGarcia</code></p></div>
+            <div><span>Publish and verify</span><ol><li>Open <b>Data Source</b>, select <b>Sample – Superstore (Orders)</b> and choose <b>Extract → Create Extract</b>. Confirm the connection no longer says Live.</li><li>Save locally as <code>ESBS-DV_S03_YourName.twbx</code>.</li><li>Choose <b>Server → Tableau Public → Save to Tableau Public</b> and use the same title.</li><li>On the published page, open Edit Details/Settings and allow workbook download.</li><li>Copy the public URL and open it in a private or logged-out browser window.</li><li>Open <b>Download → Tableau Workbook</b> and confirm a <code>.twbx</code> downloads.</li><li>Open that downloaded copy and verify that all ten Superstore worksheets load without a missing-file prompt.</li><li>Submit the public URL through the course submission channel before the deadline.</li></ol></div>
+          </div>
+          <div class="styled-checklist" aria-label="Final publishing checklist">
+            <span>All required worksheets exist</span>
+            <span>Superstore uses Extract, not Live</span>
+            <span>Worksheet names follow the convention</span>
+            <span>Titles answer a business question</span>
+            <span>Number formats are correct</span>
+            <span>Charts are readable</span>
+            <span>Public title follows <code>ESBS-DV_S03_YourName</code></span>
+            <span>Tableau Public workbook opens in a logged-out window</span>
+            <span>Workbook download is enabled and produces a <code>.twbx</code></span>
+            <span>Downloaded copy opens the embedded Superstore source without errors</span>
+            <span>Public URL has been submitted in the course channel</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="container" id="S03-08">
+      <p class="eyebrow">S03-08 · Wrap-up</p>
+      <h2>What you can now do.</h2>
+      <div class="takeaway-grid s03-takeaways">
+        <div><span>01</span>You can explain how Tableau turns fields into marks and visual properties.</div>
+        <div><span>02</span>You can recognise why dashboard clarity and performance both matter.</div>
+        <div><span>03</span>You can build simple, horizontal, stacked, 100% stacked and sorted bars.</div>
+        <div><span>04</span>You can build discrete and continuous line views and add a simple reference line.</div>
+        <div><span>05</span>You can build a symbol map and decide when a bar is clearer than a map.</div>
+      </div>
+      <div class="kahoot-closing" id="session-3-kahoot">
+        <div>
+          <p class="eyebrow">Let's Kahoot</p>
+          <h2>Fast applied review</h2>
+          <p>10 questions · 20 seconds each · chart-choice judgement.</p>
+        </div>
+        <div>
+          <p>Focus on:</p>
+          <div class="kahoot-focus-list"><span>Encoding</span><span>Performance</span><span>Bars</span><span>Stacking</span><span>Sorting</span><span>Reference lines</span><span>Dates</span><span>Lines</span><span>Maps</span><span>Chart choice</span></div>
+          <a class="button" href="https://create.kahoot.it/share/ks03/ba3e4571-ad7c-4c8b-bb53-867e97914eb1" target="_blank" rel="noopener noreferrer">Open Session 3 Kahoot ↗</a>
+        </div>
+      </div>
+      <div class="next-session-panel">
+        <div>
+          <p class="eyebrow">Next: Session 4</p>
+          <h3>Preparing Trustworthy Data in Tableau</h3>
+          <p>Today we chose better views. Next we ask whether the data feeding those views is structured and trustworthy before Workshop 1. Download the practice pack now because Session 4 will not yet be public when you need the files.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="../../data/course/session-04/Session-04-Data-Modelling-Practice.zip" download>Download Session 4 Dataset</a>
+          <span class="button secondary publication-unavailable" aria-disabled="true" title="Coming soon">Go to Session 4</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>Data Visualisation for Sport Business · Session 3</p></div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/course-calendar.js"></script>
+</body>
+</html>
