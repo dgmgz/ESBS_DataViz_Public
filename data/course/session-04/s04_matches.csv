@@ -1,0 +1,9 @@
+Match_ID,Club_ID,Opponent,Competition,Season,Match_Date,Day_Type,City,Country,Match_Attendance,Occupancy_Rate,Derby_Match
+M1001,C01,Capital Athletic,League,2024/25,2024-08-10,Weekend,Manchester,England,50450,0.9206,Yes
+M1007,C01,Harbour City FC,League,2024/25,2024-09-03,Weekday,Manchester,England,29900,0.5456,No
+M1036,C01,Rivergate United,Cup,2024/25,2025-02-14,Weekday,Manchester,England,36950,0.6743,No
+M1104,C02,Northside FC,Cup,2024/25,2024-09-23,Weekday,Liverpool,England,29700,0.6875,No
+M1217,C03,Northside FC,Cup,2024/25,2024-12-28,Weekend,London,England,48850,0.8008,Yes
+M1350,C04,Capital Athletic,Friendly,2024/25,2025-03-06,Weekday,Birmingham,England,26100,0.8208,No
+M1421,C02,Capital Athletic,European,2025/26,2025-09-18,Weekend,Liverpool,England,41750,0.9664,No
+M1502,C03,Harbour City FC,League,2025/26,2025-10-04,Weekend,London,England,55300,0.9066,No

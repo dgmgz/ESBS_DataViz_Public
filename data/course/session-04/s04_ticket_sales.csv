@@ -1,0 +1,17 @@
+Sale_Row_ID,Match_ID,Fan_Segment,Ticket_Category,Sales_Channel,Segment_Tickets_Sold,Average_Ticket_Price,Ticket_Revenue,Promotion_Type
+TS001,M1001,Season Ticket Holder,Standard,Online,1450,28.50,41325.00,None
+TS002,M1001,Corporate,Hospitality,Direct Sales,210,115.00,24150.00,None
+TS003,M1001,Student,Student,Mobile App,640,12.50,8000.00,Student Deal
+TS004,M1007,Student,Student,Mobile App,520,11.75,6110.00,student deal
+TS005,M1007,Occasional Fan,Standard,Online,880,31.00,27280.00,Weekday Offer
+TS006,M1036,Corporate,Hospitality,Direct Sales,180,122.75,22095.00,None
+TS007,M1036,Family,Family,Online,460,24.00,11040.00,Family Pack
+TS008,M1104,Away Supporter,Standard,Box Office,620,21.00,13020.00,None
+TS009,M1104,Student,Student,Mobile App,420,11.73,4926.60,Student Deal
+TS010,M1217,Corporate,Hospitality,Direct Sales,260,145.00,37700.00,None
+TS011,M1217,Away Supporter,Standard,Online,820,32.90,26978.00,None
+TS012,M1350,Occasional Fan,Standard,Box Office,540,19.50,10530.00,Local Offer
+TS013,M1421,Season Ticket Holder,Standard,Online,1380,30.00,41400.00,None
+TS014,M1421,Corporate,Hospitality,Direct Sales,190,130.00,24700.00,None
+TS015,M1502,Family,Family,Online,710,26.50,18815.00,Family Pack
+TS016,M1502,Occasional Fan,Standard,Mobile App,990,34.00,33660.00,None

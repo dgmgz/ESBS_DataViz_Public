@@ -1,0 +1,5 @@
+Club_ID,Target_Month,Target_Type,Target_Value
+C01,2024-08,Ticket_Revenue,72000
+C01,2024-09,Ticket_Revenue,68000
+C02,2024-09,Ticket_Revenue,47000
+C03,2024-12,Ticket_Revenue,84000
