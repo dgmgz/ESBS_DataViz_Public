@@ -91,13 +91,14 @@
     <section class="section-band" id="S06-00">
       <div class="container">
         <p class="eyebrow">S06-00 · Block transition</p>
-        <h2>In real work, the dataset is rarely waiting for you in a perfect Excel file.</h2>
-        <p class="lead">In class, we often give you a clean file because we want to focus on the analytical skill being taught. In real organisations, the challenge often starts earlier: finding, understanding and retrieving the right data.</p>
-        <div class="s06-block-bridge" aria-label="Block 1 and Block 2 comparison">
-          <article><span>Classroom scenario</span><strong>Clean Excel / CSV</strong><p>A prepared extract lets us focus on Tableau, modelling, visual encodings and interpretation.</p></article>
-          <div class="s06-shift-arrow" aria-hidden="true">?</div>
-          <article><span>Real-world scenario</span><strong>Useful dataset must be assembled</strong><p>Information may be spread across systems, exports, APIs and manually maintained files before Tableau can help.</p></article>
-        </div>
+        <h2>From a business question to a dataset you can use in Tableau</h2>
+        <p class="lead">In Block 1 you started with a prepared Excel or CSV file and used Tableau to model, visualise and interpret data. In Block 2 you start one step earlier. You decide what information you need, find it in operational tables and use SQL to retrieve it.</p>
+        <ol class="s06-transition-steps">
+          <li><strong>Define the comparison.</strong> If matchday revenue fell, first agree which months to compare and which revenue streams count.</li>
+          <li><strong>Find the records.</strong> Look for match dates in <code>matches</code> and revenue amounts in <code>ticket_sales</code> and <code>merchandise_sales</code>.</li>
+          <li><strong>Check the grain.</strong> One match can have many sales rows. Check what each row represents before combining tables.</li>
+          <li><strong>Extract and visualise.</strong> Use SQL to prepare a result at the right level, then use Tableau to show what changed.</li>
+        </ol>
         <div class="s06-scenario-contrast">
           <article>
             <span>Classroom scenario</span>
@@ -122,13 +123,14 @@
           <span>Business question</span>
           <strong>Why did matchday revenue fall last month?</strong>
         </div>
-        <div class="s06-info-need-grid">
-          <article><span>Match information</span><strong><code>matches</code></strong><p><code>opponent</code> · <code>competition</code> · <code>match_date</code> · <code>attendance</code></p></article>
-          <article><span>Ticket data</span><strong><code>ticket_sales</code></strong><p><code>quantity</code> · <code>unit_price</code> · <code>discount_pct</code> · <code>revenue</code></p></article>
-          <article><span>Marketing data</span><strong><code>campaigns</code></strong><p><code>spend</code> · <code>impressions</code> · <code>clicks</code> · <code>conversions</code></p></article>
-          <article><span>Merchandise data</span><strong><code>merchandise_sales</code></strong><p><code>units_sold</code> · <code>unit_price</code> · <code>revenue</code></p></article>
-          <article><span>Club / stadium context</span><strong><code>clubs</code> + <code>stadiums</code></strong><p><code>capacity</code> · <code>city</code> · <code>club_tier</code> · <code>membership_count</code></p></article>
-        </div>
+        <p>For each question, name the table and fields you would use before revealing the explanation. Start by comparing matches played in each month, then look for changes in ticket and merchandise revenue.</p>
+<div class="s06-study-cards s06-study-cards--five" aria-label="Where would you look?">
+  <details><summary><span>Matches</span><strong>Were there fewer matches or smaller crowds?</strong><small>Reveal explanation</small></summary><p>Start in <code>matches</code>. Use <code>match_date</code> to assign matches to months, count <code>match_id</code> and compare <code>attendance</code> per match.</p></details>
+  <details><summary><span>Tickets</span><strong>Did volume, price or discounts change?</strong><small>Reveal explanation</small></summary><p>Use <code>ticket_sales</code> for <code>quantity</code>, <code>unit_price</code>, <code>discount_pct</code> and <code>revenue</code>. Link via <code>match_id</code> to group revenue by the month the match was played.</p></details>
+  <details><summary><span>Marketing</span><strong>Did campaigns generate fewer conversions?</strong><small>Reveal explanation</small></summary><p>Look in <code>campaigns</code> at <code>channel</code>, <code>spend</code> and <code>conversions</code>. Use <code>match_id</code> where a campaign is linked to a match. A change in conversions is a lead to investigate.</p></details>
+  <details><summary><span>Merchandise</span><strong>Did fans buy fewer items or buy a different mix?</strong><small>Reveal explanation</small></summary><p>Use <code>merchandise_sales</code> to compare <code>units_sold</code> and <code>revenue</code> by <code>product_category</code>. Match-linked rows give the scope. Filter <code>sales_channel</code> if your question is specifically about stadium shops.</p></details>
+  <details><summary><span>Club / stadium context</span><strong>Were matches played at smaller venues?</strong><small>Reveal explanation</small></summary><p>Join <code>matches.stadium_id</code> to <code>stadiums.stadium_id</code> for <code>capacity</code>. Compare it with <code>matches.attendance</code>. Use <code>club_id</code> to add <code>clubs.club_tier</code> if you need to compare similar clubs.</p></details>
+</div>
         <div class="s06-answer-flow" aria-label="Business question to insight flow">
           <span>Business question</span><i></i><span>Information needed</span><i></i><span>Different tables</span><i></i><span>SQL</span><i></i><span>Analytical dataset</span><i></i><span>Tableau</span><i></i><span>Insight</span>
         </div>
@@ -171,12 +173,13 @@
             </table>
           </div>
         </div>
-        <div class="s06-break-grid" aria-label="What starts to break">
-          <article><span>Duplication</span><strong>Same data repeated.</strong><p>Club and stadium facts appear again and again.</p></article>
-          <article><span>Inconsistency</span><strong>Which value is correct?</strong><p>A renamed stadium or misspelled club can create conflicting versions.</p></article>
-          <article><span>Scale</span><strong>Thousands or millions of rows.</strong><p>A table that feels manageable in class becomes heavy in operational use.</p></article>
-          <article><span>Multiple users / systems</span><strong>Many applications need the same data.</strong><p>Ticketing, finance, CRM and analytics should not maintain separate truths.</p></article>
-        </div>
+        <p>The table above illustrates a flat export. Predict what could go wrong, then reveal how the starter database handles each case.</p>
+<div class="s06-study-cards " aria-label="Problems a database helps solve">
+  <details><summary><span>Duplication</span><strong>M0001 has 13 ticket sales rows. Where should its attendance be stored?</strong><small>Reveal explanation</small></summary><p>In <code>matches</code>, once for M0001 (24,131). Each of the 13 rows in <code>ticket_sales</code> links via <code>match_id</code>. Summing attendance after a raw join would count that same crowd 13 times.</p></details>
+  <details><summary><span>Inconsistency</span><strong>What if two exports give Northside Arena different capacities?</strong><small>Reveal explanation</small></summary><p>The starter database stores a single <code>capacity</code> of 62,000 for Northside Arena in <code>stadiums</code>. Matches M0002 and M0003 point to that same stadium record. A correction belongs in that record.</p></details>
+  <details><summary><span>Scale</span><strong>How could you read only the sales for M0001?</strong><small>Reveal explanation</small></summary><p>The starter has 350 rows in <code>ticket_sales</code>. A query with <code>WHERE match_id = 'M0001'</code> returns only the 13 relevant rows. The same filter works as the table grows.</p></details>
+  <details><summary><span>Shared data</span><strong>How can ticketing and reporting refer to the same match?</strong><small>Reveal explanation</small></summary><p>Both use the same <code>match_id</code>. Ticketing records sales while reporting reads those rows and links them to <code>matches</code>. In a shared production system the DBMS manages concurrent access. Here you practise with a local copy.</p></details>
+</div>
         <div class="s06-relational-split" aria-label="Relational database splits repeated information into related tables">
           <div class="s06-mini-database"><span>Relational database</span><div><b>clubs</b><b>matches</b><b>ticket_sales</b><b>campaigns</b></div></div>
           <div class="s06-key-link"><code>clubs.club_id</code><i></i><code>matches.club_id</code><p>Store club details once, then connect match rows back to the right club.</p></div>
@@ -209,10 +212,12 @@
       <p class="eyebrow">S06-03 · Types of databases</p>
       <h2>There are many database families. Today we zoom into relational databases.</h2>
       <p class="lead">Do not memorise every product name. Learn the mental model: how the data is shaped and how analysts usually ask for it.</p>
+
       <div class="s06-family-board" aria-label="Database families grouped by data model">
         <section class="s06-family-block relational">
           <header><b class="family-icon">GRID</b><div><span>Relational databases</span><strong>Structured tables + relationships + SQL</strong><p>Business records arranged in rows and columns, connected through keys.</p></div></header>
           <div class="s06-family-visual table-mini"><code>clubs</code><i></i><code>matches</code><i></i><code>ticket_sales</code></div>
+          <p class="s06-use-example"><strong>Sports example.</strong> Each sale links to one match by <code>match_id</code>. A club can roll ticket revenue up by competition and month.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">SQL</b><strong>Microsoft SQL Server</strong><span>Relational DBMS</span><p>Enterprise relational database platform, often used with Microsoft data stacks.</p></article>
             <article><b class="product-mark">PG</b><strong>PostgreSQL</strong><span>Relational DBMS</span><p>General-purpose open-source relational database.</p></article>
@@ -224,6 +229,7 @@
         <section class="s06-family-block document">
           <header><b class="family-icon">{ }</b><div><span>Document databases</span><strong>Flexible document-style records</strong><p>Useful when records can contain nested or varying structures.</p></div></header>
           <div class="s06-family-visual json-mini"><code>{ fan_id: "F123", preferences: [...] }</code></div>
+          <p class="s06-use-example"><strong>Sports example.</strong> One fan profile can hold a nested list of favourite clubs and notification preferences. Profiles can have different optional fields.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">MDB</b><strong>MongoDB</strong><span>Document database</span><p>Stores flexible JSON-like document records.</p></article>
             <article><b class="product-mark">CB</b><strong>Couchbase</strong><span>Document database</span><p>Document-oriented database often used for flexible application data.</p></article>
@@ -232,6 +238,7 @@
         <section class="s06-family-block keyvalue">
           <header><b class="family-icon">KEY</b><div><span>Key-value databases</span><strong>A key points directly to a value</strong><p>Optimised for very fast lookup when the key is known.</p></div></header>
           <div class="s06-family-visual key-mini"><code>fan_123</code><i></i><code>{...}</code></div>
+          <p class="s06-use-example"><strong>Sports example.</strong> A temporary seat reservation can be looked up by its token. The matching value holds the seat and an expiry time.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">RED</b><strong>Redis</strong><span>Key-value store</span><p>Very fast access to values by key.</p></article>
           </div>
@@ -239,6 +246,7 @@
         <section class="s06-family-block graph">
           <header><b class="family-icon">NET</b><div><span>Graph databases</span><strong>Optimised for highly connected information</strong><p>Useful when relationships themselves are central to the question.</p></div></header>
           <div class="s06-family-visual graph-mini"><code>FAN</code><i><span>FOLLOWS</span></i><code>CLUB</code></div>
+          <p class="s06-use-example"><strong>Sports example.</strong> Fans are nodes and referrals are links. Following several links shows how an invitation spread.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">N4J</b><strong>Neo4j</strong><span>Graph database</span><p>Designed for connected nodes and relationships.</p></article>
           </div>
@@ -246,6 +254,7 @@
         <section class="s06-family-block warehouse">
           <header><b class="family-icon">WH</b><div><span>Cloud analytical warehouses</span><strong>Analytical workloads at scale</strong><p>Designed primarily for large-scale analysis, reporting and BI workloads, not the same use case as a small SQLite file.</p></div></header>
           <div class="s06-family-visual warehouse-mini"><code>many sources</code><i></i><code>analytics warehouse</code><i></i><code>BI / SQL</code></div>
+          <p class="s06-use-example"><strong>Sports example.</strong> A league can load ticketing, CRM and finance data and use SQL to compare several seasons across clubs. A warehouse is designed for analytical workloads and can still use relational tables.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">SF</b><strong>Snowflake</strong><span>Cloud analytical warehouse</span><p>Cloud platform commonly used for analytics workloads.</p></article>
             <article><b class="product-mark">BQ</b><strong>Google BigQuery</strong><span>Cloud analytical warehouse</span><p>Serverless analytical warehouse for large-scale querying.</p></article>
@@ -256,34 +265,39 @@
       </div>
       <div class="s06-reason-chain">
         <article><span>Why this matters</span><p>Different database families organise information differently. If the structure is different, the way analysts retrieve data is different too.</p></article>
-        <article><span>Relational idea</span><p>A relational database organises information into tables, then uses relationships to connect those tables. That is why we can keep club details in `clubs`, match details in `matches` and ticket transactions in `ticket_sales`.</p></article>
+        <article><span>Relational idea</span><p>A relational database organises information into tables, then uses relationships to connect those tables. That is why we can keep club details in <code>clubs</code>, match details in <code>matches</code> and ticket transactions in <code>ticket_sales</code>.</p></article>
         <article><span>What comes next</span><p>If relational databases are table-based, we need to understand what manages those tables and what tool we are using today.</p></article>
       </div>
       <div class="bridge-statement"><span>Zoom-in</span><p>For the rest of this SQL block, we focus on relational databases because they are central to business analytics and Tableau data work.</p></div>
+      <h3>Choose a database for each business case</h3>
+      <p>Pick the best fit for the workload described. Each choice gives immediate feedback.</p>
+<section class="activity" data-quiz><h4>The ticketing team needs a report that combines purchases, matches and clubs using shared identifiers.</h4><div class="quiz-options"><button type="button" data-correct="true" data-feedback="Correct. Related tables and keys make it possible to connect transactions to match and club records.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>The fan app stores optional preference lists and different notification settings for each account.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Relational</button><button type="button" data-correct="true" data-feedback="Correct. A nested document keeps those optional and repeated attributes together per fan.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>Checkout already knows a hold token and needs to fetch one reserved seat with an expiry.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Document</button><button type="button" data-correct="true" data-feedback="Correct. The token is a direct lookup key and the seat hold is its value.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>Marketing wants to trace referral chains across several generations of fans.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Key-value</button><button type="button" data-correct="true" data-feedback="Correct. A graph can follow referral relationships across multiple hops.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>League analysts need to combine several seasons of finance, CRM and ticketing data for recurring dashboards.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Graph</button><button type="button" data-correct="true" data-feedback="Correct. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
     </section>
 
     <section class="section-band" id="S06-04">
       <div class="container">
         <p class="eyebrow">S06-04 · Database vs DBMS vs SQL</p>
         <h2>Separate the data, the software and the language.</h2>
-        <div class="s06-layered-model" aria-label="SQL DBMS database layered model">
-          <span>You</span><i>SQL</i><span>Database Management System<br><b>Microsoft SQL Server</b></span><span>Database<br><b>ESBS_SPORTS</b></span><span>Schemas<br><b>dbo · sales · marketing</b></span><span>Tables<br><b>matches · ticket_sales · campaigns</b></span>
-        </div>
-        <div class="definition-grid">
-          <article><span>Database</span><p>Organised collection of data.</p></article>
-          <article><span>DBMS</span><p>Software that manages databases.</p></article>
-          <article><span>SQL Server</span><p>Microsoft's relational DBMS product.</p></article>
-          <article><span>Azure SQL Database</span><p>Microsoft's managed cloud relational database service.</p></article>
-          <article><span>SQL</span><p>Language used to ask relational databases questions and work with their data.</p></article>
-        </div>
-        <div class="s06-dbms-split">
-          <article><span>Today's engine</span><strong>SQLite</strong><p>SQLite is a lightweight relational database engine. It stores the whole starter database in one `.db` file, which is why it is practical for a first hands-on SQL session.</p></article>
-          <article><span>Today's tool</span><strong>DB Browser for SQLite</strong><p>DB Browser is the graphical application we use to open the SQLite file, inspect tables and run SQL. It is not the database itself.</p></article>
-          <article><span>Later enterprise platform</span><strong>SQL Server / Azure SQL</strong><p>SQL Server is Microsoft's relational database platform. Azure SQL is Microsoft's managed cloud service. The concepts transfer, but some syntax and administration details differ.</p></article>
-        </div>
+        <p class="lead">Follow one request from the analyst to the stored data. Each step has a different job.</p>
+        <ol class="s06-data-path" aria-label="How a query reaches the database">
+          <li><span>Interface</span><strong>DB Browser for SQLite</strong><p>Open the file, type the query in Execute SQL and view the result here.</p></li>
+          <li><span>Language</span><strong>SQL</strong><p>Write which table, rows and columns you want.</p></li>
+          <li><span>DBMS / engine</span><strong>SQLite</strong><p>Interpret the query, choose how to find the rows and return the result.</p></li>
+          <li><span>Stored data</span><strong>Starter database file</strong><p>Contains tables such as <code>matches</code> and the values in those tables.</p></li>
+        </ol>
+        <h3>Follow a request for attendance</h3>
+        <p>Open <code>ESBS_Sports_S06_Starter.db</code> and run this query. The engine retrieves one value from <code>matches</code> and DB Browser displays 24,131.</p>
+<pre class="s06-sql"><code>SELECT attendance
+FROM matches
+WHERE match_id = &#x27;M0001&#x27;;</code></pre>
+        <p>SQLite runs locally inside the app. In another setup the interface might send SQL to Microsoft SQL Server, which manages databases on a server. The roles of interface, language, database manager and stored data still apply.</p>
         <section class="activity s06-classification-check" data-classification-check>
           <div class="s06-checkpoint-hero">
-            <div><span>Checkpoint 2</span><h3>Do you understand the data world?</h3><p>Classify each item without revealing the explanations first.</p></div>
+            <div><span>Checkpoint 2</span><h3>Do you understand the data world?</h3><p>Choose an answer to see the explanation immediately.</p></div>
             <strong data-classification-progress>0 / 8 selected</strong>
           </div>
           <div class="s06-classification-grid">
@@ -296,32 +310,28 @@
             <article data-answer="Value / identifier" data-explanation="M0007 is an example value and identifier stored in a key field."><span>Prompt 07</span><strong>M0007</strong><em>What is it?</em><div><button type="button">Value / identifier</button><button type="button">Schema</button><button type="button">Language</button><button type="button">DBMS / engine</button></div></article>
             <article data-answer="Document database" data-explanation="MongoDB is a document database, not a relational DBMS."><span>Prompt 08</span><strong>MongoDB</strong><em>What is it?</em><div><button type="button">Document database</button><button type="button">Language</button><button type="button">Database file</button><button type="button">Column / field</button></div></article>
           </div>
-          <div class="s06-interaction-actions">
-            <button type="button" class="button" data-check>Check</button>
-            <button type="button" class="button secondary" data-reset>Reset</button>
-            <button type="button" class="button secondary" data-explain>Show explanation</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
+
         </section>
       </div>
     </section>
 
     <section class="container" id="S06-05">
       <p class="eyebrow">S06-05 · Relational database organisation</p>
-      <h2>Server -> database -> schema -> table -> row / column -> value.</h2>
-      <p class="lead">This is the enterprise mental model. Our Session 6 practice database uses SQLite, which deliberately removes the schema layer so beginners can focus on tables and queries first.</p>
-      <div class="s06-file-db-comparison">
-        <article><span>Enterprise mental model</span><strong>Platform -> database -> schema -> table -> value</strong><p>Example: `sales.ticket_sales` means schema `sales`, table `ticket_sales`.</p></article>
-        <article><span>Today's SQLite environment</span><strong>Database file -> table -> value</strong><p>Example: `ESBS_Sports_S06_Starter.db` contains a table named `ticket_sales`.</p></article>
-      </div>
-      <div class="s06-hierarchy">
-        <article><span>Database file</span><strong>ESBS_Sports_S06_Starter.db</strong></article>
-        <article><span>Table</span><strong>matches</strong></article>
-        <article><span>Column / Row</span><strong>attendance in row M0001</strong></article>
-        <article><span>Value</span><strong>24,131</strong></article>
-      </div>
-      <div class="s06-schema-tree" aria-label="Schema table tree"><strong>Enterprise example: esbs_sports</strong><div><span>core</span><code>clubs</code><code>stadiums</code><code>matches</code></div><div><span>sales</span><code>ticket_sales</code><code>merchandise_sales</code></div><div><span>marketing</span><code>campaigns</code></div></div>
-      <p class="visual-principle">Schema is still an important relational database concept. You just will not type schema prefixes in Session 6 SQLite queries.</p>
+      <h2>Find a single value inside a relational database</h2>
+      <p class="lead">Read this path from left to right. The database contains tables. A table has one row per record and named columns for its attributes. A value is the intersection of one row and one column.</p>
+      <ol class="s06-data-path" aria-label="From the practice database to an attendance value">
+        <li><span>Database file</span><strong>ESBS_Sports_S06_Starter.db</strong><p>Open it and inspect the list of tables.</p></li>
+        <li><span>Table</span><strong><code>matches</code></strong><p>One row represents one match.</p></li>
+        <li><span>Row and column</span><strong><code>M0001</code> × <code>attendance</code></strong><p>The row tells us which match. The column tells us which attribute.</p></li>
+        <li><span>Value</span><strong>24,131</strong><p>The recorded spectator count for M0001.</p></li>
+      </ol>
+      <div class="table-scroll"><table class="compact-table s06-cell-example">
+        <caption>Two records from the <code>matches</code> table</caption>
+        <thead><tr><th scope="col">match_id</th><th scope="col">attendance</th></tr></thead>
+        <tbody><tr><th scope="row">M0001</th><td><mark>24,131</mark></td></tr><tr><th scope="row">M0002</th><td>47,250</td></tr></tbody>
+      </table></div>
+      <h3>Where schemas fit</h3>
+      <p>On a server such as SQL Server, a database can organise tables into named schemas. In a hypothetical <code>esbs_sports</code> database, <code>sales.ticket_sales</code> means the table <code>ticket_sales</code> in the <code>sales</code> schema. Our SQLite queries can refer to <code>ticket_sales</code> directly. If you see <code>main.ticket_sales</code> in SQLite, <code>main</code> names the primary database opened by the connection.</p>
     </section>
 
     <section class="container" id="S06-05B">
@@ -335,7 +345,7 @@
         <article><span>Step 4</span><b class="s06-model-icon">COL</b><div><strong>Column / field</strong><p><b>What it is:</b> one attribute that can be recorded for every row.</p><p><b>Why it exists:</b> it gives each piece of information a name and expected meaning.</p><p><b>Our examples:</b> <code>match_date</code>, <code>opponent</code>, <code>attendance</code>.</p><em>Next: a column name alone is not the data. The data appears in cells.</em></div></article>
         <article><span>Step 5</span><b class="s06-model-icon">CELL</b><div><strong>Value</strong><p><b>What it is:</b> the specific piece of data where one row and one column intersect.</p><p><b>Why it exists:</b> analysis ultimately reads and compares these stored values.</p><p><b>Our example:</b> in one match row, <code>attendance = 24,131</code>.</p><em>Next: rows must be identified and tables must be connected.</em></div></article>
         <article><span>Step 6</span><b class="s06-model-icon">KEY</b><div><strong>Keys</strong><p><b>What they are:</b> fields used for identity and connection.</p><p><b>Why they exist:</b> the database must know which row is which and how tables relate.</p><p><b>Our examples:</b> <code>matches.match_id</code> is identity; <code>matches.club_id</code> connects to <code>clubs.club_id</code>.</p><em>Next: connected data still needs to be found efficiently as tables grow.</em></div></article>
-        <article><span>Step 7</span><b class="s06-model-icon">IDX</b><div><strong>Index</strong><p><b>What it is:</b> an access structure built on one or more columns.</p><p><b>Why it exists:</b> when tables become very large, the database needs efficient ways to locate records.</p><p><b>Our example:</b> an index on <code>ticket_sales.match_id</code> helps find sales for a match.</p><em>Next: now we need a language to ask for the data.</em></div></article>
+        <article><span>Step 7</span><b class="s06-model-icon">IDX</b><div><strong>Choose an index for a frequent lookup</strong><p>Imagine the ticket office repeatedly asks for sales for one match. Each sale has its own <code>sale_id</code>, but many sales share the same <code>match_id</code>. An index on <code>ticket_sales(match_id)</code> organises match IDs with pointers to matching rows. SQLite can look up M0001 and then fetch its 13 sales.</p><p>The result still contains the same sales. The index takes storage and SQLite updates it whenever an affected sale changes. Choose indexes for recurring filters and joins whose reads justify that cost.</p><a href="#S06-09B">Compare the two access plans in SQLite</a></div></article>
         <article><span>Step 8</span><b class="s06-model-icon">SQL</b><div><strong>SQL</strong><p><b>What it is:</b> the language we use to ask a relational database for data.</p><p><b>Why it exists:</b> analysts need a precise way to request result tables.</p><p><b>Our example:</b> <code>SELECT opponent, attendance FROM matches;</code></p><em>Next: open the actual SQLite database so these ideas become visible.</em></div></article>
       </div>
       <div class="s06-mental-model">
@@ -653,13 +663,29 @@
           </div>
           <p class="feedback" aria-live="polite"></p>
         </section>
-        <div class="field-reveal-grid" data-field-reveal-activity>
-          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>attendance</strong><em>Example: 52841</em><small>Predict type</small></span><span class="field-back"><strong>attendance</strong><b>INTEGER</b><p>Whole-number count of spectators.</p></span></button>
-          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>unit_price</strong><em>Example: 48.52</em><small>Predict type</small></span><span class="field-back"><strong>unit_price</strong><b>DECIMAL / REAL</b><p>Currency-like number with decimal places.</p></span></button>
-          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>club_name</strong><em>Example: Northside FC</em><small>Predict type</small></span><span class="field-back"><strong>club_name</strong><b>TEXT</b><p>Stored as a character field such as `varchar` / `nvarchar`.</p></span></button>
-          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>match_date</strong><em>Example: 2025-08-11</em><small>Predict type</small></span><span class="field-back"><strong>match_date</strong><b>DATE-LIKE TEXT</b><p>SQLite stores this teaching field as text in `YYYY-MM-DD` format.</p></span></button>
-          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>quantity</strong><em>Example: 375</em><small>Predict type</small></span><span class="field-back"><strong>quantity</strong><b>INTEGER</b><p>Whole-number ticket quantity in a sales record.</p></span></button>
+        <h3>Run these examples in Execute SQL</h3>
+        <p>Predict what SQLite will report, then run each query and compare the result.</p>
+        <div class="resource-code-grid s06-demo-grid">
+          <article><h4>Read the storage classes</h4><pre class="s06-sql"><code>SELECT typeof(attendance) AS attendance_type,
+       typeof(match_date) AS date_type
+FROM matches
+WHERE match_id = &#x27;M0001&#x27;;</code></pre><p>Expect <code>integer</code> and <code>text</code>. The date has calendar meaning and is stored as ISO-format text.</p></article>
+          <article><h4>Find missing attendance</h4><pre class="s06-sql"><code>SELECT match_id, attendance
+FROM matches
+WHERE attendance IS NULL
+ORDER BY match_id;</code></pre><p>Expect two matches. <code>IS NULL</code> tests for a missing value.</p></article>
+          <article><h4>See what NULL does to an average</h4><pre class="s06-sql"><code>SELECT COUNT(*) AS all_matches,
+       COUNT(attendance) AS known_attendance,
+       ROUND(AVG(attendance), 2) AS known_average,
+       ROUND(AVG(COALESCE(attendance, 0)), 2) AS zero_filled_average
+FROM matches;</code></pre><p>Expect 32 matches, 30 known counts, and averages of 34,969.57 and 32,783.97. Filling missing counts with zero changes the question.</p></article>
+          <article><h4>Compare logical meaning with storage</h4><pre class="s06-sql"><code>SELECT typeof(42), typeof(42.0), typeof(&#x27;42&#x27;),
+       typeof(TRUE), typeof(X&#x27;3432&#x27;), typeof(NULL),
+       date(&#x27;2025-08-11&#x27;, &#x27;+7 days&#x27;) AS next_week;</code></pre><p>Expect integer, real, text, integer, blob and null. <code>date()</code> returns <code>2025-08-18</code>.</p></article>
         </div>
+        <h3>Predict the business type and SQLite storage class</h3>
+        <p>Read the expression carefully. Some literals look alike and have different storage classes. BLOB and flag examples here are query expressions.</p>
+<div class="s06-study-cards "><details><summary><span>Identifier</span><strong><code>'00042'</code> is a ticket code. Would you store it as a number?</strong><small>Reveal explanation</small></summary><p>TEXT. The leading zeros are part of the identifier.</p></details><details><summary><span>Count</span><strong><code>CAST(42.9 AS INTEGER)</code> returns what value and type?</strong><small>Reveal explanation</small></summary><p>INTEGER, 42. Casting removes the fractional part in this example.</p></details><details><summary><span>Price</span><strong><code>42.0</code> has no non-zero decimals. What does SQLite report?</strong><small>Reveal explanation</small></summary><p>REAL. The decimal point makes this literal a real number.</p></details><details><summary><span>Calendar</span><strong>What does <code>typeof(date('2025-08-11'))</code> return?</strong><small>Reveal explanation</small></summary><p>TEXT. It represents a date. SQLite date functions can operate on ISO-formatted date strings.</p></details><details><summary><span>Time</span><strong>What kind of value is <code>kickoff_time</code>, such as <code>'19:30'</code>?</strong><small>Reveal explanation</small></summary><p>Time of day is its business meaning. The starter schema stores it as TEXT.</p></details><details><summary><span>Boolean</span><strong>What is the storage class of <code>attendance &gt; 30000</code> if attendance is known?</strong><small>Reveal explanation</small></summary><p>INTEGER. SQLite uses 1 for true and 0 for false. A comparison with missing attendance yields NULL.</p></details><details><summary><span>Binary</span><strong>Would SQLite read <code>X'3432'</code> as text or binary data?</strong><small>Reveal explanation</small></summary><p>BLOB. The hexadecimal literal specifies two bytes.</p></details><details><summary><span>Missing value</span><strong>What does <code>typeof(NULL)</code> return? What about <code>typeof('NULL')</code>?</strong><small>Reveal explanation</small></summary><p><code>null</code> for the missing value and <code>text</code> for the quoted word.</p></details></div>
         <p class="bridge-copy">Columns now have meaning and values now have types. The next problem is identity: how does the database know exactly which row is which?</p>
       </div>
     </section>
@@ -671,9 +697,9 @@
       <div class="s06-key-record" aria-label="One match record showing identity connection and attribute">
         <span>One match record</span>
         <h3>MATCH</h3>
-        <div><code>match_id = M0042</code><strong>Primary key: Who am I?</strong></div>
-        <div><code>club_id = C003</code><strong>Foreign key: Who am I connected to?</strong></div>
-        <div><code>attendance = 48,512</code><strong>Normal field: What do we know about me?</strong></div>
+        <div><code>match_id = M0001</code><strong>Primary key: Who am I?</strong></div>
+        <div><code>club_id = C001</code><strong>Foreign key: Who am I connected to?</strong></div>
+        <div><code>attendance = 24,131</code><strong>Normal field: What do we know about me?</strong></div>
       </div>
       <div class="s06-reason-chain">
         <article><span>Primary key problem</span><p>How does the database identify exactly one club row? In `clubs`, `club_id` is the reliable identifier: `C001`, `C002`, `C003`.</p></article>
@@ -684,6 +710,8 @@
       <div class="s06-relationship-diagram">
         <article><span>clubs</span><code>PK club_id</code><code>club_name</code><code>city</code></article><b>1 -> many</b><article><span>matches</span><code>PK match_id</code><code>FK club_id</code><code>attendance</code></article><b>1 -> many</b><article><span>ticket_sales</span><code>PK sale_id</code><code>FK match_id</code><code>revenue</code></article>
       </div>
+      <p><strong>Read the join from the sale back to its match.</strong> Each of the 13 sales for M0001 has a different <code>sale_id</code> and the same <code>match_id</code>. That makes <code>matches.match_id</code> the primary key in the parent table and <code>ticket_sales.match_id</code> a foreign key in the child table. Joining them returns 13 rows for M0001. Aggregate ticket sales by match before combining them with attendance if the analysis needs one row per match.</p>
+      <p>A foreign key can be optional when its column allows NULL. For example, a campaign can exist without being linked to a particular match.</p>
       <section class="activity s06-key-role-check" data-key-role-check>
         <h3>Identify the key role</h3>
         <p>For each real field from the starter database, choose whether it is a primary key, foreign key or normal field.</p>
@@ -697,14 +725,13 @@
             <button type="button" data-choice="Normal field">Normal field</button>
           </div>
           <div class="s06-interaction-actions">
-            <button type="button" class="button" data-key-check>Check</button>
             <button type="button" class="button secondary" data-key-next>Next</button>
             <button type="button" class="button secondary" data-key-reset>Reset</button>
           </div>
         </div>
         <p class="feedback" aria-live="polite"></p>
       </section>
-      <div class="s06-cardinality-strip"><article><strong>1 : 1</strong><p>One row matches one row.</p></article><article><strong>1 : many</strong><p>One club can have many matches.</p></article><article><strong>many : many</strong><p>Many fans can attend many matches through ticket rows.</p></article></div>
+      <div class="s06-cardinality-strip"><article><strong>1 : 1</strong><p>One row matches one row.</p></article><article><strong>1 : many</strong><p>One club can have many matches.</p></article><article><strong>many : many</strong><p>In a fan-level model, a Fan Attendance table could connect many fans to many matches.</p></article></div>
       <div class="s06-checkpoint">
         <span>Checkpoint 4 · Organising and connecting data</span>
         <h3>Can you explain the difference?</h3>
@@ -723,42 +750,25 @@
         <p class="eyebrow">S06-09B · Indexes</p>
         <h2>Tables also need efficient ways to find rows.</h2>
         <p class="lead">Keys help identify and connect records. Indexes solve a different problem: access. As a table grows, searching every record can become expensive.</p>
-        <div class="s06-index-scale">
-          <article><span>ticket_sales</span><strong>20 rows</strong><p>Easy to inspect manually.</p></article>
-          <article><span>ticket_sales</span><strong>20,000 rows</strong><p>Still manageable, but scanning everything is less friendly.</p></article>
-          <article><span>ticket_sales</span><strong>20,000,000 rows</strong><p>The database needs smarter ways to locate relevant rows.</p></article>
+        <h3>One question, two ways to find the same sales</h3>
+        <p>We want sales for M0001. The starter has 350 ticket-sales rows, and 13 belong to that match.</p>
+        <div class="s06-index-comparison s06-index-access">
+          <article><span>Table scan</span><h4>Read rows and test each match ID</h4><div class="s06-index-route"><code>ticket_sales</code><span>→</span><code>test each row</code><span>→</span><code>13 matches</code></div><p>Useful when the table is small or the query needs much of it. SQLite checks the condition as it traverses the table.</p></article>
+          <article><span>Index lookup</span><h4>Find M0001 in the index, then fetch its rows</h4><div class="s06-index-route"><code>match_id index</code><span>→</span><code>M0001 entries</code><span>→</span><code>13 matches</code></div><p>SQLite searches an ordered structure containing match IDs and row references. Many index entries can share M0001 because it identifies the match rather than the individual sale.</p></article>
         </div>
-        <div class="s06-index-visual">
-          <span>Visual problem</span>
-          <h3>Without an index, the database may scan many records.</h3>
-          <div class="s06-index-comparison">
-            <article>
-              <strong>Without index</strong>
-              <div class="s06-scan-stack"><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span></div>
-              <p><b>Scan many records</b> to find rows where <code>match_id = M0042</code>.</p>
-            </article>
-            <article>
-              <strong>With index on match_id</strong>
-              <div class="s06-index-book"><span>M0001 -> locations</span><span>M0002 -> locations</span><span>M0042 -> locations</span><span>M0100 -> locations</span></div>
-              <p><b>Go to relevant records</b> using an access structure built from <code>match_id</code>.</p>
-            </article>
-          </div>
-        </div>
-        <div class="s06-book-index">
-          <article><span>Book without index</span><strong>"Where is JOIN?"</strong><p>Search many pages until you find the topic.</p></article>
-          <article><span>Book with index</span><strong>JOIN -> page 214</strong><p>The index points you toward the relevant location.</p></article>
-          <article><span>Database index</span><strong>match_id M0042 -> row locations</strong><p>The index helps the database locate relevant records.</p></article>
-        </div>
-        <div class="s06-do-dont">
-          <article><span>An index is</span><ul><li>An access structure.</li><li>Built using one or more columns.</li><li>Used by the database to locate records more efficiently.</li></ul></article>
-          <article><span>An index is not</span><ul><li>Another business table.</li><li>Another copy of the business concept.</li><li>A schema.</li><li>The same thing as a primary key.</li><li>New business data.</li></ul></article>
-          <article><span>Trade-off</span><div class="s06-tradeoff"><b>Reading</b><p>Often faster.</p><b>Storage</b><p>Uses extra space.</p><b>Writes</b><p>Index also needs maintenance.</p></div></article>
-        </div>
-        <div class="s06-pk-index-compare">
-          <article><b class="s06-model-icon">PK</b><span>Primary key</span><strong>Which row is this?</strong><p>Purpose: identity / uniqueness.</p><code>matches.match_id</code></article>
-          <article><b class="s06-model-icon">IDX</b><span>Index</span><strong>How can I find rows efficiently?</strong><p>Purpose: access / performance.</p><code>idx_matches_match_date</code></article>
-          <div><strong>Related, but not the same.</strong><p>A primary key identifies a row. An index helps the database locate rows efficiently. Some primary keys are supported by indexes, but the ideas answer different questions.</p></div>
-        </div>
+        <h3>Prove it in SQLite</h3>
+        <p>Run each statement in Execute SQL. <code>NOT INDEXED</code> forces a table scan for comparison. <code>EXPLAIN QUERY PLAN</code> reports the access path.</p>
+<pre class="s06-sql"><code>EXPLAIN QUERY PLAN
+SELECT sale_id, revenue FROM ticket_sales NOT INDEXED
+WHERE match_id = &#x27;M0001&#x27;;
+
+EXPLAIN QUERY PLAN
+SELECT sale_id, revenue FROM ticket_sales
+WHERE match_id = &#x27;M0001&#x27;;</code></pre>
+        <p>Look for <code>SCAN ticket_sales</code> in the first plan and <code>SEARCH ticket_sales USING INDEX idx_ticket_sales_match_id</code> in the second. Run the SELECT statements without <code>EXPLAIN QUERY PLAN</code> to compare the results.</p>
+        <h3>Choose an index based on the workload</h3>
+<div class="s06-study-cards "><details><summary><span>Frequent match lookup</span><strong>The ticket office asks for sales for a particular match every day. What would help?</strong><small>Reveal explanation</small></summary><p>Use the existing <code>ticket_sales(match_id)</code> index. It can help a selective filter and match-to-sales joins.</p></details><details><summary><span>Date range</span><strong>A report frequently retrieves matches in a short date window. Where would you look?</strong><small>Reveal explanation</small></summary><p>Consider an index on <code>matches(match_date)</code>. A narrow date range can use ordered entries. Verify the plan for the actual query.</p></details><details><summary><span>Whole-table report</span><strong>Finance sums revenue across essentially every row. What might SQLite choose?</strong><small>Reveal explanation</small></summary><p>It may scan the table because the query needs virtually all rows. An index is most useful when it saves enough work for the query.</p></details><details><summary><span>Write-heavy system</span><strong>Why would the ticket team avoid indexing every column?</strong><small>Reveal explanation</small></summary><p>Indexes use storage and must be maintained as sales are inserted, updated or deleted. Compare the read benefit with those costs.</p></details></div>
+        <p><strong>Keep the roles separate.</strong> <code>sale_id</code> identifies one sale as its primary key. <code>match_id</code> connects sales to matches as a foreign key. The index on <code>match_id</code> provides an access path for that connection.</p>
         <section class="activity" data-quiz>
           <h3>Index check</h3>
           <p>Does an index change what one row in `ticket_sales` represents?</p>

@@ -54,6 +54,15 @@ FROM matches
 LIMIT 10;
 
 
+-- Predict SQLite storage classes before running this example.
+SELECT typeof(42), typeof(42.0), typeof('42'),
+       typeof(TRUE), typeof(X'3432'), typeof(NULL);
+
+-- Compare all matches with those that have known attendance.
+SELECT COUNT(*) AS all_matches,
+       COUNT(attendance) AS known_attendance
+FROM matches;
+
 -- Debugging challenge A:
 -- Run this, read the error, then fix it.
 

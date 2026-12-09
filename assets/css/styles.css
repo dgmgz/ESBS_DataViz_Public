@@ -17899,3 +17899,164 @@ details.recommendation-panel {
     min-width: 22rem;
   }
 }
+
+.s06-transition-steps {
+  display: grid;
+  gap: .65rem;
+  padding-inline-start: 1.4rem;
+  margin-block: 1.25rem 1.75rem;
+}
+
+.s06-study-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: .75rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.s06-study-cards--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.s06-study-cards details {
+  background: #fff;
+  color: #17314a;
+  border: 1px solid #c8dbe8;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.s06-study-cards summary {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  min-height: 9.5rem;
+  padding: .85rem;
+  cursor: pointer;
+}
+
+.s06-study-cards summary span,
+.s06-study-cards summary small {
+  color: #285980;
+}
+
+.s06-study-cards summary small {
+  margin-top: auto;
+  text-decoration: underline;
+}
+
+.s06-study-cards details[open] summary {
+  background: #edf5fa;
+}
+
+.s06-study-cards summary:focus-visible {
+  outline: 2px solid #285980;
+  outline-offset: -3px;
+  border-radius: .75rem;
+}
+
+.s06-study-cards details p {
+  margin: 0;
+  padding: .85rem;
+}
+
+@media (max-width: 860px) {
+  .s06-study-cards,
+  .s06-study-cards--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .s06-study-cards,
+  .s06-study-cards--five {
+    grid-template-columns: 1fr;
+  }
+
+  .s06-study-cards summary {
+    min-height: 0;
+  }
+}
+
+.s06-data-path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+  margin-block: 1.25rem;
+}
+
+.s06-data-path li,
+.s06-index-access article {
+  min-width: 0;
+  padding: 1rem;
+  background: #edf5fa;
+  color: #17314a;
+  border: 1px solid #c8dbe8;
+  border-top: 4px solid #285980;
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+
+.s06-data-path li > span,
+.s06-index-access article > span {
+  display: block;
+  color: #285980;
+  font-weight: 700;
+  margin-bottom: .45rem;
+}
+
+.s06-cell-example caption {
+  text-align: left;
+  font-weight: 700;
+  padding-block: .5rem;
+}
+
+.s06-cell-example mark {
+  background: #d3edf9;
+  color: #17314a;
+  padding: .2rem .4rem;
+}
+
+.s06-use-example {
+  margin-block: .75rem;
+}
+
+.s06-index-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem;
+  margin-block: .75rem;
+}
+
+.s06-index-route code {
+  padding: .2rem .4rem;
+  background: #fff;
+  border: 1px solid #c8dbe8;
+  border-radius: .3rem;
+}
+
+.s06-sql,
+.s06-demo-grid pre {
+  padding: 1rem;
+  background: #142a42;
+  color: #edf7ff;
+  border-radius: .55rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.s06-sql code,
+.s06-demo-grid pre code {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.s06-demo-grid article {
+  min-width: 0;
+  border-top: 3px solid #285980;
+}

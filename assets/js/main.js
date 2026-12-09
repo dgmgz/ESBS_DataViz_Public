@@ -190,70 +190,31 @@
 
   $$('[data-classification-check]').forEach((activity) => {
     const cards = $$('[data-answer]', activity);
-    const feedback = $('.feedback', activity);
     const progress = $('[data-classification-progress]', activity);
-    const updateClassificationProgress = () => {
-      const answered = cards.filter((card) => $('button[aria-pressed="true"]', card)).length;
-      if (progress) progress.textContent = `${answered} / ${cards.length} selected`;
-    };
     cards.forEach((card) => {
-      $$('button', card).forEach((button) => {
+      const note = document.createElement('p');
+      note.className = 's06-card-explanation';
+      note.setAttribute('aria-live', 'polite');
+      card.append(note);
+      const buttons = $$('button', card);
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', 'false');
         button.addEventListener('click', () => {
-          $$('button', card).forEach((option) => {
-            option.setAttribute('aria-pressed', 'false');
-            option.classList.remove('selected');
+          buttons.forEach((option) => {
+            option.setAttribute('aria-pressed', String(option === button));
+            option.classList.toggle('selected', option === button);
           });
-          button.setAttribute('aria-pressed', 'true');
-          button.classList.add('selected');
-          card.classList.remove('correct', 'incorrect');
-          updateClassificationProgress();
+          const ok = button.textContent.trim() === card.dataset.answer;
+          card.classList.toggle('correct', ok);
+          card.classList.toggle('incorrect', !ok);
+          note.textContent = `${ok ? 'Correct.' : `Not quite. ${card.dataset.answer}.`} ${card.dataset.explanation}`;
+          if (progress) {
+            const answered = cards.filter((item) => $('button[aria-pressed="true"]', item)).length;
+            progress.textContent = `${answered} / ${cards.length} answered`;
+          }
         });
       });
     });
-    $('[data-check]', activity)?.addEventListener('click', () => {
-      let answered = 0;
-      let correct = 0;
-      cards.forEach((card) => {
-        const selected = $('button[aria-pressed="true"]', card);
-        card.classList.remove('correct', 'incorrect');
-        if (!selected) return;
-        answered += 1;
-        const ok = selected.textContent.trim() === card.dataset.answer;
-        if (ok) correct += 1;
-        card.classList.add(ok ? 'correct' : 'incorrect');
-      });
-      if (feedback) {
-        feedback.textContent = `${correct} / ${cards.length} correct. ${answered < cards.length ? 'Answer every item, then check again.' : 'Review any highlighted item before moving on.'}`;
-        feedback.className = `feedback ${correct === cards.length ? 'ok' : 'no'}`;
-      }
-    });
-    $('[data-reset]', activity)?.addEventListener('click', () => {
-      cards.forEach((card) => {
-        card.classList.remove('correct', 'incorrect', 'explain');
-        $$('button', card).forEach((button) => {
-          button.setAttribute('aria-pressed', 'false');
-          button.classList.remove('selected');
-        });
-        $('.s06-card-explanation', card)?.remove();
-      });
-      updateClassificationProgress();
-      if (feedback) {
-        feedback.textContent = '';
-        feedback.className = 'feedback';
-      }
-    });
-    $('[data-explain]', activity)?.addEventListener('click', () => {
-      cards.forEach((card) => {
-        card.classList.add('explain');
-        if (!$('.s06-card-explanation', card)) {
-          const note = document.createElement('p');
-          note.className = 's06-card-explanation';
-          note.textContent = `${card.dataset.answer}: ${card.dataset.explanation}`;
-          card.append(note);
-        }
-      });
-    });
-    updateClassificationProgress();
   });
 
   $$('[data-sql-anatomy]').forEach((activity) => {
@@ -319,24 +280,14 @@
           option.classList.remove('correct', 'incorrect');
         });
         button.setAttribute('aria-pressed', 'true');
-      });
-    });
-    $('[data-key-check]', activity)?.addEventListener('click', () => {
-      const selected = $('.quiz-options button[aria-pressed="true"]', activity);
-      if (!selected) {
+        const item = items[index];
+        const ok = button.dataset.choice === item.answer;
+        button.classList.add(ok ? 'correct' : 'incorrect');
         if (feedback) {
-          feedback.textContent = 'Choose a role first.';
-          feedback.className = 'feedback no';
+          feedback.textContent = `${ok ? 'Correct.' : `Not quite. ${item.answer}.`} ${item.why}`;
+          feedback.className = `feedback ${ok ? 'ok' : 'no'}`;
         }
-        return;
-      }
-      const item = items[index];
-      const ok = selected.dataset.choice === item.answer;
-      selected.classList.add(ok ? 'correct' : 'incorrect');
-      if (feedback) {
-        feedback.textContent = `${ok ? 'Correct.' : `Not quite. ${item.answer}.`} ${item.why}`;
-        feedback.className = `feedback ${ok ? 'ok' : 'no'}`;
-      }
+      });
     });
     $('[data-key-next]', activity)?.addEventListener('click', () => {
       index = (index + 1) % items.length;

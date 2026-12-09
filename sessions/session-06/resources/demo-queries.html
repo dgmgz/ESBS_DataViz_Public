@@ -18,10 +18,11 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../index.html">Home</a><span>/</span><a href="../index.html">Session 6</a><span>/</span><a href="index.html">Resources</a><span>/</span><span>Demo Queries</span></nav>
       <p class="eyebrow">SQL Demo Queries</p>
       <h1>Session 6 SQL examples</h1>
-      <p class="lead">These are reference examples for concepts demonstrated in class. They all execute against <code>ESBS_Sports_S06_Starter.db</code>.</p>
+      <p class="lead">These are reference examples for concepts demonstrated in class. Open <code>ESBS_Sports_S06_Starter.db</code> in DB Browser. Paste one example at a time into Execute SQL and compare the results.</p>
       <p><a class="button secondary" href="../index.html">Back to Session 6</a> <a class="button secondary" href="index.html">Back to resources</a> <a class="button" href="../../../data/course/session-06/session-06-demo-queries.sql" download>Download .sql file</a></p>
 
-      <div class="resource-code-grid">
+      <section aria-labelledby="demo-basics"><h2 id="demo-basics">Build and read a SELECT query</h2>
+      <div class="resource-code-grid s06-demo-grid">
         <article><span>Select all</span><h2>Inspect a whole table</h2><pre><code>SELECT *
 FROM matches;</code></pre></article>
         <article><span>Select columns</span><h2>Return only the columns needed</h2><pre><code>SELECT
@@ -59,6 +60,17 @@ LIMIT 10;</code></pre></article>
     attendance
 FROM matches;</code></pre></article>
       </div>
+      </section>
+      <section aria-labelledby="demo-values">
+        <h2 id="demo-values">Inspect data types and missing values</h2>
+        <div class="resource-code-grid s06-demo-grid">
+          <article><span>Storage classes</span><h3>Compare numeric and text literals</h3><pre><code>SELECT typeof(42), typeof(42.0), typeof('42'),
+       typeof(TRUE), typeof(X'3432'), typeof(NULL);</code></pre><p>Expect integer, real, text, integer, blob and null.</p></article>
+          <article><span>Missing values</span><h3>Count records and known attendance</h3><pre><code>SELECT COUNT(*) AS all_matches,
+       COUNT(attendance) AS known_attendance
+FROM matches;</code></pre><p>Expect 32 matches and 30 known attendance values.</p></article>
+        </div>
+      </section>
       <div class="bridge-statement"><span>Take-home note</span><p>This page reviews classroom examples. It does not contain the take-home practice solutions.</p></div>
     </section>
   </main>
