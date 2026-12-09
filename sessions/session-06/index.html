@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session 6 · Databases & SQL Fundamentals</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../index.html">
+        <img class="brand-mark" src="../../assets/images/master-programme.webp" alt="Master's programme visual identity">
+        <span>ESBS Data Visualisation</span>
+      </a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../workshop-01/index.html">Previous</a>
+        <a aria-current="page" href="index.html">Session 6</a>
+        <span class="publication-unavailable" aria-disabled="true" title="Coming soon">Next</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero session-hero">
+      <div class="hero-inner hero-grid">
+        <div>
+          <p class="eyebrow">Block 2 · Session 6</p>
+          <h1>Databases &amp; SQL Fundamentals</h1>
+          <p>Block 1 taught you what to do once you already have data. Block 2 starts with the question analysts face before Tableau: where does the data live, and how do we retrieve what we need?</p>
+          <p class="hero-statement">From “where does the data live?” to your first SQL query.</p>
+          <div class="hero-actions">
+            <a class="button" href="#S06-00">Start the transition</a>
+            <a class="button secondary" href="#journey">Today's Journey</a>
+          </div>
+        </div>
+        <div class="hero-visual s06-hero-map" aria-label="Session 6 learning path">
+          <article><span>01</span><strong>Question</strong><p>What if nobody gives you the dataset?</p></article>
+          <article><span>02</span><strong>Locate</strong><p>Where organisational data lives.</p></article>
+          <article><span>03</span><strong>Structure</strong><p>Database, schema, table, row, value.</p></article>
+          <article><span>04</span><strong>Connect</strong><p>Keys, relationships and cardinality.</p></article>
+          <article><span>05</span><strong>Ask</strong><p>SQL as the request language.</p></article>
+          <article><span>06</span><strong>Retrieve</strong><p>SELECT, FROM, DISTINCT, aliases and calculations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <nav class="session-progress-nav" aria-label="Session sections">
+      <a href="#S06-00">Bridge</a>
+      <a href="#S06-01">Landscape</a>
+      <a href="#S06-02">Database</a>
+      <a href="#S06-03">Types</a>
+      <a href="#S06-04">DBMS</a>
+      <a href="#S06-05">Structure</a>
+      <a href="#S06-05B">Model</a>
+      <a href="#S06-05C">Setup</a>
+      <a href="#S06-06">Explore</a>
+      <a href="#S06-07">Rows</a>
+      <a href="#S06-08">Values</a>
+      <a href="#S06-09">Keys</a>
+      <a href="#S06-09B">Indexes</a>
+      <a href="#S06-10">SQL</a>
+      <a href="#S06-11">Practice</a>
+      <a href="#session-6-kahoot">Kahoot</a>
+    </nav>
+
+    <section class="container">
+      <div class="progress-wrap" aria-label="Local progress">
+        <strong data-progress-label>0% complete</strong>
+        <progress data-progress max="100" value="0">0%</progress>
+      </div>
+
+      <section id="journey" class="s06-journey">
+        <p class="eyebrow">Today's Journey · Approx. 3h30 incl. SQL practice</p>
+        <h2>One progressive question: how do analysts get the data?</h2>
+        <p class="lead">We do not start with syntax. We start with the business reality behind the CSVs you used in Block 1, then zoom into relational databases, then write the smallest useful SQL queries.</p>
+        <ol class="s06-timeline" aria-label="Session 6 learning roadmap">
+          <li><a href="#S06-00"><span>01</span><strong>Real Data World</strong><em>00:00-00:20</em><small>Move from clean classroom files to fragmented organisational data.</small></a></li>
+          <li><a href="#S06-02"><span>02</span><strong>Databases</strong><em>00:20-00:55</em><small>See why one giant file starts to break and what databases solve.</small></a></li>
+          <li><a href="#S06-03"><span>03</span><strong>Database Families</strong><em>00:55-01:15</em><small>Separate relational, document, key-value and graph mental models.</small></a></li>
+          <li><a href="#S06-05"><span>04</span><strong>Database Structure</strong><em>01:15-01:55</em><small>Build the hierarchy from database to table, row, column and value.</small></a></li>
+          <li><a href="#S06-05C"><span>05</span><strong>SQLite Practice</strong><em>01:55-02:15</em><small>Install DB Browser and open the course SQLite database.</small></a></li>
+          <li><a href="#S06-08"><span>06</span><strong>Meaning Inside Tables</strong><em>02:15-02:55</em><small>Understand grain, data types, NULL, keys and relationships.</small></a></li>
+          <li><a href="#S06-10"><span>07</span><strong>SQL</strong><em>02:55-03:20</em><small>Use SELECT and FROM to ask the database for a result table.</small></a></li>
+          <li><a href="#S06-11"><span>08</span><strong>Practice</strong><em>03:20-03:30+</em><small>Climb the guided query ladder and debug your first SQL errors.</small></a></li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="section-band" id="S06-00">
+      <div class="container">
+        <p class="eyebrow">S06-00 · Block transition</p>
+        <h2>In real work, the dataset is rarely waiting for you in a perfect Excel file.</h2>
+        <p class="lead">In class, we often give you a clean file because we want to focus on the analytical skill being taught. In real organisations, the challenge often starts earlier: finding, understanding and retrieving the right data.</p>
+        <div class="s06-block-bridge" aria-label="Block 1 and Block 2 comparison">
+          <article><span>Classroom scenario</span><strong>Clean Excel / CSV</strong><p>A prepared extract lets us focus on Tableau, modelling, visual encodings and interpretation.</p></article>
+          <div class="s06-shift-arrow" aria-hidden="true">?</div>
+          <article><span>Real-world scenario</span><strong>Useful dataset must be assembled</strong><p>Information may be spread across systems, exports, APIs and manually maintained files before Tableau can help.</p></article>
+        </div>
+        <div class="s06-scenario-contrast">
+          <article>
+            <span>Classroom scenario</span>
+            <div class="s06-flow-stack"><b>Clean Excel / CSV</b><i></i><b>Tableau</b></div>
+          </article>
+          <article>
+            <span>Real-world scenario</span>
+            <div class="s06-system-cloud"><b>CRM</b><b>Ticketing</b><b>Database</b><b>API</b><b>Finance</b><b>Excel</b><b>Marketing Platform</b></div>
+            <div class="s06-flow-stack"><b>Raw / operational data</b><i></i><b>Understand it</b><i></i><b>Select what matters</b><i></i><b>Combine / prepare</b><i></i><b>Analytical dataset</b><i></i><b>Tableau</b></div>
+          </article>
+        </div>
+        <div class="bridge-statement"><span>What "messy" means analytically</span><p>It means incomplete values, inconsistent naming, duplicated information, different levels of granularity and data that must be selected and combined before analysis. Excel is still useful, but it is often one piece of a larger data path.</p></div>
+      </div>
+    </section>
+
+    <section class="container" id="S06-01">
+      <p class="eyebrow">S06-01 · Where does one business answer come from?</p>
+      <h2>One useful answer is often built from several tables.</h2>
+      <p class="lead">Imagine the Commercial Director asks: "Why did matchday revenue fall last month?" The answer is not usually sitting inside one perfect Excel file. Sometimes Excel or CSV is part of the route, but the final analytical dataset often still has to be found, understood and retrieved.</p>
+      <div class="s06-answer-story" aria-label="Business answer from multiple tables">
+        <div class="s06-business-question">
+          <span>Business question</span>
+          <strong>Why did matchday revenue fall last month?</strong>
+        </div>
+        <div class="s06-info-need-grid">
+          <article><span>Match information</span><strong><code>matches</code></strong><p><code>opponent</code> · <code>competition</code> · <code>match_date</code> · <code>attendance</code></p></article>
+          <article><span>Ticket data</span><strong><code>ticket_sales</code></strong><p><code>quantity</code> · <code>unit_price</code> · <code>discount_pct</code> · <code>revenue</code></p></article>
+          <article><span>Marketing data</span><strong><code>campaigns</code></strong><p><code>spend</code> · <code>impressions</code> · <code>clicks</code> · <code>conversions</code></p></article>
+          <article><span>Merchandise data</span><strong><code>merchandise_sales</code></strong><p><code>units_sold</code> · <code>unit_price</code> · <code>revenue</code></p></article>
+          <article><span>Club / stadium context</span><strong><code>clubs</code> + <code>stadiums</code></strong><p><code>capacity</code> · <code>city</code> · <code>club_tier</code> · <code>membership_count</code></p></article>
+        </div>
+        <div class="s06-answer-flow" aria-label="Business question to insight flow">
+          <span>Business question</span><i></i><span>Information needed</span><i></i><span>Different tables</span><i></i><span>SQL</span><i></i><span>Analytical dataset</span><i></i><span>Tableau</span><i></i><span>Insight</span>
+        </div>
+      </div>
+      <div class="bridge-statement"><span>The analyst's job</span><p>In real work, the information required to answer a business question is often distributed across different tables, systems and levels of detail. The analyst's job is not only to visualise data. It is often to find, understand and retrieve the right data first.</p></div>
+      <section class="activity" data-quiz>
+        <h3>Predict the source</h3>
+        <p>The Commercial Director asks: “Which fan segments responded to last week's mobile promotion?” Where would you probably look first?</p>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="Finance may know spend or budget, but not necessarily mobile response behaviour.">Finance system</button>
+          <button data-correct="true" data-feedback="Correct. CRM and mobile-app data together are likely sources for fan identity and campaign response.">CRM + mobile app</button>
+          <button data-correct="false" data-feedback="A stadium system may track entry, but the question is about promotion response.">Stadium access gates</button>
+          <button data-correct="false" data-feedback="A final Tableau dashboard may use the answer, but it is not usually where raw response data lives.">Published Tableau dashboard</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+      <p class="bridge-copy">Now that we know data can live in many places, we need one important storage idea: the database.</p>
+    </section>
+
+    <section class="section-band light" id="S06-02">
+      <div class="container">
+        <p class="eyebrow">S06-02 · What is a database?</p>
+        <h2>A database stores data so it can be organised, related, accessed and queried.</h2>
+        <p class="lead">Think of a sports organisation storing clubs, stadiums, matches, tickets and campaigns. The goal is not just to keep values somewhere. The goal is to keep them in a structure that many people and systems can use reliably.</p>
+        <div class="s06-big-file-visual" aria-label="One big repeated file before database design">
+          <div>
+            <span>Step A · One big file</span>
+            <h3>Why are we repeating the same club information thousands of times?</h3>
+            <p>A single giant table looks simple at first, but repeated club, stadium and campaign values quickly become hard to control.</p>
+          </div>
+          <div class="s06-wide-table" role="img" aria-label="Stylised giant table with repeated club values">
+            <table>
+              <thead><tr><th>club_name</th><th>club_city</th><th>stadium</th><th>match_id</th><th>ticket_category</th><th>campaign_name</th></tr></thead>
+              <tbody>
+                <tr><td class="repeat">Northside FC</td><td>Madrid</td><td>Arena Norte</td><td>M0001</td><td>Standard</td><td>Opening Push</td></tr>
+                <tr><td class="repeat">Northside FC</td><td>Madrid</td><td>Arena Norte</td><td>M0001</td><td>Premium</td><td>Opening Push</td></tr>
+                <tr><td class="repeat">Northside FC</td><td>Madrid</td><td>Arena Norte</td><td>M0002</td><td>Family</td><td>Derby Week</td></tr>
+                <tr><td class="repeat">Northside FC</td><td>Madrid</td><td>Arena Norte</td><td>M0003</td><td>VIP</td><td>Derby Week</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="s06-break-grid" aria-label="What starts to break">
+          <article><span>Duplication</span><strong>Same data repeated.</strong><p>Club and stadium facts appear again and again.</p></article>
+          <article><span>Inconsistency</span><strong>Which value is correct?</strong><p>A renamed stadium or misspelled club can create conflicting versions.</p></article>
+          <article><span>Scale</span><strong>Thousands or millions of rows.</strong><p>A table that feels manageable in class becomes heavy in operational use.</p></article>
+          <article><span>Multiple users / systems</span><strong>Many applications need the same data.</strong><p>Ticketing, finance, CRM and analytics should not maintain separate truths.</p></article>
+        </div>
+        <div class="s06-relational-split" aria-label="Relational database splits repeated information into related tables">
+          <div class="s06-mini-database"><span>Relational database</span><div><b>clubs</b><b>matches</b><b>ticket_sales</b><b>campaigns</b></div></div>
+          <div class="s06-key-link"><code>clubs.club_id</code><i></i><code>matches.club_id</code><p>Store club details once, then connect match rows back to the right club.</p></div>
+        </div>
+        <div class="bridge-statement"><span>Concise definition</span><p>A relational database stores structured information in related tables, allowing data to be organised, connected and queried efficiently.</p></div>
+        <div class="s06-mental-model">
+          <span>Your database mental model · first layer</span>
+          <h3>A database has several jobs at once.</h3>
+          <div class="s06-mental-model-grid">
+            <article><strong>Store</strong><p>Keep organised information in a reliable structure.</p></article>
+            <article><strong>Relate</strong><p>Connect pieces of information without repeating everything in one giant table.</p></article>
+            <article><strong>Query</strong><p>Let people and applications retrieve exactly the information they need.</p></article>
+            <article><strong>Manage</strong><p>Help control consistency, access and simultaneous use.</p></article>
+          </div>
+        </div>
+        <div class="s06-checkpoint">
+          <span>Checkpoint 1 · The data world</span>
+          <h3>Can you explain this before moving on?</h3>
+          <ul>
+            <li>A file is often a useful extract or working document.</li>
+            <li>A database is an organised system for storing, relating, accessing and querying data.</li>
+            <li>Excel and CSV are common, but they are not the whole organisational data landscape.</li>
+          </ul>
+        </div>
+        <p class="visual-principle">You now know why databases exist. The next question is: are all databases organised in the same way?</p>
+      </div>
+    </section>
+
+    <section class="container" id="S06-03">
+      <p class="eyebrow">S06-03 · Types of databases</p>
+      <h2>There are many database families. Today we zoom into relational databases.</h2>
+      <p class="lead">Do not memorise every product name. Learn the mental model: how the data is shaped and how analysts usually ask for it.</p>
+      <div class="s06-family-board" aria-label="Database families grouped by data model">
+        <section class="s06-family-block relational">
+          <header><b class="family-icon">GRID</b><div><span>Relational databases</span><strong>Structured tables + relationships + SQL</strong><p>Business records arranged in rows and columns, connected through keys.</p></div></header>
+          <div class="s06-family-visual table-mini"><code>clubs</code><i></i><code>matches</code><i></i><code>ticket_sales</code></div>
+          <div class="s06-product-grid">
+            <article><b class="product-mark">SQL</b><strong>Microsoft SQL Server</strong><span>Relational DBMS</span><p>Enterprise relational database platform, often used with Microsoft data stacks.</p></article>
+            <article><b class="product-mark">PG</b><strong>PostgreSQL</strong><span>Relational DBMS</span><p>General-purpose open-source relational database.</p></article>
+            <article><b class="product-mark">MY</b><strong>MySQL</strong><span>Relational DBMS</span><p>Widely used relational database for web and operational applications.</p></article>
+            <article><b class="product-mark">ORA</b><strong>Oracle Database</strong><span>Relational DBMS</span><p>Enterprise relational database used in large organisational systems.</p></article>
+            <article><b class="product-mark">Lite</b><strong>SQLite</strong><span>Relational database engine</span><p>Lightweight file-based engine used for today's beginner practice.</p></article>
+          </div>
+        </section>
+        <section class="s06-family-block document">
+          <header><b class="family-icon">{ }</b><div><span>Document databases</span><strong>Flexible document-style records</strong><p>Useful when records can contain nested or varying structures.</p></div></header>
+          <div class="s06-family-visual json-mini"><code>{ fan_id: "F123", preferences: [...] }</code></div>
+          <div class="s06-product-grid">
+            <article><b class="product-mark">MDB</b><strong>MongoDB</strong><span>Document database</span><p>Stores flexible JSON-like document records.</p></article>
+            <article><b class="product-mark">CB</b><strong>Couchbase</strong><span>Document database</span><p>Document-oriented database often used for flexible application data.</p></article>
+          </div>
+        </section>
+        <section class="s06-family-block keyvalue">
+          <header><b class="family-icon">KEY</b><div><span>Key-value databases</span><strong>A key points directly to a value</strong><p>Optimised for very fast lookup when the key is known.</p></div></header>
+          <div class="s06-family-visual key-mini"><code>fan_123</code><i></i><code>{...}</code></div>
+          <div class="s06-product-grid">
+            <article><b class="product-mark">RED</b><strong>Redis</strong><span>Key-value store</span><p>Very fast access to values by key.</p></article>
+          </div>
+        </section>
+        <section class="s06-family-block graph">
+          <header><b class="family-icon">NET</b><div><span>Graph databases</span><strong>Optimised for highly connected information</strong><p>Useful when relationships themselves are central to the question.</p></div></header>
+          <div class="s06-family-visual graph-mini"><code>FAN</code><i><span>FOLLOWS</span></i><code>CLUB</code></div>
+          <div class="s06-product-grid">
+            <article><b class="product-mark">N4J</b><strong>Neo4j</strong><span>Graph database</span><p>Designed for connected nodes and relationships.</p></article>
+          </div>
+        </section>
+        <section class="s06-family-block warehouse">
+          <header><b class="family-icon">WH</b><div><span>Cloud analytical warehouses</span><strong>Analytical workloads at scale</strong><p>Designed primarily for large-scale analysis, reporting and BI workloads, not the same use case as a small SQLite file.</p></div></header>
+          <div class="s06-family-visual warehouse-mini"><code>many sources</code><i></i><code>analytics warehouse</code><i></i><code>BI / SQL</code></div>
+          <div class="s06-product-grid">
+            <article><b class="product-mark">SF</b><strong>Snowflake</strong><span>Cloud analytical warehouse</span><p>Cloud platform commonly used for analytics workloads.</p></article>
+            <article><b class="product-mark">BQ</b><strong>Google BigQuery</strong><span>Cloud analytical warehouse</span><p>Serverless analytical warehouse for large-scale querying.</p></article>
+            <article><b class="product-mark">RS</b><strong>Amazon Redshift</strong><span>Cloud analytical warehouse</span><p>AWS analytical warehouse for BI and data warehouse workloads.</p></article>
+            <article><b class="product-mark">AZ</b><strong>Azure Synapse Analytics</strong><span>Cloud analytical platform</span><p>Microsoft analytics service for warehouse and big-data style workloads.</p></article>
+          </div>
+        </section>
+      </div>
+      <div class="s06-reason-chain">
+        <article><span>Why this matters</span><p>Different database families organise information differently. If the structure is different, the way analysts retrieve data is different too.</p></article>
+        <article><span>Relational idea</span><p>A relational database organises information into tables, then uses relationships to connect those tables. That is why we can keep club details in `clubs`, match details in `matches` and ticket transactions in `ticket_sales`.</p></article>
+        <article><span>What comes next</span><p>If relational databases are table-based, we need to understand what manages those tables and what tool we are using today.</p></article>
+      </div>
+      <div class="bridge-statement"><span>Zoom-in</span><p>For the rest of this SQL block, we focus on relational databases because they are central to business analytics and Tableau data work.</p></div>
+    </section>
+
+    <section class="section-band" id="S06-04">
+      <div class="container">
+        <p class="eyebrow">S06-04 · Database vs DBMS vs SQL</p>
+        <h2>Separate the data, the software and the language.</h2>
+        <div class="s06-layered-model" aria-label="SQL DBMS database layered model">
+          <span>You</span><i>SQL</i><span>Database Management System<br><b>Microsoft SQL Server</b></span><span>Database<br><b>ESBS_SPORTS</b></span><span>Schemas<br><b>dbo · sales · marketing</b></span><span>Tables<br><b>matches · ticket_sales · campaigns</b></span>
+        </div>
+        <div class="definition-grid">
+          <article><span>Database</span><p>Organised collection of data.</p></article>
+          <article><span>DBMS</span><p>Software that manages databases.</p></article>
+          <article><span>SQL Server</span><p>Microsoft's relational DBMS product.</p></article>
+          <article><span>Azure SQL Database</span><p>Microsoft's managed cloud relational database service.</p></article>
+          <article><span>SQL</span><p>Language used to ask relational databases questions and work with their data.</p></article>
+        </div>
+        <div class="s06-dbms-split">
+          <article><span>Today's engine</span><strong>SQLite</strong><p>SQLite is a lightweight relational database engine. It stores the whole starter database in one `.db` file, which is why it is practical for a first hands-on SQL session.</p></article>
+          <article><span>Today's tool</span><strong>DB Browser for SQLite</strong><p>DB Browser is the graphical application we use to open the SQLite file, inspect tables and run SQL. It is not the database itself.</p></article>
+          <article><span>Later enterprise platform</span><strong>SQL Server / Azure SQL</strong><p>SQL Server is Microsoft's relational database platform. Azure SQL is Microsoft's managed cloud service. The concepts transfer, but some syntax and administration details differ.</p></article>
+        </div>
+        <section class="activity s06-classification-check" data-classification-check>
+          <div class="s06-checkpoint-hero">
+            <div><span>Checkpoint 2</span><h3>Do you understand the data world?</h3><p>Classify each item without revealing the explanations first.</p></div>
+            <strong data-classification-progress>0 / 8 selected</strong>
+          </div>
+          <div class="s06-classification-grid">
+            <article data-answer="Language" data-explanation="SQL is the language used to ask relational databases questions."><span>Prompt 01</span><strong>SQL</strong><em>What is it?</em><div><button type="button">Language</button><button type="button">Tool / GUI</button><button type="button">Table</button><button type="button">Value</button></div></article>
+            <article data-answer="DBMS / engine" data-explanation="SQLite is the lightweight database engine that reads and writes the .db file."><span>Prompt 02</span><strong>SQLite</strong><em>What is it?</em><div><button type="button">Language</button><button type="button">DBMS / engine</button><button type="button">Column</button><button type="button">Schema</button></div></article>
+            <article data-answer="Tool / GUI" data-explanation="DB Browser for SQLite is the graphical tool used to inspect the database and run SQL."><span>Prompt 03</span><strong>DB Browser for SQLite</strong><em>What is it?</em><div><button type="button">Tool / GUI</button><button type="button">Database file</button><button type="button">Identifier</button><button type="button">Table</button></div></article>
+            <article data-answer="Database file" data-explanation="ESBS_Sports_S06_Starter.db is the SQLite database file students open."><span>Prompt 04</span><strong>ESBS_Sports_S06_Starter.db</strong><em>What is it?</em><div><button type="button">Database file</button><button type="button">Language</button><button type="button">Column</button><button type="button">Normal field</button></div></article>
+            <article data-answer="Table" data-explanation="matches is a table inside the Session 6 SQLite database."><span>Prompt 05</span><strong>matches</strong><em>What is it?</em><div><button type="button">Table</button><button type="button">DBMS / engine</button><button type="button">Value</button><button type="button">Language</button></div></article>
+            <article data-answer="Column / field" data-explanation="attendance is a column / field in the matches table."><span>Prompt 06</span><strong>attendance</strong><em>What is it?</em><div><button type="button">Column / field</button><button type="button">Database file</button><button type="button">Tool / GUI</button><button type="button">Document database</button></div></article>
+            <article data-answer="Value / identifier" data-explanation="M0007 is an example value and identifier stored in a key field."><span>Prompt 07</span><strong>M0007</strong><em>What is it?</em><div><button type="button">Value / identifier</button><button type="button">Schema</button><button type="button">Language</button><button type="button">DBMS / engine</button></div></article>
+            <article data-answer="Document database" data-explanation="MongoDB is a document database, not a relational DBMS."><span>Prompt 08</span><strong>MongoDB</strong><em>What is it?</em><div><button type="button">Document database</button><button type="button">Language</button><button type="button">Database file</button><button type="button">Column / field</button></div></article>
+          </div>
+          <div class="s06-interaction-actions">
+            <button type="button" class="button" data-check>Check</button>
+            <button type="button" class="button secondary" data-reset>Reset</button>
+            <button type="button" class="button secondary" data-explain>Show explanation</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="container" id="S06-05">
+      <p class="eyebrow">S06-05 · Relational database organisation</p>
+      <h2>Server -> database -> schema -> table -> row / column -> value.</h2>
+      <p class="lead">This is the enterprise mental model. Our Session 6 practice database uses SQLite, which deliberately removes the schema layer so beginners can focus on tables and queries first.</p>
+      <div class="s06-file-db-comparison">
+        <article><span>Enterprise mental model</span><strong>Platform -> database -> schema -> table -> value</strong><p>Example: `sales.ticket_sales` means schema `sales`, table `ticket_sales`.</p></article>
+        <article><span>Today's SQLite environment</span><strong>Database file -> table -> value</strong><p>Example: `ESBS_Sports_S06_Starter.db` contains a table named `ticket_sales`.</p></article>
+      </div>
+      <div class="s06-hierarchy">
+        <article><span>Database file</span><strong>ESBS_Sports_S06_Starter.db</strong></article>
+        <article><span>Table</span><strong>matches</strong></article>
+        <article><span>Column / Row</span><strong>attendance in row M0001</strong></article>
+        <article><span>Value</span><strong>24,131</strong></article>
+      </div>
+      <div class="s06-schema-tree" aria-label="Schema table tree"><strong>Enterprise example: esbs_sports</strong><div><span>core</span><code>clubs</code><code>stadiums</code><code>matches</code></div><div><span>sales</span><code>ticket_sales</code><code>merchandise_sales</code></div><div><span>marketing</span><code>campaigns</code></div></div>
+      <p class="visual-principle">Schema is still an important relational database concept. You just will not type schema prefixes in Session 6 SQLite queries.</p>
+    </section>
+
+    <section class="container" id="S06-05B">
+      <p class="eyebrow">S06-05B · Build the database model</p>
+      <h2>Start with one fact. Build the database from the inside out.</h2>
+      <p class="lead">A database is easier to understand if we construct it step by step. We begin with one business fact: Northside FC played a match. Then we ask what extra structure the database needs so that fact can be useful.</p>
+      <div class="s06-inside-out" aria-label="Progressively building a database model">
+        <article><span>Step 1</span><b class="s06-model-icon">DB</b><div><strong>Database</strong><p><b>What it is:</b> the complete organised collection of information we are working with.</p><p><b>Why it exists:</b> it gives related tables one managed home.</p><p><b>Our database:</b> <code>ESBS_Sports_S06_Starter.db</code> contains <code>clubs</code>, <code>stadiums</code>, <code>matches</code>, <code>ticket_sales</code>, <code>campaigns</code> and <code>merchandise_sales</code>.</p><em>Next: a database is not one giant pile of values. It needs structures inside it.</em></div></article>
+        <article><span>Step 2</span><b class="s06-model-icon">GRID</b><div><strong>Table</strong><p><b>What it is:</b> a table stores one kind of entity or business event.</p><p><b>Why it exists:</b> it keeps records with the same meaning together.</p><p><b>Our example:</b> <code>matches</code> stores match events. One row represents one match.</p><em>Next: if a table stores many matches, how is each individual match represented?</em></div></article>
+        <article><span>Step 3</span><b class="s06-model-icon">ROW</b><div><strong>Row / record</strong><p><b>What it is:</b> one individual instance of whatever the table represents.</p><p><b>Why it exists:</b> every match, sale or campaign needs its own record.</p><p><b>Our example:</b> one row in <code>matches</code> is one match, such as <code>M0001</code>.</p><div class="s06-model-row"><code>M0001</code><code>C001</code><code>Riverside United</code><code>24,131</code></div><em>Next: each row needs named pieces of information.</em></div></article>
+        <article><span>Step 4</span><b class="s06-model-icon">COL</b><div><strong>Column / field</strong><p><b>What it is:</b> one attribute that can be recorded for every row.</p><p><b>Why it exists:</b> it gives each piece of information a name and expected meaning.</p><p><b>Our examples:</b> <code>match_date</code>, <code>opponent</code>, <code>attendance</code>.</p><em>Next: a column name alone is not the data. The data appears in cells.</em></div></article>
+        <article><span>Step 5</span><b class="s06-model-icon">CELL</b><div><strong>Value</strong><p><b>What it is:</b> the specific piece of data where one row and one column intersect.</p><p><b>Why it exists:</b> analysis ultimately reads and compares these stored values.</p><p><b>Our example:</b> in one match row, <code>attendance = 24,131</code>.</p><em>Next: rows must be identified and tables must be connected.</em></div></article>
+        <article><span>Step 6</span><b class="s06-model-icon">KEY</b><div><strong>Keys</strong><p><b>What they are:</b> fields used for identity and connection.</p><p><b>Why they exist:</b> the database must know which row is which and how tables relate.</p><p><b>Our examples:</b> <code>matches.match_id</code> is identity; <code>matches.club_id</code> connects to <code>clubs.club_id</code>.</p><em>Next: connected data still needs to be found efficiently as tables grow.</em></div></article>
+        <article><span>Step 7</span><b class="s06-model-icon">IDX</b><div><strong>Index</strong><p><b>What it is:</b> an access structure built on one or more columns.</p><p><b>Why it exists:</b> when tables become very large, the database needs efficient ways to locate records.</p><p><b>Our example:</b> an index on <code>ticket_sales.match_id</code> helps find sales for a match.</p><em>Next: now we need a language to ask for the data.</em></div></article>
+        <article><span>Step 8</span><b class="s06-model-icon">SQL</b><div><strong>SQL</strong><p><b>What it is:</b> the language we use to ask a relational database for data.</p><p><b>Why it exists:</b> analysts need a precise way to request result tables.</p><p><b>Our example:</b> <code>SELECT opponent, attendance FROM matches;</code></p><em>Next: open the actual SQLite database so these ideas become visible.</em></div></article>
+      </div>
+      <div class="s06-mental-model">
+        <span>Your database mental model · growing map</span>
+        <h3>The pieces now have a place.</h3>
+        <div class="s06-mental-model-grid">
+          <article><strong>Table</strong><p>Stores one type of entity or event, such as `matches`.</p></article>
+          <article><strong>Row / record</strong><p>One instance in that table, such as one match.</p></article>
+          <article><strong>Column / field</strong><p>One named attribute, such as `attendance`.</p></article>
+          <article><strong>Value</strong><p>The data at one row and one column, such as `24,131`.</p></article>
+          <article><strong>Key</strong><p>A field used to identify or connect rows.</p></article>
+          <article><strong>Index</strong><p>A structure that helps the database find rows efficiently.</p></article>
+        </div>
+      </div>
+      <section class="activity" data-quiz>
+        <h3>Build the model check</h3>
+        <p>If `matches` has one row per match, what is `attendance`?</p>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="No. The table is `matches`.">A table</button>
+          <button data-correct="false" data-feedback="No. One row is one match.">A row</button>
+          <button data-correct="true" data-feedback="Correct. `attendance` is a column / field that describes each match row.">A column / field</button>
+          <button data-correct="false" data-feedback="No. The value would be something like 24,131 in one row.">A database engine</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+      <p class="bridge-copy">Now the model is no longer abstract. Before we explore it, we need the tool that can open our SQLite database file.</p>
+    </section>
+
+    <section class="section-band" id="S06-05C">
+      <div class="container">
+        <p class="eyebrow">S06-05C · Set up your SQL environment</p>
+        <h2>Install DB Browser for SQLite before first exploration.</h2>
+        <p class="lead">DB Browser for SQLite is the graphical application we will use to open the course `.db` file, inspect tables and run beginner SQL. Use the official project links below.</p>
+        <div class="s06-setup-actions">
+          <a class="button" href="https://sqlitebrowser.org/dl/" target="_blank" rel="noopener noreferrer">Official Downloads</a>
+          <a class="button secondary" href="https://sqlitebrowser.org/" target="_blank" rel="noopener noreferrer">Official Website</a>
+          <a class="button secondary" href="https://github.com/sqlitebrowser/sqlitebrowser/wiki" target="_blank" rel="noopener noreferrer">Documentation</a>
+        </div>
+        <div class="s06-platform-cards" aria-label="DB Browser installation routes">
+          <article>
+            <span>Windows</span><b class="platform-icon">WIN</b><strong>Download -> install -> open -> ready</strong>
+            <ol><li>Open the official downloads page.</li><li>Choose the Windows standard installer for your device, usually 64-bit Windows.</li><li>Install using the default options unless your computer requires a different location.</li><li>Open "DB Browser for SQLite".</li></ol>
+          </article>
+          <article>
+            <span>macOS</span><b class="platform-icon">MAC</b><strong>Download -> install -> open -> ready</strong>
+            <ol><li>Open the official downloads page.</li><li>Download the macOS Universal build.</li><li>Open the `.dmg` and install the app as instructed.</li><li>If macOS blocks first launch, use System Settings -> Privacy &amp; Security to allow the app, or Control-click the app and choose Open.</li></ol>
+          </article>
+          <article>
+            <span>Chromebook</span><b class="platform-icon">CH</b><strong>Verified route: Linux support or course alternative</strong>
+            <ol><li>There is no normal Chrome browser installer for DB Browser for SQLite.</li><li>DB Browser can run through Linux on ChromeOS when Linux/Crostini is enabled.</li><li>If that setup is unfamiliar or blocked, use the course-provided alternative or contact the instructor before class.</li><li>Do not download random "Chrome" installers.</li></ol>
+          </article>
+        </div>
+        <div class="s06-ready-ui">
+          <div>
+            <span>You are ready when you can see</span>
+            <h3>DB Browser for SQLite with the main working tabs.</h3>
+            <p>When the app opens, look for the same terms we will use in class.</p>
+          </div>
+          <div class="s06-explorer" aria-label="DB Browser for SQLite tabs">
+            <header><span>DB Browser for SQLite</span><strong>Ready screen</strong></header>
+            <details open><summary>Database Structure</summary><code>Tables</code><code>Indexes</code></details>
+            <details open><summary>Browse Data</summary><code>Rows</code><code>Columns</code><code>Values</code></details>
+            <details open><summary>Execute SQL</summary><code>Write query</code><code>Run</code><code>Results</code></details>
+          </div>
+        </div>
+        <div class="s06-open-db-guide">
+          <div>
+            <p class="eyebrow">Open your first database</p>
+            <h3>Download the `.db` file, then open it. Do not import it.</h3>
+            <p>This `.db` file is already the complete SQLite database. It is not a CSV and it does not need to be imported into a new database.</p>
+          </div>
+          <ol>
+            <li><span>01</span><strong>Download the course database</strong><p>Download <code>ESBS_Sports_S06_Starter.db</code>. This file is the database.</p></li>
+            <li><span>02</span><strong>Open DB Browser for SQLite</strong><p>Launch the application named "DB Browser for SQLite".</p></li>
+            <li><span>03</span><strong>Click "Open Database"</strong><p>Use the Open Database button in the toolbar or the File menu.</p></li>
+            <li><span>04</span><strong>Select the file</strong><p>Choose <code>ESBS_Sports_S06_Starter.db</code> from your downloads or course folder.</p></li>
+            <li><span>05</span><strong>Confirm it opened</strong><p>You should see the Database Structure tab and tables named <code>campaigns</code>, <code>clubs</code>, <code>matches</code>, <code>merchandise_sales</code>, <code>stadiums</code> and <code>ticket_sales</code>.</p></li>
+            <li><span>06</span><strong>Do not use Import</strong><p>Import is for bringing CSV-style data into a database. Today you already have the database file, so you open it.</p></li>
+          </ol>
+          <div class="s06-open-flow"><span>Install DB Browser</span><i></i><span>Download .db file</span><i></i><span>Open Database</span><i></i><span>Database Structure</span><i></i><span>Browse Data</span><i></i><span>Execute SQL</span></div>
+          <div class="checklist-grid">
+            <label><input type="checkbox"><span class="check-copy">I can see the database name.</span></label>
+            <label><input type="checkbox"><span class="check-copy">I can see the tables.</span></label>
+            <label><input type="checkbox"><span class="check-copy">I can open Database Structure.</span></label>
+            <label><input type="checkbox"><span class="check-copy">I can see <code>matches</code>.</span></label>
+          </div>
+        </div>
+        <p class="bridge-copy">Once the database is open, the next step is to connect the interface back to database structure.</p>
+      </div>
+    </section>
+
+    <section class="section-band light" id="S06-06">
+      <div class="container">
+        <p class="eyebrow">S06-06 · Meet your database</p>
+        <h2>Before querying, understand what the database contains.</h2>
+        <p class="lead">Analysts do not start by typing random SQL. They first inspect the tables, the grain of each table, the key fields and the meaning of the columns they may use.</p>
+        <div class="resource-step-heading">
+          <div><p class="eyebrow">Session 6 SQLite database</p><h3>Open the real starter database in DB Browser for SQLite</h3></div>
+          <a class="button" href="../../data/course/session-06/ESBS_Sports_S06_Starter.db" download>Download Starter DB</a>
+        </div>
+        <div class="download-grid">
+          <a class="button secondary" href="resources/index.html">Session 6 Resources</a>
+          <a class="button secondary" href="resources/database-guide.html">Database Guide</a>
+          <a class="button secondary" href="resources/data-dictionary.html">View Data Dictionary</a>
+          <a class="button secondary" href="resources/demo-queries.html">Review Demo Queries</a>
+          <a class="button secondary" href="../../data/course/session-06/session-06-demo-queries.sql" download>Download SQL File</a>
+        </div>
+        <div class="s06-database-overview" aria-label="Session 6 database table overview">
+          <article><b>CLUB</b><span>clubs</span><strong>Club reference information</strong><p>One row: one club.</p><dl><dt>Primary key</dt><dd><code>club_id</code></dd><dt>Rows</dt><dd>8</dd></dl></article>
+          <article><b>VENUE</b><span>stadiums</span><strong>Venue reference information</strong><p>One row: one stadium.</p><dl><dt>Primary key</dt><dd><code>stadium_id</code></dd><dt>Rows</dt><dd>8</dd></dl></article>
+          <article><b>EVENT</b><span>matches</span><strong>Sporting events</strong><p>One row: one match for one club.</p><dl><dt>Primary key</dt><dd><code>match_id</code></dd><dt>Rows</dt><dd>32</dd></dl></article>
+          <article><b>TICKET</b><span>ticket_sales</span><strong>Ticket sales records</strong><p>One row: one ticket sales record.</p><dl><dt>Primary key</dt><dd><code>sale_id</code></dd><dt>Rows</dt><dd>350</dd></dl></article>
+          <article><b>MEGA</b><span>campaigns</span><strong>Marketing campaign activity</strong><p>One row: one campaign record.</p><dl><dt>Primary key</dt><dd><code>campaign_id</code></dd><dt>Rows</dt><dd>57</dd></dl></article>
+          <article><b>BAG</b><span>merchandise_sales</span><strong>Merchandise sales records</strong><p>One row: one merchandise sales record.</p><dl><dt>Primary key</dt><dd><code>merch_sale_id</code></dd><dt>Rows</dt><dd>91</dd></dl></article>
+        </div>
+
+        <section class="s06-field-dictionary" aria-labelledby="field-dictionary-heading">
+          <div>
+            <p class="eyebrow">Understand the fields</p>
+            <h3 id="field-dictionary-heading">Use this like analysts use documentation.</h3>
+            <p>You do not need to memorise this dictionary. Use it when you need to understand what a field means before writing a query.</p>
+          </div>
+          <details open>
+            <summary>clubs · club reference data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>club_id</code></td><td>Text</td><td>Unique identifier for the club.</td><td>C001</td><td>PK</td></tr>
+              <tr><td><code>club_name</code></td><td>Text</td><td>Official club name.</td><td>Northside FC</td><td>Normal</td></tr>
+              <tr><td><code>city</code></td><td>Text</td><td>Club city.</td><td>Manchester</td><td>Normal</td></tr>
+              <tr><td><code>country</code></td><td>Text</td><td>Club country.</td><td>England</td><td>Normal</td></tr>
+              <tr><td><code>founded_year</code></td><td>Number</td><td>Year the club was founded.</td><td>1908</td><td>Normal</td></tr>
+              <tr><td><code>membership_count</code></td><td>Number</td><td>Approximate number of members.</td><td>64000</td><td>Normal</td></tr>
+              <tr><td><code>annual_budget_m</code></td><td>Decimal</td><td>Annual budget in millions.</td><td>118.5</td><td>Normal</td></tr>
+              <tr><td><code>club_tier</code></td><td>Text</td><td>Business tier classification.</td><td>Elite</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+          <details>
+            <summary>stadiums · venue reference data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>stadium_id</code></td><td>Text</td><td>Unique identifier for the stadium.</td><td>ST001</td><td>PK</td></tr>
+              <tr><td><code>stadium_name</code></td><td>Text</td><td>Official stadium name.</td><td>Northside Arena</td><td>Normal</td></tr>
+              <tr><td><code>city</code></td><td>Text</td><td>Stadium city.</td><td>Manchester</td><td>Normal</td></tr>
+              <tr><td><code>country</code></td><td>Text</td><td>Stadium country.</td><td>England</td><td>Normal</td></tr>
+              <tr><td><code>capacity</code></td><td>Number</td><td>Seating capacity.</td><td>62000</td><td>Normal</td></tr>
+              <tr><td><code>opened_year</code></td><td>Number</td><td>Year the stadium opened.</td><td>2004</td><td>Normal</td></tr>
+              <tr><td><code>stadium_category</code></td><td>Text</td><td>Venue category used for analysis.</td><td>Flagship</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+          <details>
+            <summary>matches · match/event data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>match_id</code></td><td>Text</td><td>Unique identifier for the match.</td><td>M0001</td><td>PK</td></tr>
+              <tr><td><code>club_id</code></td><td>Text</td><td>Club connected to this match.</td><td>C001</td><td>FK to <code>clubs</code></td></tr>
+              <tr><td><code>stadium_id</code></td><td>Text</td><td>Stadium connected to this match.</td><td>ST004</td><td>FK to <code>stadiums</code></td></tr>
+              <tr><td><code>opponent</code></td><td>Text</td><td>Opponent name.</td><td>Riverside United</td><td>Normal</td></tr>
+              <tr><td><code>competition</code></td><td>Text</td><td>Competition category.</td><td>League</td><td>Normal</td></tr>
+              <tr><td><code>season</code></td><td>Text</td><td>Season label.</td><td>2025-26</td><td>Normal</td></tr>
+              <tr><td><code>match_date</code></td><td>Date / time</td><td>Date of the match.</td><td>2025-08-11</td><td>Normal</td></tr>
+              <tr><td><code>kickoff_time</code></td><td>Text</td><td>Scheduled kick-off time.</td><td>15:00</td><td>Normal</td></tr>
+              <tr><td><code>home_away</code></td><td>Text</td><td>Whether the club was home or away.</td><td>Away</td><td>Normal</td></tr>
+              <tr><td><code>attendance</code></td><td>Number</td><td>Reported attendance, when known.</td><td>24131</td><td>Normal</td></tr>
+              <tr><td><code>weather</code></td><td>Text</td><td>Weather label.</td><td>Hot</td><td>Normal</td></tr>
+              <tr><td><code>temperature_c</code></td><td>Number</td><td>Temperature in Celsius.</td><td>32</td><td>Normal</td></tr>
+              <tr><td><code>result</code></td><td>Text</td><td>Match result from the club perspective.</td><td>Win</td><td>Normal</td></tr>
+              <tr><td><code>goals_for</code></td><td>Number</td><td>Goals scored by the club.</td><td>2</td><td>Normal</td></tr>
+              <tr><td><code>goals_against</code></td><td>Number</td><td>Goals conceded by the club.</td><td>0</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+          <details>
+            <summary>ticket_sales · ticket sales data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>sale_id</code></td><td>Text</td><td>Unique identifier for the ticket sales record.</td><td>TS000001</td><td>PK</td></tr>
+              <tr><td><code>match_id</code></td><td>Text</td><td>Match connected to this sale.</td><td>M0001</td><td>FK to <code>matches</code></td></tr>
+              <tr><td><code>sale_date</code></td><td>Date / time</td><td>Date the tickets were sold.</td><td>2025-08-04</td><td>Normal</td></tr>
+              <tr><td><code>ticket_category</code></td><td>Text</td><td>Ticket category sold.</td><td>Standard</td><td>Normal</td></tr>
+              <tr><td><code>sales_channel</code></td><td>Text</td><td>Channel used for the sale.</td><td>Web</td><td>Normal</td></tr>
+              <tr><td><code>fan_segment</code></td><td>Text</td><td>Fan/customer segment.</td><td>Occasional</td><td>Normal</td></tr>
+              <tr><td><code>quantity</code></td><td>Number</td><td>Number of tickets in the sales record.</td><td>375</td><td>Normal</td></tr>
+              <tr><td><code>unit_price</code></td><td>Decimal</td><td>Price per ticket.</td><td>48.52</td><td>Normal</td></tr>
+              <tr><td><code>discount_pct</code></td><td>Decimal</td><td>Discount percentage applied.</td><td>0.0</td><td>Normal</td></tr>
+              <tr><td><code>revenue</code></td><td>Decimal</td><td>Recorded ticket revenue.</td><td>18195.0</td><td>Normal</td></tr>
+              <tr><td><code>payment_method</code></td><td>Text</td><td>Payment method used.</td><td>Mobile Wallet</td><td>Normal</td></tr>
+              <tr><td><code>promo_code</code></td><td>Text / NULL</td><td>Promotion code if one was recorded.</td><td>NULL</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+          <details>
+            <summary>campaigns · marketing campaign data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>campaign_id</code></td><td>Text</td><td>Unique identifier for the campaign record.</td><td>CP000001</td><td>PK</td></tr>
+              <tr><td><code>match_id</code></td><td>Text / NULL</td><td>Match linked to the campaign, if applicable.</td><td>M0001</td><td>FK to <code>matches</code></td></tr>
+              <tr><td><code>campaign_name</code></td><td>Text</td><td>Campaign name.</td><td>League Email Push 001</td><td>Normal</td></tr>
+              <tr><td><code>channel</code></td><td>Text</td><td>Marketing channel.</td><td>Email</td><td>Normal</td></tr>
+              <tr><td><code>start_date</code></td><td>Date / time</td><td>Campaign start date.</td><td>2025-07-06</td><td>Normal</td></tr>
+              <tr><td><code>end_date</code></td><td>Date / time</td><td>Campaign end date.</td><td>2025-08-06</td><td>Normal</td></tr>
+              <tr><td><code>spend</code></td><td>Decimal</td><td>Campaign spend.</td><td>2267.51</td><td>Normal</td></tr>
+              <tr><td><code>impressions</code></td><td>Number / NULL</td><td>Number of impressions, when known.</td><td>NULL</td><td>Normal</td></tr>
+              <tr><td><code>clicks</code></td><td>Number / NULL</td><td>Number of clicks, when known.</td><td>NULL</td><td>Normal</td></tr>
+              <tr><td><code>conversions</code></td><td>Number / NULL</td><td>Number of conversions, when known.</td><td>NULL</td><td>Normal</td></tr>
+              <tr><td><code>target_segment</code></td><td>Text</td><td>Audience segment targeted.</td><td>Corporate</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+          <details>
+            <summary>merchandise_sales · merchandise sales data</summary>
+            <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th><th>Example</th><th>Role</th></tr></thead><tbody>
+              <tr><td><code>merch_sale_id</code></td><td>Text</td><td>Unique identifier for the merchandise sales record.</td><td>MS000001</td><td>PK</td></tr>
+              <tr><td><code>match_id</code></td><td>Text</td><td>Match connected to this sale.</td><td>M0001</td><td>FK to <code>matches</code></td></tr>
+              <tr><td><code>sale_date</code></td><td>Date / time</td><td>Date of merchandise sale.</td><td>2025-08-12</td><td>Normal</td></tr>
+              <tr><td><code>product_category</code></td><td>Text</td><td>Merchandise category.</td><td>Souvenirs</td><td>Normal</td></tr>
+              <tr><td><code>units_sold</code></td><td>Number</td><td>Units sold.</td><td>583</td><td>Normal</td></tr>
+              <tr><td><code>unit_price</code></td><td>Decimal</td><td>Price per merchandise unit.</td><td>12.32</td><td>Normal</td></tr>
+              <tr><td><code>revenue</code></td><td>Decimal</td><td>Recorded merchandise revenue.</td><td>7182.56</td><td>Normal</td></tr>
+              <tr><td><code>sales_channel</code></td><td>Text</td><td>Channel used for the sale.</td><td>Partner Kiosk</td><td>Normal</td></tr>
+            </tbody></table>
+          </details>
+        </section>
+
+        <section class="s06-read-table">
+          <div><p class="eyebrow">Read one table together</p><h3>Start with the grain, then inspect the fields.</h3><p>This is the analyst routine: table name -> grain -> keys -> measures -> categories -> date context.</p></div>
+          <div class="s06-read-grid">
+            <article><span>matches</span><p><b>Table name:</b> match/event data.</p><p><b>Grain:</b> one row is one match for one club.</p><p><b>Primary key:</b> <code>match_id</code>.</p><p><b>Foreign keys:</b> <code>club_id</code>, <code>stadium_id</code>.</p><p><b>Measures:</b> <code>attendance</code>, <code>temperature_c</code>, <code>goals_for</code>, <code>goals_against</code>.</p><p><b>Categories:</b> <code>competition</code>, <code>home_away</code>, <code>result</code>, <code>weather</code>.</p><p><b>Date context:</b> <code>match_date</code>.</p></article>
+            <article><span>ticket_sales</span><p><b>Table name:</b> ticket sales records.</p><p><b>Grain:</b> one row is one ticket sales record.</p><p><b>Primary key:</b> <code>sale_id</code>.</p><p><b>Foreign key:</b> <code>match_id</code>.</p><p><b>Measures:</b> <code>quantity</code>, <code>unit_price</code>, <code>discount_pct</code>, <code>revenue</code>.</p><p><b>Categories:</b> <code>ticket_category</code>, <code>sales_channel</code>, <code>fan_segment</code>, <code>payment_method</code>.</p><p><b>Date context:</b> <code>sale_date</code>.</p></article>
+          </div>
+        </section>
+
+        <p class="eyebrow">S06-06B · First database exploration</p>
+        <h2>Now inspect those ideas in DB Browser.</h2>
+        <p class="lead">`Database Structure` shows what objects exist. `Browse Data` shows rows, columns and values. `Execute SQL` is where we will ask the database questions.</p>
+        <div class="s06-explorer" aria-label="Database explorer mockup"><header><span>DB Browser for SQLite</span><strong>ESBS_Sports_S06_Starter.db</strong></header><details open><summary>Database Structure -> What objects exist?</summary><code>clubs</code><code>stadiums</code><code>matches</code><code>ticket_sales</code><code>campaigns</code><code>merchandise_sales</code></details><details open><summary>Browse Data -> What data is stored?</summary><code>rows</code><code>columns</code><code>values</code></details><details open><summary>Execute SQL -> What data do I want?</summary><code>SELECT</code><code>FROM</code><code>LIMIT</code></details></div>
+        <section class="activity" data-quiz>
+          <h3>Where would you look?</h3>
+          <p>Where would you first look for ticket revenue by fan segment?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="`clubs` describes clubs. It does not store ticket transaction rows.">clubs</button>
+            <button data-correct="false" data-feedback="`matches` stores fixture-level information such as date, opponent and attendance.">matches</button>
+            <button data-correct="true" data-feedback="Correct. `ticket_sales` is at the ticket sales record grain and stores ticket revenue.">ticket_sales</button>
+            <button data-correct="false" data-feedback="`campaigns` stores marketing campaigns, not ticket sales rows.">campaigns</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="container" id="S06-07">
+      <p class="eyebrow">S06-07 · Table, row, column, value</p>
+      <h2>A table is not just cells. It has a business meaning.</h2>
+      <p class="lead">A table stores one type of entity or event. Grain means: what does one row represent? You may have met grain earlier in the course, but the definition is simple and we need it again here.</p>
+      <div class="s06-term-stack">
+        <article><span>Table</span><strong>`matches`</strong><p>Stores one type of event: matches. One row represents one match for one club.</p></article>
+        <article><span>Column / field</span><strong>`attendance`</strong><p>A column is the structural column in the table. In analytics, people often also call it a field: the named attribute we analyse.</p></article>
+        <article><span>Row / record</span><strong>`M0001`</strong><p>A row is one instance of whatever the table represents. If the table grain is one match, one row is one match.</p></article>
+        <article><span>Value</span><strong>`24,131`</strong><p>A value is the data at the intersection of one row and one column.</p></article>
+      </div>
+      <div class="s06-annotated-table" role="img" aria-label="Annotated table showing row column and value">
+        <table><thead><tr><th>match_id</th><th>opponent</th><th>attendance</th><th>match_date</th></tr></thead><tbody><tr><td>M0001</td><td>Riverside United</td><td class="highlight-value">24,131</td><td>2025-08-11</td></tr><tr><td>M0002</td><td>Iberia Lions</td><td>47,250</td><td>2025-08-23</td></tr></tbody></table>
+        <div><span>Columns</span><span>Rows / records</span><span>Value</span></div>
+      </div>
+      <div class="s06-file-db-comparison">
+        <article><span>`matches` grain</span><strong>One row = one match</strong><p>If `matches` has 32 rows in the starter database, that means the starter contains 32 match records.</p></article>
+        <article><span>`ticket_sales` grain</span><strong>One row = one ticket sales record</strong><p>If one match has many ticket-sales rows, that does not mean there are many matches. It means the table has a different grain.</p></article>
+      </div>
+      <div class="s06-checkpoint">
+        <span>Checkpoint 3 · Inside a database</span>
+        <h3>Can you explain these words without looking back?</h3>
+        <ul>
+          <li>Table = stores one type of thing or event.</li>
+          <li>Row / record = one instance of that thing or event.</li>
+          <li>Column / field = one named attribute.</li>
+          <li>Value = one row-column intersection.</li>
+          <li>Grain = what one row represents.</li>
+        </ul>
+      </div>
+      <section class="activity" data-quiz>
+        <h3>Predict the grain</h3>
+        <p>What does one row in `matches` represent?</p>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="No. One club can appear in many match rows.">One club</button>
+          <button data-correct="true" data-feedback="Correct. `matches` is one row per match for one club.">One match</button>
+          <button data-correct="false" data-feedback="No. Ticket sales records live in `ticket_sales`.">One fan segment</button>
+          <button data-correct="false" data-feedback="No. A database contains many rows and tables.">One database</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="section-band" id="S06-08">
+      <div class="container">
+      <p class="eyebrow">S06-08 · Data types and NULL</p>
+      <h2>SQL stores different kinds of values.</h2>
+      <p class="lead">A database does not treat every value the same. The expected type helps SQL decide what operations make sense before we ever build a chart.</p>
+      <div class="s06-value-samples" aria-label="Different values that databases may treat differently"><span>42</span><span>"42"</span><span>2026-02-14</span><span>42.50</span><span>NULL</span></div>
+      <div class="s06-type-family-grid">
+        <article><span>Number</span><strong>Quantities / calculations</strong><p>Whole counts such as attendance or quantity.</p></article>
+        <article><span>Decimal</span><strong>Fractional values</strong><p>Prices, revenue, percentages and other values where decimals matter.</p></article>
+        <article><span>Text</span><strong>Names and categories</strong><p>Club names, competition labels, channels and descriptions.</p></article>
+        <article><span>Date / time</span><strong>Calendar and time information</strong><p>Match dates, sale dates and kickoff times.</p></article>
+        <article><span>Logical / boolean</span><strong>True/false-style information</strong><p>Flags such as active/inactive or yes/no when a database uses them.</p></article>
+        <article><span>NULL</span><strong>Absence of known value</strong><p>Not zero, not empty text and not a category called Unknown.</p></article>
+      </div>
+      <div class="s06-reason-chain">
+        <article><span>Calculations</span><p>Can I add, multiply or average this value?</p></article>
+        <article><span>Comparisons</span><p>Should SQL compare it numerically, alphabetically or as a date?</p></article>
+        <article><span>Sorting</span><p>Does 100 come after 42 as a number, or before 42 as text sorted character by character?</p></article>
+        <article><span>Validation</span><p>Which values belong in this column, and which should be rejected or investigated?</p></article>
+        <article><span>Functions</span><p>Which operations can SQL apply to this value family?</p></article>
+      </div>
+      <div class="bridge-statement"><span>SQLite note</span><p>SQLite has a flexible type system, so it is less strict than some enterprise databases. For this course we still use these conceptual type families because they transfer to SQL Server, PostgreSQL, MySQL and other relational databases.</p></div>
+        <div class="s06-null-panel s06-null-concept"><h3>NULL is not zero, empty text, "Unknown" or False.</h3><div><span>0</span><p>We know the value. The value is zero.</p></div><div><span>''</span><p>We have text, but it is empty.</p></div><div><span>'Unknown'</span><p>We stored the word Unknown as text.</p></div><div><span>False</span><p>We stored a known logical value.</p></div><div><span>NULL</span><p>No known value is present in the database.</p></div><p>These are not the same. In the starter database, a match can have <code>attendance = NULL</code>; that means attendance is not known, not that zero people attended.</p></div>
+        <section class="activity" data-quiz>
+          <h3>NULL check</h3>
+          <p>If `matches.attendance` is `NULL`, what should you conclude?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="No. Zero means we know the attendance and it was zero.">Zero people attended</button>
+            <button data-correct="true" data-feedback="Correct. NULL means no known value is stored for that field.">No known attendance value is stored</button>
+            <button data-correct="false" data-feedback="No. Unknown would be a stored text value. NULL is absence of a known value.">The word Unknown is stored</button>
+            <button data-correct="false" data-feedback="No. False is a logical value, not the same as NULL.">The value is false</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+        <div class="field-reveal-grid" data-field-reveal-activity>
+          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>attendance</strong><em>Example: 52841</em><small>Predict type</small></span><span class="field-back"><strong>attendance</strong><b>INTEGER</b><p>Whole-number count of spectators.</p></span></button>
+          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>unit_price</strong><em>Example: 48.52</em><small>Predict type</small></span><span class="field-back"><strong>unit_price</strong><b>DECIMAL / REAL</b><p>Currency-like number with decimal places.</p></span></button>
+          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>club_name</strong><em>Example: Northside FC</em><small>Predict type</small></span><span class="field-back"><strong>club_name</strong><b>TEXT</b><p>Stored as a character field such as `varchar` / `nvarchar`.</p></span></button>
+          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>match_date</strong><em>Example: 2025-08-11</em><small>Predict type</small></span><span class="field-back"><strong>match_date</strong><b>DATE-LIKE TEXT</b><p>SQLite stores this teaching field as text in `YYYY-MM-DD` format.</p></span></button>
+          <button type="button" class="field-reveal-card" data-field-card aria-expanded="false"><span class="field-front"><strong>quantity</strong><em>Example: 375</em><small>Predict type</small></span><span class="field-back"><strong>quantity</strong><b>INTEGER</b><p>Whole-number ticket quantity in a sales record.</p></span></button>
+        </div>
+        <p class="bridge-copy">Columns now have meaning and values now have types. The next problem is identity: how does the database know exactly which row is which?</p>
+      </div>
+    </section>
+
+    <section class="container" id="S06-09">
+      <p class="eyebrow">S06-09 · Keys and relationships</p>
+      <h2>Rows need identity. Tables need bridges.</h2>
+      <p class="lead">A club name is useful for humans, but names are not always safe identifiers. Two organisations could have similar names, names can change, and spelling can vary. Databases use keys to identify rows reliably and connect related tables.</p>
+      <div class="s06-key-record" aria-label="One match record showing identity connection and attribute">
+        <span>One match record</span>
+        <h3>MATCH</h3>
+        <div><code>match_id = M0042</code><strong>Primary key: Who am I?</strong></div>
+        <div><code>club_id = C003</code><strong>Foreign key: Who am I connected to?</strong></div>
+        <div><code>attendance = 48,512</code><strong>Normal field: What do we know about me?</strong></div>
+      </div>
+      <div class="s06-reason-chain">
+        <article><span>Primary key problem</span><p>How does the database identify exactly one club row? In `clubs`, `club_id` is the reliable identifier: `C001`, `C002`, `C003`.</p></article>
+        <article><span>Primary key meaning</span><p>A primary key identifies one row in its own table. It should be unique and not missing. In plain English: it is the database's reliable identity for that record.</p></article>
+        <article><span>Foreign key problem</span><p>How does a match know which club it belongs to? `matches.club_id` stores a value such as `C001`, pointing back to `clubs.club_id`.</p></article>
+        <article><span>Foreign key meaning</span><p>A foreign key points to a row in another table. In plain English: it is the field that connects this record to another table.</p></article>
+      </div>
+      <div class="s06-relationship-diagram">
+        <article><span>clubs</span><code>PK club_id</code><code>club_name</code><code>city</code></article><b>1 -> many</b><article><span>matches</span><code>PK match_id</code><code>FK club_id</code><code>attendance</code></article><b>1 -> many</b><article><span>ticket_sales</span><code>PK sale_id</code><code>FK match_id</code><code>revenue</code></article>
+      </div>
+      <section class="activity s06-key-role-check" data-key-role-check>
+        <h3>Identify the key role</h3>
+        <p>For each real field from the starter database, choose whether it is a primary key, foreign key or normal field.</p>
+        <div class="s06-key-card" data-key-card>
+          <span data-key-count>1 / 10</span>
+          <strong data-key-field>clubs.club_id</strong>
+          <p data-key-context>Identifies one club row in the clubs table.</p>
+          <div class="quiz-options">
+            <button type="button" data-choice="Primary key">Primary key</button>
+            <button type="button" data-choice="Foreign key">Foreign key</button>
+            <button type="button" data-choice="Normal field">Normal field</button>
+          </div>
+          <div class="s06-interaction-actions">
+            <button type="button" class="button" data-key-check>Check</button>
+            <button type="button" class="button secondary" data-key-next>Next</button>
+            <button type="button" class="button secondary" data-key-reset>Reset</button>
+          </div>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+      <div class="s06-cardinality-strip"><article><strong>1 : 1</strong><p>One row matches one row.</p></article><article><strong>1 : many</strong><p>One club can have many matches.</p></article><article><strong>many : many</strong><p>Many fans can attend many matches through ticket rows.</p></article></div>
+      <div class="s06-checkpoint">
+        <span>Checkpoint 4 · Organising and connecting data</span>
+        <h3>Can you explain the difference?</h3>
+        <ul>
+          <li>Primary key = identifies one row in this table.</li>
+          <li>Foreign key = points to a row in another table.</li>
+          <li>Relationship = the connection created through those fields.</li>
+          <li>Cardinality = how many rows can match, such as one club to many matches.</li>
+        </ul>
+      </div>
+      <p class="visual-principle">Knowing that two tables connect is not enough. Later we will also care about how many rows can match.</p>
+    </section>
+
+    <section class="section-band light" id="S06-09B">
+      <div class="container">
+        <p class="eyebrow">S06-09B · Indexes</p>
+        <h2>Tables also need efficient ways to find rows.</h2>
+        <p class="lead">Keys help identify and connect records. Indexes solve a different problem: access. As a table grows, searching every record can become expensive.</p>
+        <div class="s06-index-scale">
+          <article><span>ticket_sales</span><strong>20 rows</strong><p>Easy to inspect manually.</p></article>
+          <article><span>ticket_sales</span><strong>20,000 rows</strong><p>Still manageable, but scanning everything is less friendly.</p></article>
+          <article><span>ticket_sales</span><strong>20,000,000 rows</strong><p>The database needs smarter ways to locate relevant rows.</p></article>
+        </div>
+        <div class="s06-index-visual">
+          <span>Visual problem</span>
+          <h3>Without an index, the database may scan many records.</h3>
+          <div class="s06-index-comparison">
+            <article>
+              <strong>Without index</strong>
+              <div class="s06-scan-stack"><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span><span>row</span></div>
+              <p><b>Scan many records</b> to find rows where <code>match_id = M0042</code>.</p>
+            </article>
+            <article>
+              <strong>With index on match_id</strong>
+              <div class="s06-index-book"><span>M0001 -> locations</span><span>M0002 -> locations</span><span>M0042 -> locations</span><span>M0100 -> locations</span></div>
+              <p><b>Go to relevant records</b> using an access structure built from <code>match_id</code>.</p>
+            </article>
+          </div>
+        </div>
+        <div class="s06-book-index">
+          <article><span>Book without index</span><strong>"Where is JOIN?"</strong><p>Search many pages until you find the topic.</p></article>
+          <article><span>Book with index</span><strong>JOIN -> page 214</strong><p>The index points you toward the relevant location.</p></article>
+          <article><span>Database index</span><strong>match_id M0042 -> row locations</strong><p>The index helps the database locate relevant records.</p></article>
+        </div>
+        <div class="s06-do-dont">
+          <article><span>An index is</span><ul><li>An access structure.</li><li>Built using one or more columns.</li><li>Used by the database to locate records more efficiently.</li></ul></article>
+          <article><span>An index is not</span><ul><li>Another business table.</li><li>Another copy of the business concept.</li><li>A schema.</li><li>The same thing as a primary key.</li><li>New business data.</li></ul></article>
+          <article><span>Trade-off</span><div class="s06-tradeoff"><b>Reading</b><p>Often faster.</p><b>Storage</b><p>Uses extra space.</p><b>Writes</b><p>Index also needs maintenance.</p></div></article>
+        </div>
+        <div class="s06-pk-index-compare">
+          <article><b class="s06-model-icon">PK</b><span>Primary key</span><strong>Which row is this?</strong><p>Purpose: identity / uniqueness.</p><code>matches.match_id</code></article>
+          <article><b class="s06-model-icon">IDX</b><span>Index</span><strong>How can I find rows efficiently?</strong><p>Purpose: access / performance.</p><code>idx_matches_match_date</code></article>
+          <div><strong>Related, but not the same.</strong><p>A primary key identifies a row. An index helps the database locate rows efficiently. Some primary keys are supported by indexes, but the ideas answer different questions.</p></div>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Index check</h3>
+          <p>Does an index change what one row in `ticket_sales` represents?</p>
+          <div class="quiz-options">
+            <button data-correct="false" data-feedback="No. It can help locate rows, but it does not change table grain.">Yes, it changes the grain</button>
+            <button data-correct="true" data-feedback="Correct. The index helps access rows; it does not create new business meaning.">No, it helps locate rows</button>
+            <button data-correct="false" data-feedback="No. It is not a table that stores a new business event.">Yes, it creates another sales table</button>
+            <button data-correct="false" data-feedback="No. A schema organises database objects; an index helps row lookup.">It turns the table into a schema</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+        <div class="s06-concept-map">
+          <span>Completed database concept map</span>
+          <h3>Everything now fits together.</h3>
+          <div class="s06-map-tree">
+            <div><strong>Database</strong> - organised collection of data managed for storage, relationships, access and querying.</div>
+            <div><strong>Schema</strong> - enterprise namespace that organises database objects. SQLite today uses a database file directly containing tables.</div>
+            <div><strong>Table</strong> - stores one type of entity or event, made of rows and columns.</div>
+            <div><strong>Row / record</strong> - one instance of the table's grain.</div>
+            <div><strong>Column / field</strong> - one named attribute with expected values and a data type.</div>
+            <div><strong>Primary key</strong> - identifies one row in its own table.</div>
+            <div><strong>Foreign key</strong> - connects a row to a row in another table.</div>
+            <div><strong>Index</strong> - helps the database find rows efficiently.</div>
+          </div>
+        </div>
+        <p class="bridge-copy">We now understand how the database is organised from the inside. The final question is: how do we ask it for the information we need?</p>
+      </div>
+    </section>
+
+    <section class="phase-divider" aria-label="Learning phase: SQL">
+      <div class="container"><span class="feature-icon" aria-hidden="true">SQL</span><strong>Ask the Database</strong><p>We now know what a database is, how tables store rows and fields, how keys connect tables, and why indexes help find rows. Now we can ask for data.</p></div>
+    </section>
+
+    <section class="section-band light" id="S06-10">
+      <div class="container">
+        <p class="eyebrow">S06-10 · Anatomy of a SQL query</p>
+        <h2>SQL queries are built from clauses. Each clause has a job.</h2>
+        <div class="s06-checkpoint">
+          <span>Checkpoint 5 · Ready for SQL</span>
+          <h3>Before writing a query, you should know:</h3>
+          <ul>
+            <li>The database file is `ESBS_Sports_S06_Starter.db`.</li>
+            <li>The table we will query first is `matches`.</li>
+            <li>One row in `matches` represents one match for one club.</li>
+            <li>`SELECT` will control the output columns, and `FROM` will tell SQLite which table to read.</li>
+          </ul>
+        </div>
+        <p class="lead">SQL stands for Structured Query Language. For analysts, SQL is the language we use to ask relational databases questions and retrieve useful result tables.</p>
+        <div class="s06-sql-pipeline" aria-label="Business question to SQL result"><span>Business question</span><i></i><span>SQL</span><i></i><span>DBMS</span><i></i><span>Database</span><i></i><span>Result table</span></div>
+        <div class="s06-query-map">
+          <div>
+            <span>Written structure map</span>
+            <h3>A larger analytical query can contain many clauses.</h3>
+            <p>Do not learn all of this today. Use it as a map of the language we will build over several sessions.</p>
+          </div>
+          <pre><code>SELECT
+    columns
+FROM
+    table
+JOIN
+    other_table ON ...
+WHERE
+    conditions
+GROUP BY
+    columns
+HAVING
+    aggregate_conditions
+ORDER BY
+    columns
+LIMIT
+    number;</code></pre>
+          <div class="s06-clause-roadmap">
+            <article class="today"><span>TODAY</span><strong>SELECT · FROM · DISTINCT · AS · expressions · LIMIT</strong></article>
+            <article><span>COMING NEXT</span><strong>WHERE · ORDER BY · CASE · functions</strong></article>
+            <article><span>LATER</span><strong>JOIN · GROUP BY · HAVING</strong></article>
+            <article><span>ADVANCED</span><strong>CTEs · window functions</strong></article>
+          </div>
+        </div>
+        <div class="s06-clause-stack">
+          <article class="today"><span>SELECT</span><strong>What do I want returned?</strong></article>
+          <article class="today"><span>FROM</span><strong>Where does it come from?</strong></article>
+          <article><span>JOIN</span><strong>Which other table should connect?</strong><em>Later</em></article>
+          <article><span>WHERE</span><strong>Which rows do I want?</strong><em>Session 7</em></article>
+          <article><span>GROUP BY</span><strong>How should rows be grouped?</strong><em>Later</em></article>
+          <article><span>HAVING</span><strong>Which groups remain?</strong><em>Later</em></article>
+          <article><span>ORDER BY</span><strong>How should the result be ordered?</strong><em>Session 7</em></article>
+          <article class="today"><span>LIMIT</span><strong>How many rows should I return?</strong></article>
+        </div>
+        <div class="bridge-statement"><span>Written order, not processing order</span><p>For now, focus on how a query is written and what each clause asks for. We will not worry about SQL's internal processing order yet.</p></div>
+        <div class="s06-sql-anatomy" data-sql-anatomy>
+          <div>
+            <p class="eyebrow">Interactive map</p>
+            <h3>Anatomy of a query</h3>
+            <pre><code><button type="button" data-sql-part="select">SELECT</button> <button type="button" data-sql-part="distinct">DISTINCT</button>
+    opponent <button type="button" data-sql-part="as">AS</button> rival,
+    attendance
+<button type="button" data-sql-part="from">FROM</button> matches
+<button type="button" data-sql-part="limit">LIMIT</button> 10;</code></pre>
+          </div>
+          <aside aria-live="polite" data-sql-anatomy-output><strong>Click a query part.</strong><p>Each highlighted SQL word has a job in the result.</p></aside>
+        </div>
+        <div class="s06-working-method">
+          <article><span>Predict</span><p>Before running: what result do I expect?</p></article>
+          <article><span>Build</span><p>Write or modify the SQL.</p></article>
+          <article><span>Run</span><p>Execute it in DB Browser.</p></article>
+          <article><span>Inspect</span><p>Check columns, row count and values.</p></article>
+          <article><span>Explain</span><p>Say in plain English what the query asked the database to do.</p></article>
+        </div>
+        <p class="bridge-copy">Now we can learn today's pieces one at a time, using the actual starter database.</p>
+      </div>
+    </section>
+
+    <section class="container" id="S06-11">
+      <p class="eyebrow">S06-11 · First SQL clauses</p>
+      <h2>Learn fewer SQL ideas, but learn them properly.</h2>
+      <p class="lead">Each concept below has a question, a reason, a real query, a result idea and a common misconception.</p>
+      <section class="s06-sql-concept">
+        <p class="eyebrow">SELECT</p>
+        <h3>What do I want back?</h3>
+        <p><code>SELECT</code> controls which columns or expressions appear in the result. It chooses output columns; it does not choose the source table.</p>
+        <div class="s06-select-visual">
+          <article><span>Exploration</span><pre><code>SELECT *
+FROM matches;</code></pre><p><code>*</code> means return all columns. Useful for quick inspection, but not always ideal for readable or production queries.</p></article>
+          <article><span>Specific output</span><pre><code>SELECT
+    match_date,
+    opponent,
+    attendance
+FROM matches;</code></pre><p>Only these three columns survive into the result.</p></article>
+        </div>
+        <div class="s06-column-survival"><span>match_id</span><span>club_id</span><span>stadium_id</span><b>opponent</b><span>competition</span><b>match_date</b><b>attendance</b><i>SELECT keeps only requested output columns</i></div>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · SELECT</h3>
+          <p>Which clause controls the output columns?</p>
+          <div class="quiz-options"><button data-correct="true" data-feedback="Correct. SELECT controls the columns or expressions returned.">SELECT</button><button data-correct="false" data-feedback="FROM chooses the source table.">FROM</button><button data-correct="false" data-feedback="LIMIT controls result row count.">LIMIT</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="s06-sql-concept">
+        <p class="eyebrow">FROM</p>
+        <h3>Where should SQL get the data from?</h3>
+        <p><code>FROM</code> tells SQL which table to read. A field must exist in the table you read from, unless later you learn to join tables.</p>
+        <div class="s06-db-map">
+          <span>clubs</span><span>stadiums</span><b>matches</b><span>ticket_sales</span><span>campaigns</span><span>merchandise_sales</span>
+        </div>
+        <div class="s06-file-db-comparison">
+          <article><span>Works</span><pre><code>SELECT attendance
+FROM matches;</code></pre><p><code>attendance</code> belongs to <code>matches</code>.</p></article>
+          <article><span>Works</span><pre><code>SELECT club_name
+FROM clubs;</code></pre><p><code>club_name</code> belongs to <code>clubs</code>.</p></article>
+          <article><span>Not yet</span><pre><code>SELECT club_name
+FROM matches;</code></pre><p><code>club_name</code> is not stored in <code>matches</code>. We will learn table connections later.</p></article>
+        </div>
+        <div class="s06-translation-card"><pre><code>SELECT
+    opponent,
+    attendance
+FROM matches;</code></pre><p><strong>English:</strong> From the <code>matches</code> table, give me <code>opponent</code> and <code>attendance</code>.</p><p><strong>Reverse pattern:</strong> "From <code>clubs</code>, give me <code>club_name</code> and <code>country</code>."</p><pre><code>SELECT
+    club_name,
+    country
+FROM clubs;</code></pre></div>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · FROM</h3>
+          <p>Which table contains <code>club_name</code>?</p>
+          <div class="quiz-options"><button data-correct="false" data-feedback="matches stores match fields such as opponent and attendance.">matches</button><button data-correct="true" data-feedback="Correct. club_name is in clubs.">clubs</button><button data-correct="false" data-feedback="ticket_sales stores sales records, not club names.">ticket_sales</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="s06-sql-concept">
+        <p class="eyebrow">DISTINCT</p>
+        <h3>Do I want every row, or only unique result combinations?</h3>
+        <p>Duplicates are duplicates in the result, not necessarily errors in the database. If you ask "what competition does each match belong to?", keep repeated values. If you ask "which competitions exist?", use <code>DISTINCT</code>.</p>
+        <div class="s06-distinct-teach">
+          <article><span>Each match's competition</span><pre><code>SELECT
+    competition
+FROM matches;</code></pre><div><b>League</b><b>League</b><b>Cup</b><b>European</b><b>League</b></div></article>
+          <article><span>Competitions that exist</span><pre><code>SELECT DISTINCT
+    competition
+FROM matches;</code></pre><div><b>League</b><b>Cup</b><b>European</b><b>Friendly</b></div></article>
+          <article><span>Unique combinations</span><pre><code>SELECT DISTINCT
+    competition,
+    home_away
+FROM matches;</code></pre><p><code>DISTINCT</code> applies to the combination of selected columns, not just one field.</p></article>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · DISTINCT</h3>
+          <p>Which query answers: "Which competitions exist?"</p>
+          <div class="quiz-options"><button data-correct="false" data-feedback="This returns one competition value per match row, including repeats.">SELECT competition FROM matches;</button><button data-correct="true" data-feedback="Correct. DISTINCT returns unique result values for the selected column.">SELECT DISTINCT competition FROM matches;</button><button data-correct="false" data-feedback="This reads from the wrong table.">SELECT DISTINCT competition FROM clubs;</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="s06-sql-concept">
+        <p class="eyebrow">AS aliases</p>
+        <h3>Do database column names always make good presentation labels?</h3>
+        <p><code>AS</code> changes the output heading in the result. It does not rename the original database column.</p>
+        <div class="s06-alias-flow"><span>DATABASE<br><code>opponent</code></span><i></i><span>QUERY<br><code>opponent AS rival</code></span><i></i><span>RESULT<br><code>rival</code></span></div>
+        <pre><code>SELECT
+    opponent AS rival,
+    attendance AS spectators
+FROM matches;</code></pre>
+        <div class="s06-file-db-comparison">
+          <article><span>More examples</span><code>unit_price AS ticket_price</code><code>membership_count AS members</code></article>
+          <article><span>Misconception</span><p><code>AS</code> does not permanently change the column in the database. It only labels this query result.</p></article>
+        </div>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · AS</h3>
+          <p>Does <code>attendance AS spectators</code> rename the stored database column?</p>
+          <div class="quiz-options"><button data-correct="false" data-feedback="No. It changes the output heading only.">Yes, permanently</button><button data-correct="true" data-feedback="Correct. It only changes the output name in this result.">No, only the result heading</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="s06-sql-concept">
+        <p class="eyebrow">Calculated expressions</p>
+        <h3>Can SQL return something that is not stored as a column?</h3>
+        <p>Yes. SQL can calculate values in the query result without changing the original table.</p>
+        <div class="s06-calculation-visual"><span>STORED<br><code>quantity = 2</code></span><span>STORED<br><code>unit_price = 40</code></span><i>SQL expression<br><code>2 * 40</code></i><strong>RESULT<br><code>gross_value = 80</code></strong></div>
+        <pre><code>SELECT
+    quantity,
+    unit_price,
+    quantity * unit_price AS gross_value
+FROM ticket_sales
+LIMIT 10;</code></pre>
+        <p><code>gross_value</code> is created for the result table. It is not added to <code>ticket_sales</code>.</p>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · calculation</h3>
+          <p>Is <code>gross_value</code> stored in the table or created by the query?</p>
+          <div class="quiz-options"><button data-correct="false" data-feedback="No. ticket_sales stores quantity and unit_price, not gross_value.">Stored column</button><button data-correct="true" data-feedback="Correct. The query creates it in the result.">Created by the query</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="s06-sql-concept">
+        <p class="eyebrow">LIMIT</p>
+        <h3>How many result rows should I return while exploring?</h3>
+        <p>During exploration, you often do not need every row. In SQLite, <code>LIMIT</code> affects the number of returned result rows. It does not delete rows and it does not change the table.</p>
+        <div class="s06-limit-visual"><span>TABLE<br><strong>20,000 rows</strong></span><i>LIMIT 10</i><span>RESULT<br><strong>10 rows</strong></span></div>
+        <pre><code>SELECT *
+FROM ticket_sales
+LIMIT 10;</code></pre>
+        <div class="bridge-statement"><span>Dialect note</span><p>SQLite uses <code>LIMIT</code>. SQL Server / Azure SQL use different row-limiting syntax. The concept transfers; the exact syntax may change.</p></div>
+        <section class="activity" data-quiz>
+          <h3>Micro-check · LIMIT</h3>
+          <p>Does <code>LIMIT 10</code> delete rows from the table?</p>
+          <div class="quiz-options"><button data-correct="false" data-feedback="No. It only limits the returned result.">Yes</button><button data-correct="true" data-feedback="Correct. It only limits the result rows returned by the query.">No</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="activity">
+        <h3>Build from simple to combined query</h3>
+        <div class="s06-query-growth">
+          <article><span>Step 1</span><pre><code>SELECT *
+FROM matches;</code></pre><p><b>What changed?</b> We ask for every column. <b>Why?</b> Quick inspection. <b>Result:</b> all columns from <code>matches</code>.</p></article>
+          <article><span>Step 2</span><pre><code>SELECT
+    opponent,
+    attendance
+FROM matches;</code></pre><p><b>What changed?</b> We choose specific columns. <b>Why?</b> Cleaner result. <b>Result:</b> only opponent and attendance.</p></article>
+          <article><span>Step 3</span><pre><code>SELECT DISTINCT
+    competition
+FROM matches;</code></pre><p><b>What changed?</b> We add DISTINCT. <b>Why?</b> Ask which competitions exist. <b>Result:</b> unique competition values.</p></article>
+          <article><span>Step 4</span><pre><code>SELECT
+    opponent AS rival,
+    attendance AS spectators
+FROM matches;</code></pre><p><b>What changed?</b> We add aliases. <b>Why?</b> Result headings read like business language.</p></article>
+          <article><span>Step 5</span><pre><code>SELECT
+    quantity,
+    unit_price,
+    quantity * unit_price AS gross_value
+FROM ticket_sales
+LIMIT 10;</code></pre><p><b>What changed?</b> We calculate a result column and limit returned rows. <b>Why?</b> Explore a manageable result.</p></article>
+        </div>
+      </section>
+
+      <section class="activity" data-quiz>
+        <h3>Debugging challenge</h3>
+        <p>Which problem is most likely in this query?</p>
+        <pre><code>SELECT
+    match_date
+    opponent,
+    attendance
+FROM matches;</code></pre>
+        <div class="quiz-options">
+          <button data-correct="false" data-feedback="No. `SELECT` is spelled correctly.">Misspelled SELECT</button>
+          <button data-correct="true" data-feedback="Correct. `match_date` needs a comma before `opponent`.">Missing comma</button>
+          <button data-correct="false" data-feedback="No. `matches` is the correct table name in today's SQLite database.">Wrong table name</button>
+          <button data-correct="false" data-feedback="No. Semicolon style is useful, but the main syntax problem is earlier.">Missing comment</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </section>
+      <div class="s06-error-flow"><span>Error</span><i></i><span>Read the message</span><i></i><span>Find the location</span><i></i><span>Check syntax/name</span><i></i><span>Fix</span><i></i><span>Run again</span></div>
+      <section class="task-card s06-homework">
+        <header><span>Take-home · Session 6 SQL Practice</span><h2>Submit one professional `.sql` file.</h2></header>
+        <div class="task-section">
+          <h3>Deadline</h3>
+          <p><strong>Complete and submit this work by the day immediately before our next session.</strong></p>
+          <p>Submit the completed `.sql` file using the course submission channel.</p>
+        </div>
+        <div class="task-section s06-homework-submission">
+          <article><span>What to submit</span><strong>One `.sql` file</strong></article>
+          <article><span>File name</span><strong><code>S06_SQL_Practice_Firstname_Lastname.sql</code></strong></article>
+          <article><span>Concepts allowed</span><strong>SELECT · FROM · DISTINCT · AS · calculations · LIMIT · comments · basic debugging</strong></article>
+        </div>
+        <div class="task-section">
+          <h3>Starter file structure</h3>
+          <pre><code>-- Session 6 SQL Practice
+-- Student:
+-- Date:
+
+-- ======================================================
+-- TASK 1
+-- ======================================================
+
+-- Write your query below:
+
+-- Result check:</code></pre>
+        </div>
+        <div class="task-section s06-homework-tasks">
+          <h3>Tasks</h3>
+          <ol>
+            <li>Return all rows and all columns from <code>clubs</code>. Add a result-check comment.</li>
+            <li>From <code>clubs</code>, return only <code>club_name</code>, <code>city</code> and <code>country</code>.</li>
+            <li>Find the unique competitions contained in <code>matches</code>.</li>
+            <li>From <code>matches</code>, return <code>opponent</code> as <code>rival</code> and <code>attendance</code> as <code>spectators</code>.</li>
+            <li>From <code>ticket_sales</code>, return <code>quantity</code>, <code>unit_price</code> and calculate <code>gross_value = quantity * unit_price</code>.</li>
+            <li>Preview only 10 rows from <code>ticket_sales</code>.</li>
+            <li>Fix this broken query and include the corrected version:
+              <pre><code>SELECT
+    match_date
+    opponent,
+    attendance
+FROM matches;</code></pre>
+            </li>
+            <li>Translate this request into SQL using only Session 6 concepts: "From campaigns, give me campaign_name as campaign, channel, and spend as campaign_spend."</li>
+          </ol>
+        </div>
+        <div class="task-section"><h3>Before submitting</h3><div class="checklist-grid"><label><input type="checkbox"><span class="check-copy">Every query runs.</span></label><label><input type="checkbox"><span class="check-copy">No task uses concepts we have not learned yet.</span></label><label><input type="checkbox"><span class="check-copy">Queries are formatted clearly.</span></label><label><input type="checkbox"><span class="check-copy">Each task is labelled.</span></label><label><input type="checkbox"><span class="check-copy">The file opens correctly as text / SQL.</span></label><label><input type="checkbox"><span class="check-copy">I saved the final version.</span></label></div></div>
+      </section>
+    </section>
+
+    <section class="section-band" id="S06-12">
+      <div class="container">
+        <p class="eyebrow">S06-12 · Recap</p>
+        <h2>Reconstruct the journey.</h2>
+        <div class="s06-recap-flow">
+          <article><span>We started here</span><strong>CSV / Excel -> Tableau</strong></article>
+          <article><span>We discovered</span><strong>Real organisations have a broader data ecosystem.</strong></article>
+          <article><span>We zoomed into</span><strong>Relational databases.</strong></article>
+          <article><span>We understood</span><strong>Database -> schema concept -> table -> row / column -> value.</strong></article>
+          <article><span>We connected</span><strong>Primary keys, foreign keys, relationships and cardinality.</strong></article>
+          <article><span>We added</span><strong>Indexes as access structures that help the database locate rows.</strong></article>
+          <article><span>We learned to ask</span><strong>`SELECT ... FROM ...`</strong></article>
+        </div>
+        <div class="i-can-grid">
+          <article><span>01</span><p>I can explain what a database is and why organisations use databases.</p></article>
+          <article><span>02</span><p>I can distinguish database, DBMS, SQLite, DB Browser, SQL, SQL Server, schema and table.</p></article>
+          <article><span>03</span><p>I can identify rows, columns, values, data types, NULL, keys, relationships and indexes.</p></article>
+          <article><span>04</span><p>I can write and explain simple SQL queries.</p></article>
+        </div>
+        <div class="bridge-statement"><span>Next limitation</span><p>Today we can retrieve columns and rows. But what if the table contains 50,000 matches and we only want home matches from one competition, above 40,000 attendance, during a specific period, ordered from highest to lowest?</p></div>
+        <div class="next-session-banner"><span>Session 7</span><strong>Filtering &amp; Transforming Data</strong></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="kahoot-closing" id="session-6-kahoot">
+        <div>
+          <p class="eyebrow">Let's Kahoot</p>
+          <h2>One final database check</h2>
+          <p>10 questions · 20 seconds each · full Session 6 review.</p>
+        </div>
+        <div>
+          <p>Focus on:</p>
+          <div class="kahoot-focus-list"><span>Data landscape</span><span>Database</span><span>DBMS</span><span>Schema</span><span>Rows</span><span>Types</span><span>NULL</span><span>Keys</span><span>SELECT</span><span>DISTINCT</span><span>Aliases</span></div>
+          <a class="button" href="https://create.kahoot.it/details/19afdd42-c646-45c8-8cef-5f201753afab" target="_blank" rel="noopener noreferrer">Open Session 6 Kahoot ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/course-calendar.js"></script>
+</body>
+</html>

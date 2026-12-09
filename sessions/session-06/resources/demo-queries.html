@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Demo Queries · Session 6</title>
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Resource navigation">
+      <a class="brand" href="../../../index.html"><img class="brand-mark" src="../../../assets/images/master-programme.webp" alt="Master's programme visual identity"><span>ESBS Data Visualisation</span></a>
+      <div class="nav-links"><a href="../../../index.html">Home</a><a href="../index.html">Session 6</a><a href="index.html">Resources</a></div>
+    </nav>
+  </header>
+  <main class="resource-page">
+    <section class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../index.html">Home</a><span>/</span><a href="../index.html">Session 6</a><span>/</span><a href="index.html">Resources</a><span>/</span><span>Demo Queries</span></nav>
+      <p class="eyebrow">SQL Demo Queries</p>
+      <h1>Session 6 SQL examples</h1>
+      <p class="lead">These are reference examples for concepts demonstrated in class. They all execute against <code>ESBS_Sports_S06_Starter.db</code>.</p>
+      <p><a class="button secondary" href="../index.html">Back to Session 6</a> <a class="button secondary" href="index.html">Back to resources</a> <a class="button" href="../../../data/course/session-06/session-06-demo-queries.sql" download>Download .sql file</a></p>
+
+      <div class="resource-code-grid">
+        <article><span>Select all</span><h2>Inspect a whole table</h2><pre><code>SELECT *
+FROM matches;</code></pre></article>
+        <article><span>Select columns</span><h2>Return only the columns needed</h2><pre><code>SELECT
+    match_date,
+    opponent,
+    attendance
+FROM matches;</code></pre></article>
+        <article><span>Distinct</span><h2>Find unique result values</h2><pre><code>SELECT DISTINCT
+    competition
+FROM matches;</code></pre></article>
+        <article><span>Aliases</span><h2>Rename output headings</h2><pre><code>SELECT
+    opponent AS rival,
+    attendance AS spectators
+FROM matches
+LIMIT 10;</code></pre></article>
+        <article><span>Calculated expressions</span><h2>Create a value in the result</h2><pre><code>SELECT
+    sale_id,
+    quantity,
+    unit_price,
+    discount_pct,
+    quantity * unit_price * (1 - discount_pct / 100.0) AS calculated_revenue,
+    revenue
+FROM ticket_sales
+LIMIT 10;</code></pre></article>
+        <article><span>Limit</span><h2>Preview a small result</h2><pre><code>SELECT *
+FROM matches
+LIMIT 10;</code></pre></article>
+        <article><span>Comments</span><h2>Label your work clearly</h2><pre><code>-- Preview ticket sales rows
+SELECT *
+FROM ticket_sales
+LIMIT 10;</code></pre></article>
+        <article><span>Debugging</span><h2>Corrected comma example</h2><pre><code>SELECT
+    match_date,
+    opponent,
+    attendance
+FROM matches;</code></pre></article>
+      </div>
+      <div class="bridge-statement"><span>Take-home note</span><p>This page reviews classroom examples. It does not contain the take-home practice solutions.</p></div>
+    </section>
+  </main>
+</body>
+</html>
