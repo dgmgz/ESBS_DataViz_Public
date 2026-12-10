@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database Guide · Session 6</title>
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Resource navigation">
+      <a class="brand" href="../../../index.html"><img class="brand-mark" src="../../../assets/images/master-programme.webp" alt="Master's programme visual identity"><span>ESBS Data Visualisation</span></a>
+      <div class="nav-links"><a href="../../../index.html">Home</a><a href="../index.html">Session 6</a><a href="index.html">Resources</a></div>
+    </nav>
+  </header>
+  <main class="resource-page">
+    <section class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../index.html">Home</a><span>/</span><a href="../index.html">Session 6</a><span>/</span><a href="index.html">Resources</a><span>/</span><span>Database Guide</span></nav>
+      <p class="eyebrow">Database Guide</p>
+      <h1>Session 6 SQLite Starter Database</h1>
+      <p class="lead">Use <code>ESBS_Sports_S06_Starter.db</code> for Session 6. It is intentionally small enough for beginners to inspect manually before writing SQL.</p>
+      <p><a class="button secondary" href="../index.html">Back to Session 6</a> <a class="button secondary" href="index.html">Back to resources</a> <a class="button" href="../../../data/course/session-06/ESBS_Sports_S06_Starter.db" download>Download starter .db</a></p>
+
+      <section class="resource-section">
+        <h2>Open In DB Browser For SQLite</h2>
+        <ol>
+          <li>Open DB Browser for SQLite.</li>
+          <li>Choose <strong>Open Database</strong>.</li>
+          <li>Select <code>ESBS_Sports_S06_Starter.db</code>.</li>
+          <li>Use <strong>Database Structure</strong> to see the tables.</li>
+          <li>Use <strong>Browse Data</strong> to inspect records.</li>
+          <li>Use <strong>Execute SQL</strong> for the Session 6 queries.</li>
+        </ol>
+        <div class="bridge-statement"><span>Important</span><p>The `.db` file is already a complete SQLite database. Open it. Do not import it as a CSV.</p></div>
+      </section>
+
+      <section class="resource-section">
+        <h2>Starter Row Counts</h2>
+        <div class="resource-table-wrap"><table><thead><tr><th>Table</th><th>Rows</th><th>Grain</th></tr></thead><tbody>
+          <tr><td><code>clubs</code></td><td>8</td><td>One club</td></tr>
+          <tr><td><code>stadiums</code></td><td>8</td><td>One stadium</td></tr>
+          <tr><td><code>matches</code></td><td>32</td><td>One match for one club</td></tr>
+          <tr><td><code>ticket_sales</code></td><td>350</td><td>One ticket sales transaction / sales record</td></tr>
+          <tr><td><code>campaigns</code></td><td>57</td><td>One marketing campaign for a match</td></tr>
+          <tr><td><code>merchandise_sales</code></td><td>91</td><td>One merchandise category sales record for a match / day</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="resource-section">
+        <h2>Relationships</h2>
+        <div class="resource-relationship-grid">
+          <article><strong><code>clubs.club_id</code></strong><span>connects to</span><strong><code>matches.club_id</code></strong></article>
+          <article><strong><code>stadiums.stadium_id</code></strong><span>connects to</span><strong><code>matches.stadium_id</code></strong></article>
+          <article><strong><code>matches.match_id</code></strong><span>connects to</span><strong><code>ticket_sales.match_id</code></strong></article>
+          <article><strong><code>matches.match_id</code></strong><span>connects to</span><strong><code>campaigns.match_id</code></strong></article>
+          <article><strong><code>matches.match_id</code></strong><span>connects to</span><strong><code>merchandise_sales.match_id</code></strong></article>
+        </div>
+      </section>
+      <p><a href="sqlite-notes.html#sqlite-schema-lab">SQLite namespaces and PRAGMA lab</a></p>
+      <p><a href="sqlite-notes.html#sqlite-numeric-types">Integer, real and decimal values</a></p>
+    </section>
+  </main>
+</body>
+</html>
