@@ -18060,3 +18060,133 @@ details.recommendation-panel {
   min-width: 0;
   border-top: 3px solid #285980;
 }
+
+.s06-key-arrow {
+  margin-block: .75rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 4px solid #285980;
+}
+
+.s06-written-map,
+.s06-mini-exercise {
+  margin-block: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #c8dbe8;
+  border-radius: .75rem;
+  background: #f5fafc;
+  color: #17314a;
+}
+
+.s06-written-stages,
+.s06-match-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+}
+
+.s06-written-stages article,
+.s06-match-targets button {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid #c8dbe8;
+  border-radius: .55rem;
+  background: #fff;
+  color: #17314a;
+}
+
+.s06-written-stages article:first-child {
+  border-top: 3px solid #285980;
+}
+
+.s06-written-stages code {
+  display: inline-block;
+  margin-block: .15rem;
+}
+
+.s06-match-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: 1rem;
+}
+
+.s06-match-bank button {
+  padding: .45rem .7rem;
+  border: 1px solid #285980;
+  border-radius: .4rem;
+  background: #fff;
+  color: #17314a;
+  cursor: grab;
+}
+
+.s06-match-bank button[aria-pressed="true"] {
+  background: #285980;
+  color: #fff;
+}
+
+.s06-match-bank button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.s06-match-targets button {
+  display: grid;
+  gap: .5rem;
+  align-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.s06-match-targets button:disabled {
+  background: #e4f4e9;
+  opacity: 1;
+  cursor: default;
+}
+
+.s06-match-targets small {
+  color: #285980;
+}
+
+[data-concept-match] [data-match-reset] {
+  margin-top: 1rem;
+}
+
+.s06-data-path {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+#S06-04 > .container {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .s06-data-path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .s06-data-path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.s06-family-figure {
+  margin: .75rem 0 1rem;
+}
+
+.s06-family-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: .4rem;
+}
+
+.s06-family-figure figcaption {
+  margin-top: .55rem;
+}
+
+#S06-icebreaker details > pre {
+  margin: .75rem;
+}

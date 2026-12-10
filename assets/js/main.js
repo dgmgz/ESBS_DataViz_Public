@@ -217,6 +217,70 @@
     });
   });
 
+  $$('[data-concept-match]').forEach((activity) => {
+    const terms = $$('[data-term]', activity);
+    const slots = $$('[data-slot]', activity);
+    const feedback = $('.feedback', activity);
+    const prompt = 'Choose or drop a term here';
+    let selected = null;
+
+    const select = (term) => {
+      selected = term;
+      terms.forEach((item) => item.setAttribute('aria-pressed', String(item === term)));
+    };
+    const place = (term, slot) => {
+      if (!term || term.disabled || slot.disabled) return;
+      if (term.dataset.term !== slot.dataset.slot) {
+        feedback.textContent = `${term.textContent} does not match that definition. Try another.`;
+        return;
+      }
+      $('small', slot).textContent = term.textContent;
+      slot.disabled = true;
+      term.disabled = true;
+      select(null);
+      const next = terms.find((item) => !item.disabled);
+      (next || $('[data-match-reset]', activity)).focus();
+      const matched = slots.filter((item) => item.disabled).length;
+      feedback.textContent = `Correct. ${matched} of ${slots.length} matched.`;
+    };
+
+    terms.forEach((term) => {
+      term.addEventListener('click', () => select(term));
+      term.addEventListener('dragstart', (event) => {
+        if (term.disabled) {
+          event.preventDefault();
+          return;
+        }
+        select(term);
+        event.dataTransfer.setData('text/plain', term.dataset.term);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+    });
+    slots.forEach((slot) => {
+      slot.addEventListener('click', () => {
+        if (selected) place(selected, slot);
+        else feedback.textContent = 'Choose a term first.';
+      });
+      slot.addEventListener('dragover', (event) => {
+        if (selected && !slot.disabled) event.preventDefault();
+      });
+      slot.addEventListener('drop', (event) => {
+        event.preventDefault();
+        if (selected?.dataset.term === event.dataTransfer.getData('text/plain')) place(selected, slot);
+      });
+    });
+    $('[data-match-reset]', activity).addEventListener('click', () => {
+      select(null);
+      terms.forEach((term) => { term.disabled = false; });
+      slots.forEach((slot) => {
+        slot.disabled = false;
+        $('small', slot).textContent = prompt;
+      });
+      feedback.textContent = 'Concept map cleared.';
+      terms[0].focus();
+    });
+  });
+
   $$('[data-sql-anatomy]').forEach((activity) => {
     const output = $('[data-sql-anatomy-output]', activity);
       const notes = {

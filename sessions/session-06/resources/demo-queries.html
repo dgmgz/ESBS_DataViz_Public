@@ -71,6 +71,17 @@ FROM matches;</code></pre></article>
 FROM matches;</code></pre><p>Expect 32 matches and 30 known attendance values.</p></article>
         </div>
       </section>
+      <section><h2>Inspect the database structure</h2><p><code>PRAGMA</code> is a SQLite-specific command for inspecting metadata or reading and changing settings. <code>PRAGMA database_list;</code> shows the databases connected right now, including their names and file paths when applicable. <code>PRAGMA table_info('matches');</code> shows the table definition, and <code>PRAGMA index_list('matches');</code> lists its indexes. These three commands only inspect information.</p><pre class="s06-sql"><code>PRAGMA database_list;
+PRAGMA table_info(&#x27;matches&#x27;);
+PRAGMA index_list(&#x27;matches&#x27;);</code></pre><p><a href="sqlite-notes.html#sqlite-schema-lab">Run the lab to move existing sales tables</a></p></section>
+      <section><h2>Compare numeric storage</h2><ul>
+<li><strong>INTEGER</strong> stores whole numbers exactly, such as 24,131 spectators or 2,500 cents.</li>
+<li><strong>REAL</strong> stores an approximate binary floating-point value. It can hold fractions, but values such as 0.1 may need rounding for display.</li>
+<li><strong>DECIMAL(8,2)</strong> in a system such as SQL Server represents an exact decimal with up to eight digits in total and two after the decimal point. In SQLite a <code>DECIMAL(8,2)</code> declaration gives the column NUMERIC affinity. SQLite can store its values as INTEGER or REAL and does not enforce that scale. Use whole cents when you need exact cent amounts in SQLite.</li>
+</ul><pre class="s06-sql"><code>SELECT typeof(42) AS whole_type,
+       typeof(42.0) AS real_type,
+       (10 + 20) AS exact_total_cents;</code></pre><p>Expect <code>integer</code>, <code>real</code> and <code>30</code>.</p></section>
+      <p><a href="../index.html#S06-09B">Create indexes and compare query plans</a> · <a href="../index.html#S06-11">Practise the first SQL clauses</a></p>
       <div class="bridge-statement"><span>Take-home note</span><p>This page reviews classroom examples. It does not contain the take-home practice solutions.</p></div>
     </section>
   </main>

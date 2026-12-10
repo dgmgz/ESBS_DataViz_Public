@@ -23,6 +23,65 @@
   </header>
 
   <main>
+    <section class="container" id="S06-icebreaker">
+      <h2>SQL icebreaker</h2>
+      <p>Use the instructor’s <code>alumnos</code> table. Predict the result before opening each card, then run the query in DB Browser.</p>
+      <div class="s06-study-cards">
+        <details>
+          <summary><span>SELECT and FROM</span><strong>Which columns should SQLite return if we only want first names and surnames? Which table should it read?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT nombre, apellidos
+FROM alumnos;</code></pre>
+          <p>SELECT chooses the output columns. The comma separates them. FROM names the source table.</p>
+        </details>
+        <details>
+          <summary><span>Find a student</span><strong>Can you find Eliott? How many rows will you get?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT alumno_id, nombre, apellidos
+FROM alumnos
+WHERE nombre = &#x27;Eliott&#x27;;</code></pre>
+          <p>Two rows match. WHERE keeps the rows that meet the condition.</p>
+        </details>
+        <details>
+          <summary><span>Find one record</span><strong>How would you ask for only the Eliott whose ID is S28?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT alumno_id, nombre, apellidos
+FROM alumnos
+WHERE alumno_id = &#x27;S28&#x27;;</code></pre>
+          <p>The ID identifies one record.</p>
+        </details>
+        <details>
+          <summary><span>DISTINCT</span><strong>If we ask for unique first names, will Eliott appear once or twice?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT DISTINCT nombre
+FROM alumnos;</code></pre>
+          <p>Once. DISTINCT keeps one row for each different result value.</p>
+        </details>
+        <details>
+          <summary><span>DISTINCT with two columns</span><strong>If we add surnames and keep DISTINCT, will both Eliotts come back?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT DISTINCT nombre, apellidos
+FROM alumnos;</code></pre>
+          <p>Yes. The two rows have different surnames, so the pairs are different.</p>
+        </details>
+        <details>
+          <summary><span>AS</span><strong>How can we display First name as the result heading?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT nombre AS &quot;First name&quot;
+FROM alumnos;</code></pre>
+          <p>AS sets the heading for this result.</p>
+        </details>
+        <details>
+          <summary><span>LIMIT</span><strong>If the preview shows three rows, how many students are still in the table?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT alumno_id, nombre, apellidos
+FROM alumnos
+LIMIT 3;</code></pre>
+          <p>Three rows appear in the preview. The table still holds 45 records.</p>
+        </details>
+        <details>
+          <summary><span>Combine them</span><strong>How can we return up to three distinct first names with the heading First name?</strong><small>Reveal query and answer</small></summary>
+          <pre class="s06-sql"><code>SELECT DISTINCT nombre AS &quot;First name&quot;
+FROM alumnos
+LIMIT 3;</code></pre>
+          <p>To choose which three consistently, add ORDER BY before LIMIT.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="hero session-hero">
       <div class="hero-inner hero-grid">
         <div>
@@ -47,8 +106,9 @@
     </section>
 
     <nav class="session-progress-nav" aria-label="Session sections">
+      <a href="#S06-icebreaker">Icebreaker</a>
       <a href="#S06-00">Bridge</a>
-      <a href="#S06-01">Landscape</a>
+      <a href="#S06-01">What is SQL?</a>
       <a href="#S06-02">Database</a>
       <a href="#S06-03">Types</a>
       <a href="#S06-04">DBMS</a>
@@ -78,7 +138,7 @@
         <ol class="s06-timeline" aria-label="Session 6 learning roadmap">
           <li><a href="#S06-00"><span>01</span><strong>Real Data World</strong><em>00:00-00:20</em><small>Move from clean classroom files to fragmented organisational data.</small></a></li>
           <li><a href="#S06-02"><span>02</span><strong>Databases</strong><em>00:20-00:55</em><small>See why one giant file starts to break and what databases solve.</small></a></li>
-          <li><a href="#S06-03"><span>03</span><strong>Database Families</strong><em>00:55-01:15</em><small>Separate relational, document, key-value and graph mental models.</small></a></li>
+          <li><a href="#S06-03"><span>03</span><strong>Database Families</strong><em>00:55-01:15</em><small>Compare relational, document and graph databases, plus analytical warehouses.</small></a></li>
           <li><a href="#S06-05"><span>04</span><strong>Database Structure</strong><em>01:15-01:55</em><small>Build the hierarchy from database to table, row, column and value.</small></a></li>
           <li><a href="#S06-05C"><span>05</span><strong>SQLite Practice</strong><em>01:55-02:15</em><small>Install DB Browser and open the course SQLite database.</small></a></li>
           <li><a href="#S06-08"><span>06</span><strong>Meaning Inside Tables</strong><em>02:15-02:55</em><small>Understand grain, data types, NULL, keys and relationships.</small></a></li>
@@ -115,38 +175,18 @@
     </section>
 
     <section class="container" id="S06-01">
-      <p class="eyebrow">S06-01 · Where does one business answer come from?</p>
-      <h2>One useful answer is often built from several tables.</h2>
-      <p class="lead">Imagine the Commercial Director asks: "Why did matchday revenue fall last month?" The answer is not usually sitting inside one perfect Excel file. Sometimes Excel or CSV is part of the route, but the final analytical dataset often still has to be found, understood and retrieved.</p>
-      <div class="s06-answer-story" aria-label="Business answer from multiple tables">
-        <div class="s06-business-question">
-          <span>Business question</span>
-          <strong>Why did matchday revenue fall last month?</strong>
-        </div>
-        <p>For each question, name the table and fields you would use before revealing the explanation. Start by comparing matches played in each month, then look for changes in ticket and merchandise revenue.</p>
-<div class="s06-study-cards s06-study-cards--five" aria-label="Where would you look?">
-  <details><summary><span>Matches</span><strong>Were there fewer matches or smaller crowds?</strong><small>Reveal explanation</small></summary><p>Start in <code>matches</code>. Use <code>match_date</code> to assign matches to months, count <code>match_id</code> and compare <code>attendance</code> per match.</p></details>
-  <details><summary><span>Tickets</span><strong>Did volume, price or discounts change?</strong><small>Reveal explanation</small></summary><p>Use <code>ticket_sales</code> for <code>quantity</code>, <code>unit_price</code>, <code>discount_pct</code> and <code>revenue</code>. Link via <code>match_id</code> to group revenue by the month the match was played.</p></details>
-  <details><summary><span>Marketing</span><strong>Did campaigns generate fewer conversions?</strong><small>Reveal explanation</small></summary><p>Look in <code>campaigns</code> at <code>channel</code>, <code>spend</code> and <code>conversions</code>. Use <code>match_id</code> where a campaign is linked to a match. A change in conversions is a lead to investigate.</p></details>
-  <details><summary><span>Merchandise</span><strong>Did fans buy fewer items or buy a different mix?</strong><small>Reveal explanation</small></summary><p>Use <code>merchandise_sales</code> to compare <code>units_sold</code> and <code>revenue</code> by <code>product_category</code>. Match-linked rows give the scope. Filter <code>sales_channel</code> if your question is specifically about stadium shops.</p></details>
-  <details><summary><span>Club / stadium context</span><strong>Were matches played at smaller venues?</strong><small>Reveal explanation</small></summary><p>Join <code>matches.stadium_id</code> to <code>stadiums.stadium_id</code> for <code>capacity</code>. Compare it with <code>matches.attendance</code>. Use <code>club_id</code> to add <code>clubs.club_tier</code> if you need to compare similar clubs.</p></details>
-</div>
-        <div class="s06-answer-flow" aria-label="Business question to insight flow">
-          <span>Business question</span><i></i><span>Information needed</span><i></i><span>Different tables</span><i></i><span>SQL</span><i></i><span>Analytical dataset</span><i></i><span>Tableau</span><i></i><span>Insight</span>
-        </div>
-      </div>
-      <div class="bridge-statement"><span>The analyst's job</span><p>In real work, the information required to answer a business question is often distributed across different tables, systems and levels of detail. The analyst's job is not only to visualise data. It is often to find, understand and retrieve the right data first.</p></div>
-      <section class="activity" data-quiz>
-        <h3>Predict the source</h3>
-        <p>The Commercial Director asks: “Which fan segments responded to last week's mobile promotion?” Where would you probably look first?</p>
-        <div class="quiz-options">
-          <button data-correct="false" data-feedback="Finance may know spend or budget, but not necessarily mobile response behaviour.">Finance system</button>
-          <button data-correct="true" data-feedback="Correct. CRM and mobile-app data together are likely sources for fan identity and campaign response.">CRM + mobile app</button>
-          <button data-correct="false" data-feedback="A stadium system may track entry, but the question is about promotion response.">Stadium access gates</button>
-          <button data-correct="false" data-feedback="A final Tableau dashboard may use the answer, but it is not usually where raw response data lives.">Published Tableau dashboard</button>
-        </div>
-        <p class="feedback" aria-live="polite"></p>
-      </section>
+      <p class="eyebrow">S06-01 · What is SQL?</p>
+      <h2>SQL is the language you use to ask a relational database for data</h2>
+<p><strong>SQL stands for Structured Query Language.</strong> It is a language for working with relational databases. You write a statement that describes what you want. The database engine, here SQLite, works out how to carry it out.</p>
+<p>For example, this statement asks SQLite to return the opponent and attendance from the <code>matches</code> table. Each result row still represents one match.</p><pre class="s06-sql"><code>SELECT opponent, attendance
+FROM matches;</code></pre>
+<p><code>SELECT</code> reads data. Other SQL statements can define tables or add and update records. In this session, most of your work uses <code>SELECT</code>.</p>
+      <h3>Keywords and reserved words</h3>
+      <p>Keywords are words with a defined job in SQL. In the example above, <code>SELECT</code> introduces the output columns and <code>FROM</code> introduces the source table. <code>opponent</code>, <code>attendance</code> and <code>matches</code> are identifiers: names of columns and tables.</p>
+      <p>Some keywords, such as <code>SELECT</code> and <code>FROM</code>, are reserved in contexts where SQLite expects SQL syntax. Choose descriptive names such as <code>match_order</code> instead of <code>order</code>. If an existing identifier is a keyword, use double quotes. Use single quotes for text values. Uppercase keywords are a readability convention.</p>
+      <pre class="s06-sql"><code>SELECT 'League' AS "order";</code></pre>
+      <p>This query returns the text <code>League</code> under a column heading named <code>order</code>.</p>
+    </section>
       <p class="bridge-copy">Now that we know data can live in many places, we need one important storage idea: the database.</p>
     </section>
 
@@ -176,9 +216,16 @@
         <p>The table above illustrates a flat export. Predict what could go wrong, then reveal how the starter database handles each case.</p>
 <div class="s06-study-cards " aria-label="Problems a database helps solve">
   <details><summary><span>Duplication</span><strong>M0001 has 13 ticket sales rows. Where should its attendance be stored?</strong><small>Reveal explanation</small></summary><p>In <code>matches</code>, once for M0001 (24,131). Each of the 13 rows in <code>ticket_sales</code> links via <code>match_id</code>. Summing attendance after a raw join would count that same crowd 13 times.</p></details>
-  <details><summary><span>Inconsistency</span><strong>What if two exports give Northside Arena different capacities?</strong><small>Reveal explanation</small></summary><p>The starter database stores a single <code>capacity</code> of 62,000 for Northside Arena in <code>stadiums</code>. Matches M0002 and M0003 point to that same stadium record. A correction belongs in that record.</p></details>
-  <details><summary><span>Scale</span><strong>How could you read only the sales for M0001?</strong><small>Reveal explanation</small></summary><p>The starter has 350 rows in <code>ticket_sales</code>. A query with <code>WHERE match_id = 'M0001'</code> returns only the 13 relevant rows. The same filter works as the table grows.</p></details>
-  <details><summary><span>Shared data</span><strong>How can ticketing and reporting refer to the same match?</strong><small>Reveal explanation</small></summary><p>Both use the same <code>match_id</code>. Ticketing records sales while reporting reads those rows and links them to <code>matches</code>. In a shared production system the DBMS manages concurrent access. Here you practise with a local copy.</p></details>
+  <details><summary><span>Inconsistency</span><strong>Two exports label the same competition “League” and “league”. What happens in a chart?</strong><small>Reveal explanation</small></summary><p>A chart grouped by the raw category can show two League bars and split the totals. Try the example as a thought experiment. The starter database's <code>matches.competition</code> column uses a <code>CHECK</code> rule that accepts <code>League</code>, <code>Cup</code>, <code>European</code> or <code>Friendly</code>. As a result, SQLite rejects <code>league</code> on insert.</p>
+  <p>Run this read-only query. It simulates five rows from two exports and counts matches by the label exactly as received.</p>
+  <pre class="s06-sql"><code>WITH imported_matches(competition) AS (
+    VALUES ('League'), ('League'), ('league'), ('league'), ('Cup')
+)
+SELECT competition, COUNT(*) AS matches
+FROM imported_matches
+GROUP BY competition
+ORDER BY competition;</code></pre>
+  <p>Expect three rows: <code>Cup = 1</code>, <code>League = 2</code> and <code>league = 2</code>. To combine the two spellings in this example, change both the selected category and the grouping expression to <code>LOWER(competition)</code>. The result then shows <code>cup = 1</code> and <code>league = 4</code>.</p></details>
 </div>
         <div class="s06-relational-split" aria-label="Relational database splits repeated information into related tables">
           <div class="s06-mini-database"><span>Relational database</span><div><b>clubs</b><b>matches</b><b>ticket_sales</b><b>campaigns</b></div></div>
@@ -228,24 +275,22 @@
         </section>
         <section class="s06-family-block document">
           <header><b class="family-icon">{ }</b><div><span>Document databases</span><strong>Flexible document-style records</strong><p>Useful when records can contain nested or varying structures.</p></div></header>
-          <div class="s06-family-visual json-mini"><code>{ fan_id: "F123", preferences: [...] }</code></div>
+          <figure class="s06-family-figure">
+            <img src="../../assets/images/session-06/document-orders.png" width="324" height="350" alt="Two order documents with customer IDs, order dates and nested lists of line items.">
+            <figcaption>Each order is one document. Order 1001 contains two items and order 1002 contains one. The key on the left identifies the whole document.</figcaption>
+          </figure>
           <p class="s06-use-example"><strong>Sports example.</strong> One fan profile can hold a nested list of favourite clubs and notification preferences. Profiles can have different optional fields.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">MDB</b><strong>MongoDB</strong><span>Document database</span><p>Stores flexible JSON-like document records.</p></article>
             <article><b class="product-mark">CB</b><strong>Couchbase</strong><span>Document database</span><p>Document-oriented database often used for flexible application data.</p></article>
           </div>
         </section>
-        <section class="s06-family-block keyvalue">
-          <header><b class="family-icon">KEY</b><div><span>Key-value databases</span><strong>A key points directly to a value</strong><p>Optimised for very fast lookup when the key is known.</p></div></header>
-          <div class="s06-family-visual key-mini"><code>fan_123</code><i></i><code>{...}</code></div>
-          <p class="s06-use-example"><strong>Sports example.</strong> A temporary seat reservation can be looked up by its token. The matching value holds the seat and an expiry time.</p>
-          <div class="s06-product-grid">
-            <article><b class="product-mark">RED</b><strong>Redis</strong><span>Key-value store</span><p>Very fast access to values by key.</p></article>
-          </div>
-        </section>
         <section class="s06-family-block graph">
           <header><b class="family-icon">NET</b><div><span>Graph databases</span><strong>Optimised for highly connected information</strong><p>Useful when relationships themselves are central to the question.</p></div></header>
-          <div class="s06-family-visual graph-mini"><code>FAN</code><i><span>FOLLOWS</span></i><code>CLUB</code></div>
+          <figure class="s06-family-figure">
+            <img src="../../assets/images/session-06/graph-network.png" width="572" height="373" alt="Network of dots connected by lines, illustrating nodes and relationships in a graph.">
+            <figcaption>Imagine each dot is a fan and each line links two fans through a referral. A graph query can follow the links from one fan to the next.</figcaption>
+          </figure>
           <p class="s06-use-example"><strong>Sports example.</strong> Fans are nodes and referrals are links. Following several links shows how an invitation spread.</p>
           <div class="s06-product-grid">
             <article><b class="product-mark">N4J</b><strong>Neo4j</strong><span>Graph database</span><p>Designed for connected nodes and relationships.</p></article>
@@ -269,13 +314,19 @@
         <article><span>What comes next</span><p>If relational databases are table-based, we need to understand what manages those tables and what tool we are using today.</p></article>
       </div>
       <div class="bridge-statement"><span>Zoom-in</span><p>For the rest of this SQL block, we focus on relational databases because they are central to business analytics and Tableau data work.</p></div>
+      <h3>One ticket sale, two jobs</h3>
+      <p>Imagine Ana pays €40 for seat B12. Follow that same sale from checkout to the club’s revenue report.</p>
+      <div class="s06-file-db-comparison">
+        <article><span>01 · At checkout</span><strong>Is B12 still available?</strong><p>The app checks one seat for one match. It writes Ana’s €40 sale and marks B12 as sold in the same transaction. The operational database now holds the current state the next shopper sees.</p></article>
+        <article><span>02 · In the monthly report</span><strong>How much did ticket revenue change this season?</strong><p>A scheduled load copies Ana’s sale into the warehouse. Her €40 contributes to a monthly total alongside thousands of sales from many clubs. Analysts group by club and month and compare those totals with last season.</p></article>
+      </div>
+      <p>Both systems can use tables and SQL. The checkout needs to update one purchase immediately. The warehouse reads and aggregates many historical purchases for reporting.</p>
       <h3>Choose a database for each business case</h3>
       <p>Pick the best fit for the workload described. Each choice gives immediate feedback.</p>
-<section class="activity" data-quiz><h4>The ticketing team needs a report that combines purchases, matches and clubs using shared identifiers.</h4><div class="quiz-options"><button type="button" data-correct="true" data-feedback="Correct. Related tables and keys make it possible to connect transactions to match and club records.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
-<section class="activity" data-quiz><h4>The fan app stores optional preference lists and different notification settings for each account.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Relational</button><button type="button" data-correct="true" data-feedback="Correct. A nested document keeps those optional and repeated attributes together per fan.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
-<section class="activity" data-quiz><h4>Checkout already knows a hold token and needs to fetch one reserved seat with an expiry.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Document</button><button type="button" data-correct="true" data-feedback="Correct. The token is a direct lookup key and the seat hold is its value.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Key-value. The token is a direct lookup key and the seat hold is its value.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
-<section class="activity" data-quiz><h4>Marketing wants to trace referral chains across several generations of fans.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Key-value</button><button type="button" data-correct="true" data-feedback="Correct. A graph can follow referral relationships across multiple hops.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
-<section class="activity" data-quiz><h4>League analysts need to combine several seasons of finance, CRM and ticketing data for recurring dashboards.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Key-value</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Graph</button><button type="button" data-correct="true" data-feedback="Correct. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>The ticket office needs to record each purchase and link each ticket to the right match while customers are buying seats.</h4><div class="quiz-options"><button type="button" data-correct="true" data-feedback="Correct. Related tables and keys make it possible to connect transactions to match and club records.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Relational. Related tables and keys make it possible to connect transactions to match and club records.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>The fan app stores optional preference lists and different notification settings for each account.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Relational</button><button type="button" data-correct="true" data-feedback="Correct. A nested document keeps those optional and repeated attributes together per fan.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Document. A nested document keeps those optional and repeated attributes together per fan.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>Marketing wants to trace referral chains across several generations of fans.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Document</button><button type="button" data-correct="true" data-feedback="Correct. A graph can follow referral relationships across multiple hops.">Graph</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Graph. A graph can follow referral relationships across multiple hops.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
+<section class="activity" data-quiz><h4>League analysts need to combine several seasons of finance, CRM and ticketing data for recurring dashboards.</h4><div class="quiz-options"><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Relational</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Document</button><button type="button" data-correct="false" data-feedback="Not quite. Best fit: Analytical warehouse. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Graph</button><button type="button" data-correct="true" data-feedback="Correct. An analytical warehouse is designed to consolidate historical data and run large reporting queries.">Analytical warehouse</button></div><p class="feedback" aria-live="polite"></p></section>
     </section>
 
     <section class="section-band" id="S06-04">
@@ -331,7 +382,133 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
         <tbody><tr><th scope="row">M0001</th><td><mark>24,131</mark></td></tr><tr><th scope="row">M0002</th><td>47,250</td></tr></tbody>
       </table></div>
       <h3>Where schemas fit</h3>
-      <p>On a server such as SQL Server, a database can organise tables into named schemas. In a hypothetical <code>esbs_sports</code> database, <code>sales.ticket_sales</code> means the table <code>ticket_sales</code> in the <code>sales</code> schema. Our SQLite queries can refer to <code>ticket_sales</code> directly. If you see <code>main.ticket_sales</code> in SQLite, <code>main</code> names the primary database opened by the connection.</p>
+      <p>In SQL Server, a named schema groups objects inside a database, including tables and views. Think of it as the first part of an object's address within the database. In <code>sales.ticket_sales</code>, <code>sales</code> is the schema and <code>ticket_sales</code> is the table. Teams can use schemas to organise objects and grant access to a group of related objects.</p>
+      <div class="table-scroll"><table class="compact-table">
+        <caption>Example layout inside a SQL Server database for a sports club</caption>
+        <thead><tr><th scope="col">Schema</th><th scope="col">Example objects</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>core</code></th><td><code>core.matches</code>, <code>core.stadiums</code></td><td>Shared records that ticketing and reporting can reference.</td></tr>
+          <tr><th scope="row"><code>sales</code></th><td><code>sales.ticket_sales</code>, <code>sales.merchandise_sales</code></td><td>Commercial transactions.</td></tr>
+          <tr><th scope="row"><code>reporting</code></th><td><code>reporting.ticket_sales</code></td><td>A reporting view could use the same object name under a different schema. The prefix tells SQL which object you mean.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>In SQLite practice.</strong> Our tables live in the main database file. You can write <code>FROM matches</code> or <code>FROM main.matches</code>. Here <code>main</code> names the primary database opened by the connection. When the course refers to the <em>schema of the matches table</em>, it means its definition: the columns, data types, keys and rules. In DB Browser, open Database Structure and expand <code>matches</code> to inspect it.</p>
+      <details class="s06-mini-exercise"><summary>Lab · Move existing tables into an attached SQLite database</summary>
+      <p><a href="resources/sqlite-notes.html#sqlite-schema-lab">Open the full lab in SQLite Notes</a></p>
+      <p><a href="../../data/course/session-06/session-06-move-sales-tables.sql" download>Download the SQL script</a></p>
+<p>In SQLite, <code>sales</code> can be the name of a second database file attached to your connection. There is no <code>CREATE SCHEMA</code> inside a single SQLite file and a table moves between files by recreating it, copying its data and then dropping the source table.</p>
+<ol class="s06-transition-steps">
+<li><strong>Attach an empty destination.</strong> Open a disposable copy of <code>ESBS_Sports_S06_Starter.db</code> in DB Browser. Save pending changes first, then use Execute SQL. Replace <code>sales_lab.db</code> with a full path to a fresh file in a writable practice folder. Run all steps in the same connection. <code>PRAGMA database_list</code> shows the original copy as <code>main</code> and the new file as <code>sales</code>.
+<pre class="s06-sql"><code>PRAGMA foreign_keys = ON;
+ATTACH DATABASE &#x27;sales_lab.db&#x27; AS sales;
+PRAGMA database_list;</code></pre></li>
+<li><strong>Recreate the tables and copy their rows.</strong> Move <code>ticket_sales</code> and <code>merchandise_sales</code>. Both reference <code>matches</code>, which references <code>clubs</code> and <code>stadiums</code>. Copy those three reference tables into <code>sales</code> first so the foreign keys can still be enforced. Keep their originals in <code>main</code> for <code>campaigns</code>. The copies are snapshots for this lab.
+<details><summary>Show the full CREATE TABLE, INSERT and CREATE INDEX statements</summary><pre class="s06-sql"><code>BEGIN;
+
+CREATE TABLE sales.clubs (
+    club_id TEXT PRIMARY KEY,
+    club_name TEXT NOT NULL UNIQUE,
+    city TEXT NOT NULL,
+    country TEXT NOT NULL,
+    founded_year INTEGER NOT NULL CHECK (founded_year BETWEEN 1850 AND 2026),
+    membership_count INTEGER NOT NULL CHECK (membership_count &gt;= 0),
+    annual_budget_m REAL NOT NULL CHECK (annual_budget_m &gt; 0),
+    club_tier TEXT NOT NULL CHECK (club_tier IN (&#x27;Elite&#x27;,&#x27;Premier&#x27;,&#x27;Challenger&#x27;,&#x27;Development&#x27;))
+);
+INSERT INTO sales.clubs SELECT * FROM main.clubs;
+
+CREATE TABLE sales.stadiums (
+    stadium_id TEXT PRIMARY KEY,
+    stadium_name TEXT NOT NULL UNIQUE,
+    city TEXT NOT NULL,
+    country TEXT NOT NULL,
+    capacity INTEGER NOT NULL CHECK (capacity BETWEEN 10000 AND 90000),
+    opened_year INTEGER NOT NULL CHECK (opened_year BETWEEN 1850 AND 2026),
+    stadium_category TEXT NOT NULL CHECK (stadium_category IN (&#x27;Community&#x27;,&#x27;Regional&#x27;,&#x27;Major&#x27;,&#x27;Flagship&#x27;))
+);
+INSERT INTO sales.stadiums SELECT * FROM main.stadiums;
+
+CREATE TABLE sales.matches (
+    match_id TEXT PRIMARY KEY,
+    club_id TEXT NOT NULL,
+    stadium_id TEXT NOT NULL,
+    opponent TEXT NOT NULL,
+    competition TEXT NOT NULL CHECK (competition IN (&#x27;League&#x27;,&#x27;Cup&#x27;,&#x27;European&#x27;,&#x27;Friendly&#x27;)),
+    season TEXT NOT NULL,
+    match_date TEXT NOT NULL,
+    kickoff_time TEXT NOT NULL,
+    home_away TEXT NOT NULL CHECK (home_away IN (&#x27;Home&#x27;,&#x27;Away&#x27;)),
+    attendance INTEGER CHECK (attendance IS NULL OR attendance &gt;= 0),
+    weather TEXT CHECK (weather IN (&#x27;Clear&#x27;,&#x27;Cloudy&#x27;,&#x27;Rain&#x27;,&#x27;Wind&#x27;,&#x27;Cold&#x27;,&#x27;Hot&#x27;)),
+    temperature_c INTEGER CHECK (temperature_c BETWEEN -10 AND 42),
+    result TEXT NOT NULL CHECK (result IN (&#x27;Win&#x27;,&#x27;Draw&#x27;,&#x27;Loss&#x27;)),
+    goals_for INTEGER NOT NULL CHECK (goals_for &gt;= 0),
+    goals_against INTEGER NOT NULL CHECK (goals_against &gt;= 0),
+    FOREIGN KEY (club_id) REFERENCES clubs (club_id),
+    FOREIGN KEY (stadium_id) REFERENCES stadiums (stadium_id)
+);
+INSERT INTO sales.matches SELECT * FROM main.matches;
+CREATE INDEX sales.idx_matches_club_id ON matches (club_id);
+CREATE INDEX sales.idx_matches_competition ON matches (competition);
+CREATE INDEX sales.idx_matches_match_date ON matches (match_date);
+CREATE INDEX sales.idx_matches_stadium_id ON matches (stadium_id);
+
+CREATE TABLE sales.ticket_sales (
+    sale_id TEXT PRIMARY KEY,
+    match_id TEXT NOT NULL,
+    sale_date TEXT NOT NULL,
+    ticket_category TEXT NOT NULL CHECK (ticket_category IN (&#x27;Standard&#x27;,&#x27;Premium&#x27;,&#x27;VIP&#x27;,&#x27;Family&#x27;)),
+    sales_channel TEXT NOT NULL CHECK (sales_channel IN (&#x27;Web&#x27;,&#x27;App&#x27;,&#x27;Box Office&#x27;,&#x27;Partner&#x27;)),
+    fan_segment TEXT NOT NULL CHECK (fan_segment IN (&#x27;Member&#x27;,&#x27;Occasional&#x27;,&#x27;Tourist&#x27;,&#x27;Corporate&#x27;,&#x27;Family&#x27;)),
+    quantity INTEGER NOT NULL CHECK (quantity &gt; 0),
+    unit_price REAL NOT NULL CHECK (unit_price &gt; 0),
+    discount_pct REAL NOT NULL CHECK (discount_pct &gt;= 0 AND discount_pct &lt;= 50),
+    revenue REAL NOT NULL CHECK (revenue &gt;= 0),
+    payment_method TEXT NOT NULL CHECK (payment_method IN (&#x27;Card&#x27;,&#x27;Mobile Wallet&#x27;,&#x27;Bank Transfer&#x27;,&#x27;Cash&#x27;)),
+    promo_code TEXT,
+    FOREIGN KEY (match_id) REFERENCES matches (match_id)
+);
+INSERT INTO sales.ticket_sales SELECT * FROM main.ticket_sales;
+CREATE INDEX sales.idx_ticket_sales_channel ON ticket_sales (sales_channel);
+CREATE INDEX sales.idx_ticket_sales_match_id ON ticket_sales (match_id);
+
+CREATE TABLE sales.merchandise_sales (
+    merch_sale_id TEXT PRIMARY KEY,
+    match_id TEXT NOT NULL,
+    sale_date TEXT NOT NULL,
+    product_category TEXT NOT NULL CHECK (product_category IN (&#x27;Shirts&#x27;,&#x27;Scarves&#x27;,&#x27;Caps&#x27;,&#x27;Souvenirs&#x27;,&#x27;Training Wear&#x27;)),
+    units_sold INTEGER NOT NULL CHECK (units_sold &gt;= 0),
+    unit_price REAL NOT NULL CHECK (unit_price &gt; 0),
+    revenue REAL NOT NULL CHECK (revenue &gt;= 0),
+    sales_channel TEXT NOT NULL CHECK (sales_channel IN (&#x27;Stadium Shop&#x27;,&#x27;Online&#x27;,&#x27;App&#x27;,&#x27;Partner Kiosk&#x27;)),
+    FOREIGN KEY (match_id) REFERENCES matches (match_id)
+);
+INSERT INTO sales.merchandise_sales SELECT * FROM main.merchandise_sales;
+CREATE INDEX sales.idx_merchandise_sales_match_id ON merchandise_sales (match_id);</code></pre></details></li>
+<li><strong>Verify before removing the source tables.</strong> Expect 350 ticket sales and 91 merchandise sales on both sides. The foreign-key check should return no rows. If either check fails, run <code>ROLLBACK;</code> and stop.
+<pre class="s06-sql"><code>SELECT &#x27;ticket_sales&#x27; AS table_name,
+       (SELECT COUNT(*) FROM main.ticket_sales) AS source_rows,
+       (SELECT COUNT(*) FROM sales.ticket_sales) AS destination_rows
+UNION ALL
+SELECT &#x27;merchandise_sales&#x27;,
+       (SELECT COUNT(*) FROM main.merchandise_sales),
+       (SELECT COUNT(*) FROM sales.merchandise_sales);
+
+PRAGMA sales.foreign_key_check;</code></pre></li>
+<li><strong>Finish the move on the practice copy.</strong> Run this only after both checks pass. The sales tables should now appear under <code>sales</code>.
+<pre class="s06-sql"><code>DROP TABLE main.ticket_sales;
+DROP TABLE main.merchandise_sales;
+COMMIT;
+
+SELECT name FROM main.sqlite_schema WHERE type = &#x27;table&#x27; ORDER BY name;
+SELECT name FROM sales.sqlite_schema WHERE type = &#x27;table&#x27; ORDER BY name;</code></pre></li>
+<li><strong>Use the moved tables.</strong> Run this query to total ticket revenue by opponent. To use the alias in another connection, attach <code>sales_lab.db</code> again.
+<pre class="s06-sql"><code>SELECT m.opponent, SUM(t.revenue) AS ticket_revenue
+FROM sales.ticket_sales AS t
+JOIN sales.matches AS m ON m.match_id = t.match_id
+GROUP BY m.opponent
+ORDER BY ticket_revenue DESC;</code></pre></li></ol>
+</details>
     </section>
 
     <section class="container" id="S06-05B">
@@ -340,13 +517,14 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
       <p class="lead">A database is easier to understand if we construct it step by step. We begin with one business fact: Northside FC played a match. Then we ask what extra structure the database needs so that fact can be useful.</p>
       <div class="s06-inside-out" aria-label="Progressively building a database model">
         <article><span>Step 1</span><b class="s06-model-icon">DB</b><div><strong>Database</strong><p><b>What it is:</b> the complete organised collection of information we are working with.</p><p><b>Why it exists:</b> it gives related tables one managed home.</p><p><b>Our database:</b> <code>ESBS_Sports_S06_Starter.db</code> contains <code>clubs</code>, <code>stadiums</code>, <code>matches</code>, <code>ticket_sales</code>, <code>campaigns</code> and <code>merchandise_sales</code>.</p><em>Next: a database is not one giant pile of values. It needs structures inside it.</em></div></article>
-        <article><span>Step 2</span><b class="s06-model-icon">GRID</b><div><strong>Table</strong><p><b>What it is:</b> a table stores one kind of entity or business event.</p><p><b>Why it exists:</b> it keeps records with the same meaning together.</p><p><b>Our example:</b> <code>matches</code> stores match events. One row represents one match.</p><em>Next: if a table stores many matches, how is each individual match represented?</em></div></article>
-        <article><span>Step 3</span><b class="s06-model-icon">ROW</b><div><strong>Row / record</strong><p><b>What it is:</b> one individual instance of whatever the table represents.</p><p><b>Why it exists:</b> every match, sale or campaign needs its own record.</p><p><b>Our example:</b> one row in <code>matches</code> is one match, such as <code>M0001</code>.</p><div class="s06-model-row"><code>M0001</code><code>C001</code><code>Riverside United</code><code>24,131</code></div><em>Next: each row needs named pieces of information.</em></div></article>
-        <article><span>Step 4</span><b class="s06-model-icon">COL</b><div><strong>Column / field</strong><p><b>What it is:</b> one attribute that can be recorded for every row.</p><p><b>Why it exists:</b> it gives each piece of information a name and expected meaning.</p><p><b>Our examples:</b> <code>match_date</code>, <code>opponent</code>, <code>attendance</code>.</p><em>Next: a column name alone is not the data. The data appears in cells.</em></div></article>
-        <article><span>Step 5</span><b class="s06-model-icon">CELL</b><div><strong>Value</strong><p><b>What it is:</b> the specific piece of data where one row and one column intersect.</p><p><b>Why it exists:</b> analysis ultimately reads and compares these stored values.</p><p><b>Our example:</b> in one match row, <code>attendance = 24,131</code>.</p><em>Next: rows must be identified and tables must be connected.</em></div></article>
-        <article><span>Step 6</span><b class="s06-model-icon">KEY</b><div><strong>Keys</strong><p><b>What they are:</b> fields used for identity and connection.</p><p><b>Why they exist:</b> the database must know which row is which and how tables relate.</p><p><b>Our examples:</b> <code>matches.match_id</code> is identity; <code>matches.club_id</code> connects to <code>clubs.club_id</code>.</p><em>Next: connected data still needs to be found efficiently as tables grow.</em></div></article>
-        <article><span>Step 7</span><b class="s06-model-icon">IDX</b><div><strong>Choose an index for a frequent lookup</strong><p>Imagine the ticket office repeatedly asks for sales for one match. Each sale has its own <code>sale_id</code>, but many sales share the same <code>match_id</code>. An index on <code>ticket_sales(match_id)</code> organises match IDs with pointers to matching rows. SQLite can look up M0001 and then fetch its 13 sales.</p><p>The result still contains the same sales. The index takes storage and SQLite updates it whenever an affected sale changes. Choose indexes for recurring filters and joins whose reads justify that cost.</p><a href="#S06-09B">Compare the two access plans in SQLite</a></div></article>
-        <article><span>Step 8</span><b class="s06-model-icon">SQL</b><div><strong>SQL</strong><p><b>What it is:</b> the language we use to ask a relational database for data.</p><p><b>Why it exists:</b> analysts need a precise way to request result tables.</p><p><b>Our example:</b> <code>SELECT opponent, attendance FROM matches;</code></p><em>Next: open the actual SQLite database so these ideas become visible.</em></div></article>
+        <article><span>Step 2</span><b class="s06-model-icon">SCH</b><div><strong>Schema</strong><p>In SQL Server, place shared objects in a named schema such as <code>core</code>. The match table would then be <code>core.matches</code>. In today’s SQLite file, use <code>main.matches</code> or simply <code>matches</code>. The table’s schema still defines the fields and rules for a match record.</p><a href="#S06-05">See where schemas fit</a></div></article>
+        <article><span>Step 3</span><b class="s06-model-icon">GRID</b><div><strong>Table</strong><p><b>What it is:</b> a table stores one kind of entity or business event.</p><p><b>Why it exists:</b> it keeps records with the same meaning together.</p><p><b>Our example:</b> <code>matches</code> stores match events. One row represents one match.</p><em>Next: if a table stores many matches, how is each individual match represented?</em></div></article>
+        <article><span>Step 4</span><b class="s06-model-icon">ROW</b><div><strong>Row / record</strong><p><b>What it is:</b> one individual instance of whatever the table represents.</p><p><b>Why it exists:</b> every match, sale or campaign needs its own record.</p><p><b>Our example:</b> one row in <code>matches</code> is one match, such as <code>M0001</code>.</p><div class="s06-model-row"><code>M0001</code><code>C001</code><code>Riverside United</code><code>24,131</code></div><em>Next: each row needs named pieces of information.</em></div></article>
+        <article><span>Step 5</span><b class="s06-model-icon">COL</b><div><strong>Column / field</strong><p><b>What it is:</b> one attribute that can be recorded for every row.</p><p><b>Why it exists:</b> it gives each piece of information a name and expected meaning.</p><p><b>Our examples:</b> <code>match_date</code>, <code>opponent</code>, <code>attendance</code>.</p><em>Next: a column name alone is not the data. The data appears in cells.</em></div></article>
+        <article><span>Step 6</span><b class="s06-model-icon">CELL</b><div><strong>Value</strong><p><b>What it is:</b> the specific piece of data where one row and one column intersect.</p><p><b>Why it exists:</b> analysis ultimately reads and compares these stored values.</p><p><b>Our example:</b> in one match row, <code>attendance = 24,131</code>.</p><em>Next: rows must be identified and tables must be connected.</em></div></article>
+        <article><span>Step 7</span><b class="s06-model-icon">KEY</b><div><strong>Keys</strong><p><b>What they are:</b> fields used for identity and connection.</p><p><b>Why they exist:</b> the database must know which row is which and how tables relate.</p><p><b>Our examples:</b> <code>matches.match_id</code> is identity; <code>matches.club_id</code> connects to <code>clubs.club_id</code>.</p><em>Next: connected data still needs to be found efficiently as tables grow.</em></div></article>
+        <article><span>Step 8</span><b class="s06-model-icon">IDX</b><div><strong>Choose an index for a frequent lookup</strong><p>Imagine the ticket office repeatedly asks for sales for one match. Each sale has its own <code>sale_id</code>, but many sales share the same <code>match_id</code>. An index on <code>ticket_sales(match_id)</code> organises match IDs with pointers to matching rows. SQLite can look up M0001 and then fetch its 13 sales.</p><p>The result still contains the same sales. The index takes storage and SQLite updates it whenever an affected sale changes. Choose indexes for recurring filters and joins whose reads justify that cost.</p><a href="#S06-09B">Compare the two access plans in SQLite</a></div></article>
+        <article><span>Step 9</span><b class="s06-model-icon">SQL</b><div><strong>SQL</strong><p><b>What it is:</b> the language we use to ask a relational database for data.</p><p><b>Why it exists:</b> analysts need a precise way to request result tables.</p><p><b>Our example:</b> <code>SELECT opponent, attendance FROM matches;</code></p><em>Next: open the actual SQLite database so these ideas become visible.</em></div></article>
       </div>
       <div class="s06-mental-model">
         <span>Your database mental model · growing map</span>
@@ -465,6 +643,15 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
         <section class="s06-field-dictionary" aria-labelledby="field-dictionary-heading">
           <div>
             <p class="eyebrow">Understand the fields</p>
+<p><code>PRAGMA</code> is a SQLite-specific command for inspecting metadata or reading and changing settings. <code>PRAGMA database_list;</code> shows the databases connected right now, including their names and file paths when applicable. <code>PRAGMA table_info('matches');</code> shows the table definition, and <code>PRAGMA index_list('matches');</code> lists its indexes. These three commands only inspect information.</p>
+            <p>Run this in Execute SQL to list the declared types, required fields and primary-key positions for <code>matches</code>.</p>
+<pre class="s06-sql"><code>PRAGMA table_info(&#x27;matches&#x27;);
+
+SELECT name AS field, type AS declared_type,
+       &quot;notnull&quot; AS declared_not_null, pk AS primary_key_position
+FROM pragma_table_info(&#x27;matches&#x27;)
+ORDER BY cid;</code></pre>
+            <p>Both statements show the declared structure. Switch <code>matches</code> to another table name to inspect its fields.</p>
             <h3 id="field-dictionary-heading">Use this like analysts use documentation.</h3>
             <p>You do not need to memorise this dictionary. Use it when you need to understand what a field means before writing a query.</p>
           </div>
@@ -563,6 +750,27 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
 
         <section class="s06-read-table">
           <div><p class="eyebrow">Read one table together</p><h3>Start with the grain, then inspect the fields.</h3><p>This is the analyst routine: table name -> grain -> keys -> measures -> categories -> date context.</p></div>
+          <div class="s06-mini-exercise"><h4>Read the structure and the actual values</h4>
+            <p>First check the declared types. Then use <code>typeof()</code> to see how values are stored in the returned rows.</p>
+<pre class="s06-sql"><code>PRAGMA table_info(&#x27;matches&#x27;);
+
+SELECT match_id, typeof(match_id) AS match_id_type,
+       match_date, typeof(match_date) AS date_type,
+       attendance, typeof(attendance) AS attendance_type
+FROM matches
+ORDER BY attendance IS NOT NULL, match_id
+LIMIT 8;</code></pre>
+            <p>Check that one row represents one match. Match IDs and dates are text. Attendance is stored as an integer where recorded, and its storage class is <code>null</code> where missing. The sort puts missing examples first.</p>
+            <p>Repeat the comparison for the sales table. A sale identifier has storage class <code>text</code>, ticket quantity has <code>integer</code> and unit price has <code>real</code>.</p>
+            <pre class="s06-sql"><code>PRAGMA table_info('ticket_sales');
+
+SELECT sale_id, typeof(sale_id) AS sale_id_type,
+       quantity, typeof(quantity) AS quantity_type,
+       unit_price, typeof(unit_price) AS price_type
+FROM ticket_sales
+ORDER BY sale_id
+LIMIT 5;</code></pre>
+          </div>
           <div class="s06-read-grid">
             <article><span>matches</span><p><b>Table name:</b> match/event data.</p><p><b>Grain:</b> one row is one match for one club.</p><p><b>Primary key:</b> <code>match_id</code>.</p><p><b>Foreign keys:</b> <code>club_id</code>, <code>stadium_id</code>.</p><p><b>Measures:</b> <code>attendance</code>, <code>temperature_c</code>, <code>goals_for</code>, <code>goals_against</code>.</p><p><b>Categories:</b> <code>competition</code>, <code>home_away</code>, <code>result</code>, <code>weather</code>.</p><p><b>Date context:</b> <code>match_date</code>.</p></article>
             <article><span>ticket_sales</span><p><b>Table name:</b> ticket sales records.</p><p><b>Grain:</b> one row is one ticket sales record.</p><p><b>Primary key:</b> <code>sale_id</code>.</p><p><b>Foreign key:</b> <code>match_id</code>.</p><p><b>Measures:</b> <code>quantity</code>, <code>unit_price</code>, <code>discount_pct</code>, <code>revenue</code>.</p><p><b>Categories:</b> <code>ticket_category</code>, <code>sales_channel</code>, <code>fan_segment</code>, <code>payment_method</code>.</p><p><b>Date context:</b> <code>sale_date</code>.</p></article>
@@ -634,6 +842,14 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
       <p class="eyebrow">S06-08 · Data types and NULL</p>
       <h2>SQL stores different kinds of values.</h2>
       <p class="lead">A database does not treat every value the same. The expected type helps SQL decide what operations make sense before we ever build a chart.</p>
+      <h3>INTEGER, REAL and DECIMAL</h3>
+<ul>
+<li><strong>INTEGER</strong> stores whole numbers exactly, such as 24,131 spectators or 2,500 cents.</li>
+<li><strong>REAL</strong> stores an approximate binary floating-point value. It can hold fractions, but values such as 0.1 may need rounding for display.</li>
+<li><strong>DECIMAL(8,2)</strong> in a system such as SQL Server represents an exact decimal with up to eight digits in total and two after the decimal point. In SQLite a <code>DECIMAL(8,2)</code> declaration gives the column NUMERIC affinity. SQLite can store its values as INTEGER or REAL and does not enforce that scale. Use whole cents when you need exact cent amounts in SQLite.</li>
+</ul><pre class="s06-sql"><code>SELECT typeof(42) AS whole_type,
+       typeof(42.0) AS real_type,
+       (10 + 20) AS exact_total_cents;</code></pre><p>Expect <code>integer</code>, <code>real</code> and <code>30</code>.</p>
       <div class="s06-value-samples" aria-label="Different values that databases may treat differently"><span>42</span><span>"42"</span><span>2026-02-14</span><span>42.50</span><span>NULL</span></div>
       <div class="s06-type-family-grid">
         <article><span>Number</span><strong>Quantities / calculations</strong><p>Whole counts such as attendance or quantity.</p></article>
@@ -681,7 +897,7 @@ ORDER BY match_id;</code></pre><p>Expect two matches. <code>IS NULL</code> tests
 FROM matches;</code></pre><p>Expect 32 matches, 30 known counts, and averages of 34,969.57 and 32,783.97. Filling missing counts with zero changes the question.</p></article>
           <article><h4>Compare logical meaning with storage</h4><pre class="s06-sql"><code>SELECT typeof(42), typeof(42.0), typeof(&#x27;42&#x27;),
        typeof(TRUE), typeof(X&#x27;3432&#x27;), typeof(NULL),
-       date(&#x27;2025-08-11&#x27;, &#x27;+7 days&#x27;) AS next_week;</code></pre><p>Expect integer, real, text, integer, blob and null. <code>date()</code> returns <code>2025-08-18</code>.</p></article>
+       date(&#x27;2025-08-11&#x27;, &#x27;+7 days&#x27;) AS next_week;</code></pre><p><strong>Read the result from left to right.</strong> <code>42</code> is an INTEGER, a whole number. <code>42.0</code> is a REAL, a floating-point number that can represent fractions. These two values have the same numeric magnitude and different storage classes. <code>'42'</code> is TEXT and <code>TRUE</code> is stored as INTEGER 1.</p><p><strong>BLOB means Binary Large Object.</strong> It holds raw bytes, for example the bytes of a photo or PDF. <code>X'3432'</code> is a small example with two hexadecimal bytes, <code>34</code> and <code>32</code>. <code>typeof(NULL)</code> returns <code>null</code> and the date expression returns <code>2025-08-18</code>.</p></article>
         </div>
         <h3>Predict the business type and SQLite storage class</h3>
         <p>Read the expression carefully. Some literals look alike and have different storage classes. BLOB and flag examples here are query expressions.</p>
@@ -692,26 +908,25 @@ FROM matches;</code></pre><p>Expect 32 matches, 30 known counts, and averages of
 
     <section class="container" id="S06-09">
       <p class="eyebrow">S06-09 · Keys and relationships</p>
-      <h2>Rows need identity. Tables need bridges.</h2>
-      <p class="lead">A club name is useful for humans, but names are not always safe identifiers. Two organisations could have similar names, names can change, and spelling can vary. Databases use keys to identify rows reliably and connect related tables.</p>
-      <div class="s06-key-record" aria-label="One match record showing identity connection and attribute">
-        <span>One match record</span>
-        <h3>MATCH</h3>
-        <div><code>match_id = M0001</code><strong>Primary key: Who am I?</strong></div>
-        <div><code>club_id = C001</code><strong>Foreign key: Who am I connected to?</strong></div>
-        <div><code>attendance = 24,131</code><strong>Normal field: What do we know about me?</strong></div>
-      </div>
-      <div class="s06-reason-chain">
-        <article><span>Primary key problem</span><p>How does the database identify exactly one club row? In `clubs`, `club_id` is the reliable identifier: `C001`, `C002`, `C003`.</p></article>
-        <article><span>Primary key meaning</span><p>A primary key identifies one row in its own table. It should be unique and not missing. In plain English: it is the database's reliable identity for that record.</p></article>
-        <article><span>Foreign key problem</span><p>How does a match know which club it belongs to? `matches.club_id` stores a value such as `C001`, pointing back to `clubs.club_id`.</p></article>
-        <article><span>Foreign key meaning</span><p>A foreign key points to a row in another table. In plain English: it is the field that connects this record to another table.</p></article>
-      </div>
-      <div class="s06-relationship-diagram">
-        <article><span>clubs</span><code>PK club_id</code><code>club_name</code><code>city</code></article><b>1 -> many</b><article><span>matches</span><code>PK match_id</code><code>FK club_id</code><code>attendance</code></article><b>1 -> many</b><article><span>ticket_sales</span><code>PK sale_id</code><code>FK match_id</code><code>revenue</code></article>
-      </div>
-      <p><strong>Read the join from the sale back to its match.</strong> Each of the 13 sales for M0001 has a different <code>sale_id</code> and the same <code>match_id</code>. That makes <code>matches.match_id</code> the primary key in the parent table and <code>ticket_sales.match_id</code> a foreign key in the child table. Joining them returns 13 rows for M0001. Aggregate ticket sales by match before combining them with attendance if the analysis needs one row per match.</p>
-      <p>A foreign key can be optional when its column allows NULL. For example, a campaign can exist without being linked to a particular match.</p>
+      <h2>How do we know which match a ticket sale belongs to?</h2>
+      <p class="lead">Start with sale <code>TS000001</code>. Its <code>match_id</code> is <code>M0001</code>. Follow that value from the sales table to the matches table to find the match and its attendance.</p>
+      <div class="table-scroll"><table class="compact-table s06-cell-example">
+        <caption>Three sales from the starter database</caption>
+        <thead><tr><th scope="col">ticket_sales.sale_id · primary key</th><th scope="col">ticket_sales.match_id · foreign key</th></tr></thead>
+        <tbody><tr><th scope="row">TS000001</th><td><mark>M0001</mark></td></tr><tr><th scope="row">TS000002</th><td>M0001</td></tr><tr><th scope="row">TS000003</th><td>M0001</td></tr></tbody>
+      </table></div>
+      <div class="s06-key-arrow"><code>ticket_sales.match_id → matches.match_id</code></div>
+      <div class="table-scroll"><table class="compact-table s06-cell-example">
+        <caption>The match those sales point to</caption>
+        <thead><tr><th scope="col">matches.match_id · primary key</th><th scope="col">matches.attendance · attribute</th></tr></thead>
+        <tbody><tr><th scope="row"><mark>M0001</mark></th><td>24,131</td></tr></tbody>
+      </table></div>
+      <ol class="s06-transition-steps">
+        <li><strong>Find one row in its own table.</strong> <code>sale_id</code> identifies one sale and <code>matches.match_id</code> identifies one match. Each is a primary key in its own table.</li>
+        <li><strong>Follow a reference.</strong> <code>ticket_sales.match_id</code> is a foreign key. Its value points to the match. Several sales can carry the same value.</li>
+        <li><strong>Count how many rows connect.</strong> M0001 has 13 sales and one match record. This is a one-to-many relationship from match to sales. If you join directly, attendance appears on all 13 rows. To analyse attendance and ticket revenue together at match level, first total ticket revenue per match.</li>
+      </ol>
+      <p>Optional references can be missing. For example, a campaign can have <code>campaigns.match_id = NULL</code> when it has no specific match.</p>
       <section class="activity s06-key-role-check" data-key-role-check>
         <h3>Identify the key role</h3>
         <p>For each real field from the starter database, choose whether it is a primary key, foreign key or normal field.</p>
@@ -749,15 +964,20 @@ FROM matches;</code></pre><p>Expect 32 matches, 30 known counts, and averages of
       <div class="container">
         <p class="eyebrow">S06-09B · Indexes</p>
         <h2>Tables also need efficient ways to find rows.</h2>
-        <p class="lead">Keys help identify and connect records. Indexes solve a different problem: access. As a table grows, searching every record can become expensive.</p>
+        <p class="lead">Think of a stadium ticket office looking up all sales for one match. An index works like a book’s index: find the term, then jump to the pages it points to. Here the term is a match ID and the references point to ticket-sale records.</p>
         <h3>One question, two ways to find the same sales</h3>
         <p>We want sales for M0001. The starter has 350 ticket-sales rows, and 13 belong to that match.</p>
         <div class="s06-index-comparison s06-index-access">
           <article><span>Table scan</span><h4>Read rows and test each match ID</h4><div class="s06-index-route"><code>ticket_sales</code><span>→</span><code>test each row</code><span>→</span><code>13 matches</code></div><p>Useful when the table is small or the query needs much of it. SQLite checks the condition as it traverses the table.</p></article>
           <article><span>Index lookup</span><h4>Find M0001 in the index, then fetch its rows</h4><div class="s06-index-route"><code>match_id index</code><span>→</span><code>M0001 entries</code><span>→</span><code>13 matches</code></div><p>SQLite searches an ordered structure containing match IDs and row references. Many index entries can share M0001 because it identifies the match rather than the individual sale.</p></article>
         </div>
+        <p><strong>When would you use each route?</strong> At the box office, retrieving sales for a single match is a good candidate for an index because it needs a small part of the table. At season close, calculating total revenue for every sale means reading nearly all rows, so a scan can be the better plan. SQLite chooses the route for the query you run.</p>
         <h3>Prove it in SQLite</h3>
-        <p>Run each statement in Execute SQL. <code>NOT INDEXED</code> forces a table scan for comparison. <code>EXPLAIN QUERY PLAN</code> reports the access path.</p>
+        <p>First run the ordinary query to see the 13 sales. <code>SELECT</code> returns data. When you put <code>EXPLAIN QUERY PLAN</code> before it, SQLite returns a brief description of how it plans to find that data. Use the plan to see whether SQLite will scan the table or use an index. The plan describes the method and gives no elapsed time.</p>
+<pre class="s06-sql"><code>SELECT sale_id, revenue
+FROM ticket_sales
+WHERE match_id = &#x27;M0001&#x27;;</code></pre>
+        <p>Now run the two plans one at a time. <code>NOT INDEXED</code> asks SQLite to scan the table for the first demonstration. The second leaves the choice to SQLite.</p>
 <pre class="s06-sql"><code>EXPLAIN QUERY PLAN
 SELECT sale_id, revenue FROM ticket_sales NOT INDEXED
 WHERE match_id = &#x27;M0001&#x27;;
@@ -767,6 +987,22 @@ SELECT sale_id, revenue FROM ticket_sales
 WHERE match_id = &#x27;M0001&#x27;;</code></pre>
         <p>Look for <code>SCAN ticket_sales</code> in the first plan and <code>SEARCH ticket_sales USING INDEX idx_ticket_sales_match_id</code> in the second. Run the SELECT statements without <code>EXPLAIN QUERY PLAN</code> to compare the results.</p>
         <h3>Choose an index based on the workload</h3>
+        <p>Run these statements on a practice copy. The starter already has both indexes. <code>IF NOT EXISTS</code> lets you run the same statements safely when indexes with those names are already present.</p>
+<pre class="s06-sql"><code>CREATE INDEX IF NOT EXISTS idx_ticket_sales_match_id
+ON ticket_sales (match_id);
+
+CREATE INDEX IF NOT EXISTS idx_matches_match_date
+ON matches (match_date);
+
+PRAGMA index_list(&#x27;ticket_sales&#x27;);
+PRAGMA index_list(&#x27;matches&#x27;);
+
+EXPLAIN QUERY PLAN
+SELECT match_id, match_date
+FROM matches
+WHERE match_date &gt;= &#x27;2025-08-01&#x27;
+  AND match_date &lt; &#x27;2025-09-01&#x27;;</code></pre>
+        <p>The first index supports repeated sales lookups by match. The second supports date-range lookups. The plan can show which index SQLite chooses.</p>
 <div class="s06-study-cards "><details><summary><span>Frequent match lookup</span><strong>The ticket office asks for sales for a particular match every day. What would help?</strong><small>Reveal explanation</small></summary><p>Use the existing <code>ticket_sales(match_id)</code> index. It can help a selective filter and match-to-sales joins.</p></details><details><summary><span>Date range</span><strong>A report frequently retrieves matches in a short date window. Where would you look?</strong><small>Reveal explanation</small></summary><p>Consider an index on <code>matches(match_date)</code>. A narrow date range can use ordered entries. Verify the plan for the actual query.</p></details><details><summary><span>Whole-table report</span><strong>Finance sums revenue across essentially every row. What might SQLite choose?</strong><small>Reveal explanation</small></summary><p>It may scan the table because the query needs virtually all rows. An index is most useful when it saves enough work for the query.</p></details><details><summary><span>Write-heavy system</span><strong>Why would the ticket team avoid indexing every column?</strong><small>Reveal explanation</small></summary><p>Indexes use storage and must be maintained as sales are inserted, updated or deleted. Compare the read benefit with those costs.</p></details></div>
         <p><strong>Keep the roles separate.</strong> <code>sale_id</code> identifies one sale as its primary key. <code>match_id</code> connects sales to matches as a foreign key. The index on <code>match_id</code> provides an access path for that connection.</p>
         <section class="activity" data-quiz>
@@ -780,20 +1016,14 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
           </div>
           <p class="feedback" aria-live="polite"></p>
         </section>
-        <div class="s06-concept-map">
-          <span>Completed database concept map</span>
-          <h3>Everything now fits together.</h3>
-          <div class="s06-map-tree">
-            <div><strong>Database</strong> - organised collection of data managed for storage, relationships, access and querying.</div>
-            <div><strong>Schema</strong> - enterprise namespace that organises database objects. SQLite today uses a database file directly containing tables.</div>
-            <div><strong>Table</strong> - stores one type of entity or event, made of rows and columns.</div>
-            <div><strong>Row / record</strong> - one instance of the table's grain.</div>
-            <div><strong>Column / field</strong> - one named attribute with expected values and a data type.</div>
-            <div><strong>Primary key</strong> - identifies one row in its own table.</div>
-            <div><strong>Foreign key</strong> - connects a row to a row in another table.</div>
-            <div><strong>Index</strong> - helps the database find rows efficiently.</div>
-          </div>
-        </div>
+        <section class="s06-concept-map" data-concept-match>
+          <h3>Complete the database concept map</h3>
+          <p>Drag a term to its definition or select a term and then choose a definition. Correct matches stay in place.</p>
+          <div class="s06-match-bank" aria-label="Terms to match"><button type="button" draggable="true" aria-pressed="false" data-term="5">Primary key</button><button type="button" draggable="true" aria-pressed="false" data-term="2">Table</button><button type="button" draggable="true" aria-pressed="false" data-term="7">Index</button><button type="button" draggable="true" aria-pressed="false" data-term="0">Database</button><button type="button" draggable="true" aria-pressed="false" data-term="4">Column / field</button><button type="button" draggable="true" aria-pressed="false" data-term="6">Foreign key</button><button type="button" draggable="true" aria-pressed="false" data-term="1">Schema</button><button type="button" draggable="true" aria-pressed="false" data-term="3">Row / record</button></div>
+          <div class="s06-match-targets" aria-label="Definitions"><button type="button" data-slot="0"><strong>Contains the entire course dataset in one file.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="1"><strong>Groups database objects under a name such as sales in SQL Server.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="2"><strong>Stores one kind of record, such as a match.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="3"><strong>Represents one instance, such as the match M0001.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="4"><strong>Names an attribute, such as attendance.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="5"><strong>Uniquely identifies a row in its own table.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="6"><strong>References a matching record, such as a sale’s match.</strong><small>Choose or drop a term here</small></button><button type="button" data-slot="7"><strong>Helps SQLite locate rows for a lookup.</strong><small>Choose or drop a term here</small></button></div>
+          <button type="button" class="button secondary" data-match-reset>Start again</button>
+          <p class="feedback" aria-live="polite"></p>
+        </section>
         <p class="bridge-copy">We now understand how the database is organised from the inside. The final question is: how do we ask it for the information we need?</p>
       </div>
     </section>
@@ -818,35 +1048,23 @@ WHERE match_id = &#x27;M0001&#x27;;</code></pre>
         </div>
         <p class="lead">SQL stands for Structured Query Language. For analysts, SQL is the language we use to ask relational databases questions and retrieve useful result tables.</p>
         <div class="s06-sql-pipeline" aria-label="Business question to SQL result"><span>Business question</span><i></i><span>SQL</span><i></i><span>DBMS</span><i></i><span>Database</span><i></i><span>Result table</span></div>
-        <div class="s06-query-map">
-          <div>
-            <span>Written structure map</span>
-            <h3>A larger analytical query can contain many clauses.</h3>
-            <p>Do not learn all of this today. Use it as a map of the language we will build over several sessions.</p>
+        <section class="s06-written-map">
+          <h3>Written structure map</h3>
+          <p>Read the sample from top to bottom to see the written order. Use the roadmap below to find the pieces we practise today.</p>
+<pre class="s06-sql"><code>SELECT competition, COUNT(*) AS matches_played
+FROM matches
+WHERE home_away = &#x27;Home&#x27;
+GROUP BY competition
+HAVING COUNT(*) &gt;= 2
+ORDER BY matches_played DESC
+LIMIT 3;</code></pre>
+          <div class="s06-written-stages">
+            <article><h4>Today</h4><p><code>SELECT</code> <code>FROM</code> <code>DISTINCT</code> <code>AS</code> <code>LIMIT</code> · expressions</p></article>
+            <article><h4>Next session</h4><p><code>WHERE</code> <code>ORDER BY</code> <code>CASE</code> · functions</p></article>
+            <article><h4>Later</h4><p><code>JOIN</code> <code>GROUP BY</code> <code>HAVING</code></p></article>
+            <article><h4>Advanced</h4><p>CTEs · window functions</p></article>
           </div>
-          <pre><code>SELECT
-    columns
-FROM
-    table
-JOIN
-    other_table ON ...
-WHERE
-    conditions
-GROUP BY
-    columns
-HAVING
-    aggregate_conditions
-ORDER BY
-    columns
-LIMIT
-    number;</code></pre>
-          <div class="s06-clause-roadmap">
-            <article class="today"><span>TODAY</span><strong>SELECT · FROM · DISTINCT · AS · expressions · LIMIT</strong></article>
-            <article><span>COMING NEXT</span><strong>WHERE · ORDER BY · CASE · functions</strong></article>
-            <article><span>LATER</span><strong>JOIN · GROUP BY · HAVING</strong></article>
-            <article><span>ADVANCED</span><strong>CTEs · window functions</strong></article>
-          </div>
-        </div>
+        </section>
         <div class="s06-clause-stack">
           <article class="today"><span>SELECT</span><strong>What do I want returned?</strong></article>
           <article class="today"><span>FROM</span><strong>Where does it come from?</strong></article>
@@ -863,14 +1081,15 @@ LIMIT
             <p class="eyebrow">Interactive map</p>
             <h3>Anatomy of a query</h3>
             <pre><code><button type="button" data-sql-part="select">SELECT</button> <button type="button" data-sql-part="distinct">DISTINCT</button>
-    opponent <button type="button" data-sql-part="as">AS</button> rival,
-    attendance
+    competition <button type="button" data-sql-part="as">AS</button> competition_name
 <button type="button" data-sql-part="from">FROM</button> matches
 <button type="button" data-sql-part="limit">LIMIT</button> 10;</code></pre>
           </div>
           <aside aria-live="polite" data-sql-anatomy-output><strong>Click a query part.</strong><p>Each highlighted SQL word has a job in the result.</p></aside>
         </div>
-        <div class="s06-working-method">
+        <p><code>SELECT DISTINCT competition</code> lists each competition once. To answer <em>how many different competitions are there?</em>, put <code>DISTINCT</code> inside <code>COUNT</code>. The query returns one row with the value 4.</p>
+<pre class="s06-sql"><code>SELECT COUNT(DISTINCT competition) AS competition_count
+FROM matches;</code></pre>        <div class="s06-working-method">
           <article><span>Predict</span><p>Before running: what result do I expect?</p></article>
           <article><span>Build</span><p>Write or modify the SQL.</p></article>
           <article><span>Run</span><p>Execute it in DB Browser.</p></article>
@@ -888,6 +1107,7 @@ LIMIT
       <section class="s06-sql-concept">
         <p class="eyebrow">SELECT</p>
         <h3>What do I want back?</h3>
+        <p>Use <code>*</code> to return every column. To choose columns or expressions, list them after <code>SELECT</code> and place a comma <strong>between</strong> each pair of output items. The result columns appear in the order you list them. The last item goes directly before <code>FROM</code> without a trailing comma. A line break can make the list easier to read. The commas still separate its items.</p>
         <p><code>SELECT</code> controls which columns or expressions appear in the result. It chooses output columns; it does not choose the source table.</p>
         <div class="s06-select-visual">
           <article><span>Exploration</span><pre><code>SELECT *
@@ -901,10 +1121,12 @@ FROM matches;</code></pre><p>Only these three columns survive into the result.</
         <div class="s06-column-survival"><span>match_id</span><span>club_id</span><span>stadium_id</span><b>opponent</b><span>competition</span><b>match_date</b><b>attendance</b><i>SELECT keeps only requested output columns</i></div>
         <section class="activity" data-quiz>
           <h3>Micro-check · SELECT</h3>
-          <p>Which clause controls the output columns?</p>
-          <div class="quiz-options"><button data-correct="true" data-feedback="Correct. SELECT controls the columns or expressions returned.">SELECT</button><button data-correct="false" data-feedback="FROM chooses the source table.">FROM</button><button data-correct="false" data-feedback="LIMIT controls result row count.">LIMIT</button></div>
+          <p>An analyst wants to compare crowds and trace each result to a unique match. Return exactly two columns, with the identifier first.</p>
+          <div class="quiz-options"><button type="button" data-correct="false" data-feedback="Opponent names can repeat across matches. Use match_id to trace one specific record."><code>SELECT opponent, attendance FROM matches;</code></button><button type="button" data-correct="true" data-feedback="Correct. match_id identifies the record, and attendance is the measure you need."><code>SELECT match_id, attendance FROM matches;</code></button><button type="button" data-correct="false" data-feedback="This returns an extra column and puts attendance first."><code>SELECT attendance, match_id, opponent FROM matches;</code></button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>Return only the match identifier and the competition from <code>matches</code>.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT match_id, competition
+FROM matches;</code></pre><p>Two columns and one row per match.</p></details></div>
       </section>
 
       <section class="s06-sql-concept">
@@ -931,10 +1153,12 @@ FROM matches;</code></pre><p><strong>English:</strong> From the <code>matches</c
 FROM clubs;</code></pre></div>
         <section class="activity" data-quiz>
           <h3>Micro-check · FROM</h3>
-          <p>Which table contains <code>club_name</code>?</p>
-          <div class="quiz-options"><button data-correct="false" data-feedback="matches stores match fields such as opponent and attendance.">matches</button><button data-correct="true" data-feedback="Correct. club_name is in clubs.">clubs</button><button data-correct="false" data-feedback="ticket_sales stores sales records, not club names.">ticket_sales</button></div>
+          <p>A colleague wants one row per ticket sale, with the sale identifier and the match it belongs to. Both matches and ticket_sales contain match_id. Which query returns the right grain?</p>
+          <div class="quiz-options"><button type="button" data-correct="false" data-feedback="This returns one row per match and contains no sale identifier."><code>SELECT match_id FROM matches;</code></button><button type="button" data-correct="false" data-feedback="matches has one row per match and does not have sale_id."><code>SELECT sale_id, match_id FROM matches;</code></button><button type="button" data-correct="true" data-feedback="Correct. ticket_sales has one row per sale and both requested fields."><code>SELECT sale_id, match_id FROM ticket_sales;</code></button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>Complete <code>SELECT stadium_name FROM ___;</code> with the right table.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT stadium_name
+FROM stadiums;</code></pre><p>The table is stadiums.</p></details></div>
       </section>
 
       <section class="s06-sql-concept">
@@ -959,6 +1183,8 @@ FROM matches;</code></pre><p><code>DISTINCT</code> applies to the combination of
           <div class="quiz-options"><button data-correct="false" data-feedback="This returns one competition value per match row, including repeats.">SELECT competition FROM matches;</button><button data-correct="true" data-feedback="Correct. DISTINCT returns unique result values for the selected column.">SELECT DISTINCT competition FROM matches;</button><button data-correct="false" data-feedback="This reads from the wrong table.">SELECT DISTINCT competition FROM clubs;</button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>List each sales channel from <code>ticket_sales</code> once.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT DISTINCT sales_channel
+FROM ticket_sales;</code></pre><p>Each channel appears once.</p></details></div>
       </section>
 
       <section class="s06-sql-concept">
@@ -980,6 +1206,8 @@ FROM matches;</code></pre>
           <div class="quiz-options"><button data-correct="false" data-feedback="No. It changes the output heading only.">Yes, permanently</button><button data-correct="true" data-feedback="Correct. It only changes the output name in this result.">No, only the result heading</button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>Return attendance from <code>matches</code> with the heading <code>crowd_size</code>.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT attendance AS crowd_size
+FROM matches;</code></pre><p>The result heading is crowd_size.</p></details></div>
       </section>
 
       <section class="s06-sql-concept">
@@ -1000,6 +1228,8 @@ LIMIT 10;</code></pre>
           <div class="quiz-options"><button data-correct="false" data-feedback="No. ticket_sales stores quantity and unit_price, not gross_value.">Stored column</button><button data-correct="true" data-feedback="Correct. The query creates it in the result.">Created by the query</button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>Show each venue with its capacity in thousands of seats. Name the result <code>capacity_thousands</code>. Use <code>1000.0</code> so partial thousands stay visible.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT stadium_name, capacity / 1000.0 AS capacity_thousands
+FROM stadiums;</code></pre><p>For example, Marina Stadium has a capacity of 31,500 and appears as 31.5.</p></details></div>
       </section>
 
       <section class="s06-sql-concept">
@@ -1017,6 +1247,9 @@ LIMIT 10;</code></pre>
           <div class="quiz-options"><button data-correct="false" data-feedback="No. It only limits the returned result.">Yes</button><button data-correct="true" data-feedback="Correct. It only limits the result rows returned by the query.">No</button></div>
           <p class="feedback" aria-live="polite"></p>
         </section>
+        <div class="s06-mini-exercise"><h4>Try it in SQLite</h4><p>Preview up to three match IDs from <code>matches</code>.</p><details><summary>Show one solution</summary><pre class="s06-sql"><code>SELECT match_id
+FROM matches
+LIMIT 3;</code></pre><p>Three rows. Use ORDER BY when you need a predictable choice of which three.</p></details></div>
       </section>
 
       <section class="activity">
