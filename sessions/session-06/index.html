@@ -1294,52 +1294,48 @@ FROM matches;</code></pre>
         <p class="feedback" aria-live="polite"></p>
       </section>
       <div class="s06-error-flow"><span>Error</span><i></i><span>Read the message</span><i></i><span>Find the location</span><i></i><span>Check syntax/name</span><i></i><span>Fix</span><i></i><span>Run again</span></div>
-      <section class="task-card s06-homework">
-        <header><span>Take-home · Session 6 SQL Practice</span><h2>Submit one professional `.sql` file.</h2></header>
+      <section id="S06-operators" class="s06-sql-concept">
+        <h3>Operators inside SELECT expressions</h3>
+        <p>Operators combine values in each row. The original columns stay in the database, and the expression produces a new result column. SQL evaluates multiplication, division and remainder before addition and subtraction. Use parentheses to show which part should run first. A calculation with missing attendance returns <code>NULL</code>.</p>
+        <div class="table-scroll"><table class="compact-table">
+          <thead><tr><th scope="col">Operator</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>+</code></th><td>Add two values.</td></tr><tr><th scope="row"><code>−</code></th><td>Subtract one value from another. In SQL, type a plain hyphen (-).</td></tr><tr><th scope="row"><code>*</code></th><td>Multiply two values. In SELECT *, the asterisk instead requests every column.</td></tr><tr><th scope="row"><code>/</code></th><td>Divide. Use a REAL operand to keep a fractional result when both inputs would otherwise be integers.</td></tr><tr><th scope="row"><code>%</code></th><td>Return the remainder after integer division.</td></tr><tr><th scope="row"><code>||</code></th><td>Join two pieces of text. Use a quoted string to add a separator.</td></tr></tbody></table></div>
+        <p>Predict the results before running this example. In SQLite, integer division gives 2 here, real division gives 2.5, and the remainder is 1. The parentheses change when the addition happens.</p>
+<pre class="s06-sql"><code>SELECT 5 / 2 AS integer_division, 5 / 2.0 AS real_division,
+       5 % 2 AS remainder, 2 + 3 * 4 AS normal_order,
+       (2 + 3) * 4 AS parentheses_first;</code></pre>
+        <h4>Practise each operator</h4>
+<details class="s06-mini-exercise"><summary><strong>+ · Total goals</strong></summary><p>Show the total goals scored by both teams in each match.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT match_id, goals_for + goals_against AS total_goals
+FROM matches;</code></pre><p>Add the two stored goal counts for each row.</p></details></details><details class="s06-mini-exercise"><summary><strong>− · Goal difference</strong></summary><p>Show each club’s goal difference for each match.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT match_id, goals_for - goals_against AS goal_difference
+FROM matches;</code></pre><p>A negative result means the opponent scored more.</p></details></details><details class="s06-mini-exercise"><summary><strong>* · Gross ticket amount</strong></summary><p>Calculate the gross amount before discounts for each ticket sale.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT sale_id, quantity * unit_price AS gross_amount
+FROM ticket_sales;</code></pre><p>Each result is quantity times unit price for one sale.</p></details></details><details class="s06-mini-exercise"><summary><strong>/ · Capacity in thousands</strong></summary><p>Express stadium capacity in thousands of seats.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT stadium_name, capacity / 1000.0 AS capacity_thousands
+FROM stadiums;</code></pre><p>Marina Stadium has 31.5 thousand seats.</p></details></details><details class="s06-mini-exercise"><summary><strong>% · Remaining seats</strong></summary><p>Show the seats left over if each stadium splits its capacity into blocks of 1,000.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT stadium_name, capacity % 1000 AS remaining_seats
+FROM stadiums;</code></pre><p>Marina Stadium has 500 seats left over.</p></details></details><details class="s06-mini-exercise"><summary><strong>|| · Combine text</strong></summary><p>Build a single label with the club name and city.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT club_name || &#x27; — &#x27; || city AS club_label
+FROM clubs;</code></pre><p>Every row returns one combined label.</p></details></details>
+      </section>
+      <section class="task-card" id="S06-final-check">
+        <header><span>In class · Final double-check</span><h2>Write it, run it and explain it</h2></header>
         <div class="task-section">
-          <h3>Deadline</h3>
-          <p><strong>Complete and submit this work by the day immediately before our next session.</strong></p>
-          <p>Submit the completed `.sql` file using the course submission channel.</p>
-        </div>
-        <div class="task-section s06-homework-submission">
-          <article><span>What to submit</span><strong>One `.sql` file</strong></article>
-          <article><span>File name</span><strong><code>S06_SQL_Practice_Firstname_Lastname.sql</code></strong></article>
-          <article><span>Concepts allowed</span><strong>SELECT · FROM · DISTINCT · AS · calculations · LIMIT · comments · basic debugging</strong></article>
+          <h3>Check 1 · Build and test your queries individually</h3>
+          <p>Open the starter database in DB Browser. Predict the output, write each query and execute it. Add a short SQL comment above each query stating what it answers.</p>
+<details class="s06-mini-exercise"><summary><strong>1 · Inspect the source</strong></summary><p>Preview up to three complete rows from <code>clubs</code>.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT *
+FROM clubs
+LIMIT 3;</code></pre><p>Three rows with all table columns. Without ORDER BY, the query does not specify which rows appear.</p></details></details><details class="s06-mini-exercise"><summary><strong>2 · Find unique combinations</strong></summary><p>List distinct city and country pairs in <code>clubs</code>. Label the result columns <code>club_city</code> and <code>club_country</code>.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT DISTINCT city AS club_city, country AS club_country
+FROM clubs;</code></pre><p>Each city and country pair appears once. Check both aliases in the headings.</p></details></details><details class="s06-mini-exercise"><summary><strong>3 · Calculate and preview</strong></summary><p>Show the sale ID and the amount after discount, labelled <code>net_amount</code>. Preview five sales.</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT sale_id,
+       quantity * unit_price * (1 - discount_pct / 100.0) AS net_amount
+FROM ticket_sales
+LIMIT 5;</code></pre><p>Five rows and two columns. Check one sale manually. Dividing by 100.0 turns a percentage into a fraction.</p></details></details>
+          <div class="checklist-grid"><label><input type="checkbox"><span class="check-copy">All three queries execute.</span></label><label><input type="checkbox"><span class="check-copy">I verified the headings, row counts and one calculation.</span></label></div>
         </div>
         <div class="task-section">
-          <h3>Starter file structure</h3>
-          <pre><code>-- Session 6 SQL Practice
--- Student:
--- Date:
-
--- ======================================================
--- TASK 1
--- ======================================================
-
--- Write your query below:
-
--- Result check:</code></pre>
+          <h3>Check 2 · Review with a partner and debrief as a class</h3>
+          <p>Swap queries. Your partner chooses one query and explains the source table, the output and what one row represents. Then solve the two changes below together before opening the answers.</p>
+<details class="s06-mini-exercise"><summary><strong>4 · Debug the result</strong></summary><p>This syntax runs, but it produces one column. Fix it so the two headings are <code>match_date</code> and <code>opponent</code>.<br><code>SELECT match_date opponent FROM matches;</code></p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT match_date, opponent
+FROM matches;</code></pre><p>The comma separates two output columns. Without it, SQLite reads opponent as an alias for match_date.</p></details></details><details class="s06-mini-exercise"><summary><strong>5 · Predict before you rerun</strong></summary><p>In task 2, remove <code>country</code>. What does <code>DISTINCT</code> check now?</p><details><summary>Reveal the query and result check</summary><pre class="s06-sql"><code>SELECT DISTINCT city AS club_city
+FROM clubs;</code></pre><p>It checks city alone. In task 2 it checks the city and country together.</p></details></details>
+          <div class="checklist-grid"><label><input type="checkbox"><span class="check-copy">We can explain one query without reading it aloud word for word.</span></label><label><input type="checkbox"><span class="check-copy">We predicted the changes, ran them and compared the results.</span></label></div>
+          <p>As a class, compare one solution for each check. Explain what you would inspect first if a query runs but returns the wrong result.</p>
         </div>
-        <div class="task-section s06-homework-tasks">
-          <h3>Tasks</h3>
-          <ol>
-            <li>Return all rows and all columns from <code>clubs</code>. Add a result-check comment.</li>
-            <li>From <code>clubs</code>, return only <code>club_name</code>, <code>city</code> and <code>country</code>.</li>
-            <li>Find the unique competitions contained in <code>matches</code>.</li>
-            <li>From <code>matches</code>, return <code>opponent</code> as <code>rival</code> and <code>attendance</code> as <code>spectators</code>.</li>
-            <li>From <code>ticket_sales</code>, return <code>quantity</code>, <code>unit_price</code> and calculate <code>gross_value = quantity * unit_price</code>.</li>
-            <li>Preview only 10 rows from <code>ticket_sales</code>.</li>
-            <li>Fix this broken query and include the corrected version:
-              <pre><code>SELECT
-    match_date
-    opponent,
-    attendance
-FROM matches;</code></pre>
-            </li>
-            <li>Translate this request into SQL using only Session 6 concepts: "From campaigns, give me campaign_name as campaign, channel, and spend as campaign_spend."</li>
-          </ol>
-        </div>
-        <div class="task-section"><h3>Before submitting</h3><div class="checklist-grid"><label><input type="checkbox"><span class="check-copy">Every query runs.</span></label><label><input type="checkbox"><span class="check-copy">No task uses concepts we have not learned yet.</span></label><label><input type="checkbox"><span class="check-copy">Queries are formatted clearly.</span></label><label><input type="checkbox"><span class="check-copy">Each task is labelled.</span></label><label><input type="checkbox"><span class="check-copy">The file opens correctly as text / SQL.</span></label><label><input type="checkbox"><span class="check-copy">I saved the final version.</span></label></div></div>
       </section>
     </section>
 

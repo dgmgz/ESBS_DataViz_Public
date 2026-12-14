@@ -18190,3 +18190,56 @@ details.recommendation-panel {
 #S06-icebreaker details > pre {
   margin: .75rem;
 }
+
+#S07-01 .s07-recap-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  #S07-01 .s07-recap-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #S07-01 .s07-recap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.s07-logic-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+.s07-logic-rules article {
+  padding: .9rem;
+  border: 1px solid #c8dbe8;
+  border-radius: .55rem;
+  background: #edf5fa;
+  color: #17314a;
+}
+
+.s07-logic-results .s07-kept {
+  color: #135832;
+  background: #e4f4e9;
+  font-weight: 700;
+}
+
+#S07-11 .s07-error-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  #S07-11 .s07-error-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #S07-11 .s07-error-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
